@@ -219,7 +219,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/service/localStorage/salary.service.ts:47</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/service/localStorage/salary.service.ts:62</a></div>
                             </td>
                         </tr>
 
@@ -289,8 +289,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="88"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:88</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:103</a></div>
                         </td>
                     </tr>
 
@@ -368,8 +368,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="144"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:144</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:159</a></div>
                         </td>
                     </tr>
 
@@ -442,8 +442,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="74"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:74</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="89"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:89</a></div>
                         </td>
                     </tr>
 
@@ -485,8 +485,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="172"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:172</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:190</a></div>
                         </td>
                     </tr>
 
@@ -494,6 +494,8 @@
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Retrieves the salary entry for a specific month.</p>
+<p>Extra income (freelance, bonus, etc.) is skipped so it never
+replaces the main salary/budget record.</p>
 </div>
 
                             <div class="io-description">
@@ -562,8 +564,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="79"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:79</a></div>
                         </td>
                     </tr>
 
@@ -606,8 +608,8 @@ and <code>localStorage</code> is available.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="188"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:188</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:207</a></div>
                         </td>
                     </tr>
 
@@ -697,8 +699,8 @@ and <code>localStorage</code> is available.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="117"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:117</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:132</a></div>
                         </td>
                     </tr>
 
@@ -793,8 +795,8 @@ and <code>localStorage</code> is available.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="161"
-                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:161</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/service/localStorage/salary.service.ts:176</a></div>
                         </td>
                     </tr>
 
@@ -856,6 +858,18 @@ and <code>localStorage</code> is available.</p>
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
 import { StorageService } from &#x27;./storage.service&#x27;;
 
+/** Where an income entry came from */
+export type IncomeSource &#x3D; &#x27;salary&#x27; | &#x27;bonus&#x27; | &#x27;interest&#x27; | &#x27;refund&#x27; | &#x27;other&#x27;;
+
+/** Display metadata for each income source (label, FontAwesome icon, Tailwind badge classes) */
+export const INCOME_SOURCES: { key: IncomeSource; label: string; icon: string; badge: string }[] &#x3D; [
+    { key: &#x27;salary&#x27;, label: &#x27;Salary&#x27;, icon: &#x27;fa-briefcase&#x27;, badge: &#x27;bg-indigo-500/10 text-indigo-500&#x27; },
+    { key: &#x27;bonus&#x27;, label: &#x27;Bonus / Gift&#x27;, icon: &#x27;fa-gift&#x27;, badge: &#x27;bg-pink-500/10 text-pink-500&#x27; },
+    { key: &#x27;interest&#x27;, label: &#x27;Interest&#x27;, icon: &#x27;fa-chart-line&#x27;, badge: &#x27;bg-amber-500/10 text-amber-500&#x27; },
+    { key: &#x27;refund&#x27;, label: &#x27;Refund&#x27;, icon: &#x27;fa-rotate-left&#x27;, badge: &#x27;bg-teal-500/10 text-teal-500&#x27; },
+    { key: &#x27;other&#x27;, label: &#x27;Other&#x27;, icon: &#x27;fa-plus&#x27;, badge: &#x27;bg-purple-500/10 text-purple-500&#x27; }
+];
+
 /**
  * Salary
  * ------
@@ -883,6 +897,9 @@ export interface Salary {
 
     /** View mode: &#x27;salary&#x27; or &#x27;budget&#x27; */
     viewMode: string;
+
+    /** Income source. Missing on old records, which are treated as &#x27;salary&#x27; */
+    source?: IncomeSource;
 }
 
 /**
@@ -1021,6 +1038,9 @@ export class SalaryService {
     /**
      * Retrieves the salary entry for a specific month.
      *
+     * Extra income (freelance, bonus, etc.) is skipped so it never
+     * replaces the main salary/budget record.
+     *
      * @param month Month in YYYY-MM format
      * @returns Salary entry if found, otherwise null
      */
@@ -1028,7 +1048,8 @@ export class SalaryService {
         if (!this.isBrowser()) return null;
 
         const all: Salary[] &#x3D; this.getAll();
-        const salary &#x3D; all.find(item &#x3D;&gt; item.month &#x3D;&#x3D;&#x3D; month);
+        const salary &#x3D; all.find(item &#x3D;&gt;
+            item.month &#x3D;&#x3D;&#x3D; month &amp;&amp; (item.source ?? &#x27;salary&#x27;) &#x3D;&#x3D;&#x3D; &#x27;salary&#x27;);
 
         return salary || null;
     }

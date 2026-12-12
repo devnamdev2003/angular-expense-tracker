@@ -1,6 +1,18 @@
 import { Injectable } from '@angular/core';
 import { StorageService } from './storage.service';
 
+/** Where an income entry came from */
+export type IncomeSource = 'salary' | 'bonus' | 'interest' | 'refund' | 'other';
+
+/** Display metadata for each income source (label, FontAwesome icon, Tailwind badge classes) */
+export const INCOME_SOURCES: { key: IncomeSource; label: string; icon: string; badge: string }[] = [
+    { key: 'salary', label: 'Salary', icon: 'fa-briefcase', badge: 'bg-indigo-500/10 text-indigo-500' },
+    { key: 'bonus', label: 'Bonus / Gift', icon: 'fa-gift', badge: 'bg-pink-500/10 text-pink-500' },
+    { key: 'interest', label: 'Interest', icon: 'fa-chart-line', badge: 'bg-amber-500/10 text-amber-500' },
+    { key: 'refund', label: 'Refund', icon: 'fa-rotate-left', badge: 'bg-teal-500/10 text-teal-500' },
+    { key: 'other', label: 'Other', icon: 'fa-plus', badge: 'bg-purple-500/10 text-purple-500' }
+];
+
 /**
  * Salary
  * ------
@@ -28,6 +40,9 @@ export interface Salary {
 
     /** View mode: 'salary' or 'budget' */
     viewMode: string;
+
+    /** Income source. Missing on old records, which are treated as 'salary' */
+    source?: IncomeSource;
 }
 
 /**
@@ -166,6 +181,9 @@ export class SalaryService {
     /**
      * Retrieves the salary entry for a specific month.
      *
+     * Extra income (freelance, bonus, etc.) is skipped so it never
+     * replaces the main salary/budget record.
+     *
      * @param month Month in YYYY-MM format
      * @returns Salary entry if found, otherwise null
      */
@@ -173,7 +191,8 @@ export class SalaryService {
         if (!this.isBrowser()) return null;
 
         const all: Salary[] = this.getAll();
-        const salary = all.find(item => item.month === month);
+        const salary = all.find(item =>
+            item.month === month && (item.source ?? 'salary') === 'salary');
 
         return salary || null;
     }

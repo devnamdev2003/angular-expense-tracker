@@ -219,7 +219,7 @@
 <ul>
 <li><p>💼 <strong>Dynamic Financial Modes</strong></p>
 <ul>
-<li><strong>Income Tracking:</strong> Tracks total accumulated income and overall savings rates.</li>
+<li><strong>Income Tracking:</strong> Tracks total accumulated income from all sources (salary and extra income).</li>
 <li><strong>Budget Tracking:</strong> Focuses on a specific month&#39;s limits to prevent overspending.</li>
 <li>The system intelligently calculates metrics based on the active <code>viewMode</code>.</li>
 </ul>
@@ -239,13 +239,31 @@
 </li>
 </ul>
 </li>
-<li><p>📊 <strong>Advanced Financial Analytics</strong></p>
+<li><p>💰 <strong>Multiple Income Sources</strong></p>
 <ul>
-<li><strong>Income Growth:</strong> Automatically calculates the percentage increase or decrease in income compared to the previous month.</li>
-<li><strong>Savings Rate:</strong> Real-time calculation of the percentage of income retained after expenses.</li>
+<li>Besides your salary, you can record money from other places by choosing a <strong>Source</strong> (dropdown) when adding or editing an income entry:<ul>
+<li>💼 <strong>Salary</strong></li>
+<li>🎁 <strong>Bonus / Gift</strong></li>
+<li>📈 <strong>Interest</strong></li>
+<li>🔁 <strong>Refund</strong></li>
+<li>➕ <strong>Other</strong> – a note is required to describe it (e.g. <em>&quot;sold old phone&quot;</em>).</li>
 </ul>
 </li>
-<li><p>📅 <strong>Daily Spending Intelligence</strong></p>
+<li>Every income row shows a colored <strong>source badge</strong> and its note.</li>
+<li><strong>Total Income, Balance and Income Usage</strong> include all sources, so extra income is counted automatically.</li>
+<li>Existing entries (made before this feature) are treated as <strong>Salary</strong>, so no data is lost.</li>
+<li>The source is included in JSON export, import and cloud backup.</li>
+</ul>
+</li>
+<li><p>📊 <strong>Income Breakdown &amp; Source Filter</strong></p>
+<ul>
+<li>An <strong>Income Breakdown</strong> card (shown once you have more than one source) displays a split bar and the amount per source, plus the total extra income.</li>
+<li><strong>Source chips</strong> above the list (<em>All, Salary, Freelance, …</em>) filter the income list by source. Totals are not affected by this filter.</li>
+<li>Works together with the <strong>Income Date Range Filter</strong>.</li>
+<li>The Income tab keeps a clean layout: the three daily stat cards (Allowed/Day, Spent/Day, Suggested/Day) are shown only in the <strong>Budget</strong> view.</li>
+</ul>
+</li>
+<li><p>📅 <strong>Daily Spending Intelligence</strong> <em>(Budget view)</em></p>
 <ul>
 <li><strong>Allowed/Day:</strong> Your theoretical daily limit based on the total budget and days in the month.</li>
 <li><strong>Spent/Day:</strong> Actual average spending calculated from the day of your first expense to today.</li>
@@ -268,7 +286,7 @@
 <li><strong>Full CRUD Operations:</strong> Add, edit, and delete income/budget records.</li>
 <li><strong>Validation Layer:</strong> Integrated error handling for:<ul>
 <li>Maximum amount limits</li>
-<li>Required notes</li>
+<li>Required notes (mandatory when the income source is <em>Other</em>)</li>
 <li>Month selection validation</li>
 </ul>
 </li>
@@ -412,7 +430,6 @@ This page can be accessed from <strong>Settings → Cloud Backup</strong> and he
     <img src="https://exwise.vercel.app/assets/appScreenshot/budget.jpg" alt="budget" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/list.jpg" alt="list" style="width: 200px; border-radius: 8px;">
 </div>
-
 
 
 

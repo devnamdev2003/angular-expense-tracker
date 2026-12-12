@@ -1,7 +1,7 @@
 import { Component, OnInit, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { SalaryService, Salary } from '../../service/localStorage/salary.service';
+import { SalaryService, Salary, IncomeSource, INCOME_SOURCES } from '../../service/localStorage/salary.service';
 import { ExpenseService, Expense } from '../../service/localStorage/expense.service';
 import { UserService } from '../../service/localStorage/user.service';
 import { SavingComponent } from '../../component/income-components/saving/saving.component';
@@ -117,6 +117,24 @@ export class SalaryComponent implements OnInit {
 
   totalSavings: number = 0;
 
+  /** All available income sources (used by modal chips and badges) */
+  incomeSources = INCOME_SOURCES;
+
+  /** Source selected in the add/edit modal */
+  newSource: IncomeSource = 'salary';
+
+  /** Source chip selected above the income list ('all' = no source filter) */
+  selectedSourceFilter: 'all' | IncomeSource = 'all';
+
+  /** Rows actually shown in the list (filteredTransactions + source chip filter) */
+  displayTransactions: Salary[] = [];
+
+  /** Income split per source for the breakdown card */
+  sourceBreakdown: { key: IncomeSource; label: string; icon: string; badge: string; amount: number; percent: number }[] = [];
+
+  /** Total of everything except salary */
+  extraIncomeTotal: number = 0;
+
   /**
    * @param salaryService Service to handle salary/budget data operations
    * @param expenseService Service to handle expense data operations
@@ -190,6 +208,56 @@ export class SalaryComponent implements OnInit {
     this.analysisText = this.analysisTextFunction();
     this.analysisTextClass = this.analysisTextClassFunction();
     this.savingsPercentage = this.savingsRateFunction();
+    this.buildSourceBreakdown();
+    this.applySourceFilter();
+  }
+
+  /**
+   * Builds the per-source income split from the current (month-filtered) income list.
+   * Always uses ALL sources, so the card stays the same while a source chip is selected.
+   */
+  buildSourceBreakdown(): void {
+    if (this.viewMode !== 'salary') {
+      this.sourceBreakdown = [];
+      this.extraIncomeTotal = 0;
+      return;
+    }
+    const totals = new Map<IncomeSource, number>();
+    this.filteredTransactions.forEach(t => {
+      const key = (t.source ?? 'salary') as IncomeSource;
+      totals.set(key, (totals.get(key) || 0) + (t.amount || 0));
+    });
+    const grand = Array.from(totals.values()).reduce((a, b) => a + b, 0);
+    this.sourceBreakdown = this.incomeSources
+      .filter(s => totals.has(s.key))
+      .map(s => ({
+        ...s,
+        amount: totals.get(s.key) || 0,
+        percent: grand > 0 ? ((totals.get(s.key) || 0) / grand) * 100 : 0
+      }));
+    this.extraIncomeTotal = grand - (totals.get('salary') || 0);
+    // If the selected chip no longer exists (e.g. its last entry was deleted), reset it
+    if (this.selectedSourceFilter !== 'all' && !totals.has(this.selectedSourceFilter)) {
+      this.selectedSourceFilter = 'all';
+    }
+  }
+
+  /** Applies the source chip filter to the list only (totals are not affected). */
+  applySourceFilter(): void {
+    this.displayTransactions = (this.viewMode === 'salary' && this.selectedSourceFilter !== 'all')
+      ? this.filteredTransactions.filter(t => (t.source ?? 'salary') === this.selectedSourceFilter)
+      : this.filteredTransactions;
+  }
+
+  /** Called when a source chip above the list is tapped. */
+  setSourceFilter(key: 'all' | IncomeSource): void {
+    this.selectedSourceFilter = key;
+    this.applySourceFilter();
+  }
+
+  /** Returns label/icon/badge classes for a source (old records without a source count as salary). */
+  getSourceMeta(key?: string) {
+    return this.incomeSources.find(s => s.key === key) || this.incomeSources[0];
   }
 
   /**
@@ -200,7 +268,7 @@ export class SalaryComponent implements OnInit {
   salaryGrowthFunction(allTransactions: Salary[]): number {
     const grouped: any = {};
     allTransactions.forEach(item => {
-      if (item.viewMode === 'salary') {
+      if (item.viewMode === 'salary' && (item.source ?? 'salary') === 'salary') {
         if (!grouped[item.month]) {
           grouped[item.month] = 0;
         }
@@ -464,10 +532,12 @@ export class SalaryComponent implements OnInit {
       this.newAmount = isBudgetEntry ? transaction.budget || 0 : transaction.amount;
       this.newMonth = transaction.month;
       this.newNote = transaction.note || '';
+      this.newSource = (transaction.source ?? 'salary') as IncomeSource;
     } else {
       this.editingId = null;
       this.newAmount = null;
       this.newNote = '';
+      this.newSource = 'salary';
       this.newMonth = this.currentMonth;
     }
     setTimeout(() => { this.amountInput?.nativeElement.focus(); }, 100);
@@ -481,6 +551,7 @@ export class SalaryComponent implements OnInit {
     this.editingId = null;
     this.newAmount = null;
     this.newNote = '';
+    this.newSource = 'salary';
     this.errors.set({});
   }
 
@@ -509,6 +580,10 @@ export class SalaryComponent implements OnInit {
         errs.note = 'Note too long (max 50)';
         isValid = false;
       }
+      if (this.newSource === 'other' && !this.newNote.trim()) {
+        errs.note = 'Please add a note for "Other" income';
+        isValid = false;
+      }
     } else {
       this.newMonth = this.currentMonth;
     }
@@ -519,7 +594,8 @@ export class SalaryComponent implements OnInit {
     }
     const amountVal = this.viewMode === 'salary' ? Number(this.newAmount) : 0;
     const budgetVal = this.viewMode === 'budget' ? Number(this.newAmount) : 0;
-    const noteVal = this.viewMode === 'salary' ? this.newNote : '';
+    const noteVal = this.viewMode === 'salary' ? this.newNote.trim() : '';
+    const sourceVal: IncomeSource = this.viewMode === 'salary' ? this.newSource : 'salary';
     const exists = this.salaryService.getAll().filter(t => t.viewMode === 'budget');
 
     if (this.editingId) {
@@ -527,7 +603,8 @@ export class SalaryComponent implements OnInit {
         amount: amountVal,
         budget: budgetVal,
         month: this.newMonth,
-        note: noteVal
+        note: noteVal,
+        source: sourceVal
       });
     }
     else if (exists.length > 0 && this.viewMode === 'budget') {
@@ -535,7 +612,8 @@ export class SalaryComponent implements OnInit {
         amount: amountVal,
         budget: budgetVal,
         month: this.newMonth,
-        note: noteVal
+        note: noteVal,
+        source: sourceVal
       });
     } else {
       const t: Salary = {
@@ -545,7 +623,8 @@ export class SalaryComponent implements OnInit {
         budget: budgetVal,
         month: this.newMonth,
         date: new Date().toISOString(),
-        note: noteVal
+        note: noteVal,
+        source: sourceVal
       };
       this.salaryService.add(t);
     }

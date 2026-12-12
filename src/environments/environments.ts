@@ -27,14 +27,14 @@ export const environment = {
    * - 'live' for production (uses production API endpoint)
    * - leave empty for automatic detection based on current window location
    */
-  developmentEnvironment: '', // Change to 'live' for production or 'local' for local development
+  developmentEnvironment: 'live', // Change to 'live' for production or 'local' for local development
 
   /**
    * Application version.
    * This should be updated with each release to track application versions.
    * format: y.m.d
    */
-  applicationVersion: '26.02.28', // Current application version
+  applicationVersion: '26.12.12', // Current application version
 
   /**
    * The production (live) API base URL.

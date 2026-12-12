@@ -135,29 +135,11 @@
                 </div>
             </section>
 
+            @if (viewMode !== 'salary') {
             <section class="grid grid-cols-3 gap-3 md:gap-4  " style="animation-delay: 0.1s;">
                 <div class="flex flex-col justify-between p-3 transition cursor-pointer rounded-2xl hover:opacity-90"
                     style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
 
-                    @if (viewMode === 'salary') {
-                    @if (salaryGrowth > 0) {
-                    <i class="mb-2 text-lg text-emerald-500 fa-solid fa-arrow-trend-up"></i>
-                    } @else if (salaryGrowth < 0) { <i class="mb-2 text-lg text-red-500 fa-solid fa-arrow-trend-down">
-                        </i>
-                        } @else {
-                        <i class="mb-2 text-lg fa-solid fa-minus opacity-50"></i>
-                        }
-
-                        <div>
-                            <p class="text-[10px] opacity-60 uppercase tracking-wide">Growth Rate</p>
-                            <div class="flex items-end gap-1">
-                                <p class="text-sm font-bold md:text-base"
-                                    [ngClass]="salaryGrowth >= 0 ? 'text-emerald-500' : 'text-red-500'">
-                                    {{ salaryGrowth > 0 ? '+' : ''}}{{ salaryGrowth | number:'1.1-1' }}%
-                                </p>
-                            </div>
-                        </div>
-                        } @else {
                         <i class="mb-2 text-lg text-indigo-500 fa-solid fa-scale-balanced"></i>
                         <div>
                             <p class="text-[10px] opacity-60 uppercase tracking-wide">Allowed/Day</p>
@@ -167,7 +149,6 @@
                                 } @else { N/A }
                             </p>
                         </div>
-                        }
                 </div>
 
                 <div class="flex flex-col justify-between p-3 transition cursor-pointer rounded-2xl hover:opacity-90"
@@ -184,16 +165,6 @@
                 <div class="flex flex-col justify-between p-3 transition cursor-pointer rounded-2xl hover:opacity-90"
                     style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
 
-                    @if (viewMode === 'salary') {
-                    <i class="mb-2 text-lg fa-solid fa-percent"
-                        [ngClass]="savingsPercentage >= 0 ? 'text-purple-500' : 'text-red-500'"></i>
-                    <div>
-                        <p class="text-[10px] opacity-60 uppercase tracking-wide">Savings Rate</p>
-                        <p class="text-sm font-bold md:text-base" [class.text-red-500]="savingsPercentage < 0">
-                            {{ savingsPercentage | number:'1.1-1' }}%
-                        </p>
-                    </div>
-                    } @else {
                     <i class="mb-2 text-lg text-teal-500 fa-solid fa-bullseye"></i>
                     <div>
                         <p class="text-[10px] opacity-60 uppercase tracking-wide">Suggested/Day</p>
@@ -203,9 +174,9 @@
                             } @else { N/A }
                         </p>
                     </div>
-                    }
                 </div>
             </section>
+            }
 
             <section class="p-4 rounded-2xl  "
                 style="animation-delay: 0.15s; background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
@@ -221,6 +192,30 @@
                 </div>
                 <p class="text-[10px] text-center italic" [ngClass]="analysisTextClass">{{ analysisText }}</p>
             </section>
+
+            @if (viewMode === 'salary' && sourceBreakdown.length > 1) {
+            <section class="p-4 rounded-2xl animate-fade-in"
+                style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+                <div class="flex justify-between mb-2 text-xs opacity-60">
+                    <span>Income Breakdown</span>
+                    <span>Extra: {{ userCurrancy }}{{ extraIncomeTotal | number:'1.0-0' }}</span>
+                </div>
+                <div class="flex w-full h-3 mb-3 overflow-hidden rounded-full" style="background-color: var(--color-bg-600);">
+                    @for (s of sourceBreakdown; track s.key) {
+                    <div class="h-full" [ngClass]="s.badge" [style.width.%]="s.percent"
+                        style="background-color: currentColor;"></div>
+                    }
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    @for (s of sourceBreakdown; track s.key) {
+                    <div class="flex items-center justify-between px-2 py-1 text-xs rounded-lg" [ngClass]="s.badge">
+                        <span><i class="mr-1 fa-solid" [ngClass]="s.icon"></i>{{ s.label }}</span>
+                        <span class="font-semibold">{{ userCurrancy }}{{ s.amount | number:'1.0-0' }}</span>
+                    </div>
+                    }
+                </div>
+            </section>
+            }
 
             <div class="flex items-end justify-between  " style="animation-delay: 0.2s;">
                 <h3 class="text-xl font-semibold">
@@ -250,8 +245,25 @@
             </div>
             }
 
+            @if (viewMode === 'salary' && sourceBreakdown.length > 1) {
+            <div class="flex gap-2 pb-1 overflow-x-auto">
+                <button type="button" (click)="setSourceFilter('all')"
+                    class="px-3 py-1 text-xs font-medium rounded-full whitespace-nowrap transition"
+                    [ngClass]="selectedSourceFilter === 'all' ? 'bg-indigo-500 text-white' : 'bg-[var(--color-bg-100)]'">
+                    All
+                </button>
+                @for (s of sourceBreakdown; track s.key) {
+                <button type="button" (click)="setSourceFilter(s.key)"
+                    class="px-3 py-1 text-xs font-medium rounded-full whitespace-nowrap transition"
+                    [ngClass]="selectedSourceFilter === s.key ? 'bg-indigo-500 text-white' : 'bg-[var(--color-bg-100)]'">
+                    {{ s.label }}
+                </button>
+                }
+            </div>
+            }
+
             <div class="pb-16 space-y-3  " style="animation-delay: 0.3s;">
-                @if (filteredTransactions.length === 0) {
+                @if (displayTransactions.length === 0) {
                 <div class="py-10 text-center opacity-50 animate-fade-in">
                     <i class="mb-3 text-4xl fa-solid fa-filter"></i>
                     <p>{{ viewMode === 'salary' ? 'No Income found' : 'No Budget found for this month' }}</p>
@@ -261,7 +273,7 @@
                     }
                 </div>
                 } @else {
-                @for (t of filteredTransactions; track t.salary_id) {
+                @for (t of displayTransactions; track t.salary_id) {
                 <div class="relative flex items-center justify-between p-4 overflow-hidden transition-all cursor-pointer rounded-xl group hover:scale-[1.01] border-green-500"
                     (click)="openModal(t)"
                     style="background-color: var(--color-bg-100); border-bottom: 1px solid var(--color-bg-600);"
@@ -276,6 +288,16 @@
                             <p class="font-medium truncate max-w-[120px]">
                                 {{ (t.month + '-01') | date:'MMMM yyyy' }}
                             </p>
+                            @if (viewMode === 'salary') {
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 mt-1 text-[10px] rounded-full"
+                                [ngClass]="getSourceMeta(t.source).badge">
+                                <i class="fa-solid" [ngClass]="getSourceMeta(t.source).icon"></i>
+                                {{ getSourceMeta(t.source).label }}
+                            </span>
+                            @if (t.note) {
+                            <p class="text-[10px] opacity-50 truncate max-w-[140px]">{{ t.note }}</p>
+                            }
+                            }
                         </div>
                     </div>
                     <div class="z-10 flex flex-col items-end">
@@ -312,7 +334,7 @@
                 <div class="flex items-center justify-between mb-6">
                     <h3 class="text-xl font-bold">
                         {{ editingId ? 'Edit' : 'Add' }}
-                        {{ viewMode === 'salary' ? 'Salary' : 'Budget' }}
+                        {{ viewMode === 'salary' ? 'Income' : 'Budget' }}
                     </h3>
                     <button (click)="closeModal()"
                         class="flex items-center justify-center w-8 h-8 transition rounded-full hover:opacity-70"
@@ -324,7 +346,7 @@
                 <form (submit)="saveTransaction()">
                     <div class="mb-4">
                         <label class="block mb-2 text-sm opacity-60">
-                            {{ viewMode === 'salary' ? 'Salary Amount' : 'Budget Limit' }}
+                            {{ viewMode === 'salary' ? 'Amount' : 'Budget Limit' }}
                         </label>
                         <div class="relative">
                             <span class="absolute left-4 top-3.5 opacity-40"><i
@@ -342,6 +364,25 @@
 
                     @if (viewMode === 'salary') {
                     <div class="mb-4 animate-fade-in">
+                        <label class="block mb-2 text-sm opacity-60">Source</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3.5 opacity-40">
+                                <i class="fa-solid" [ngClass]="getSourceMeta(newSource).icon"></i>
+                            </span>
+                            <select [(ngModel)]="newSource" name="source"
+                                class="w-full py-3 pl-10 pr-10 transition-colors border appearance-none cursor-pointer rounded-xl focus:outline-none focus:border-indigo-500"
+                                style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                                @for (s of incomeSources; track s.key) {
+                                <option [value]="s.key" style="background-color: var(--color-bg-500); color: var(--color-text);">{{ s.label }}</option>
+                                }
+                            </select>
+                            <span class="absolute right-4 top-3.5 opacity-40 pointer-events-none">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 animate-fade-in">
                         <label class="block mb-2 text-sm opacity-60">For Month</label>
                         <div class="relative">
                             <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-calendar"></i></span>
@@ -356,7 +397,7 @@
                     </div>
 
                     <div class="mb-4 animate-fade-in">
-                        <label class="block mb-2 text-sm opacity-60">Note (Optional)</label>
+                        <label class="block mb-2 text-sm opacity-60">{{ newSource === 'other' ? 'Note (Required)' : 'Note (Optional)' }}</label>
                         <div class="relative">
                             <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-pen"></i></span>
                             <input type="text" [(ngModel)]="newNote" name="note" placeholder="Extra details..."

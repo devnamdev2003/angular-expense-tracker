@@ -98,7 +98,7 @@ The **Budget & Income** module provides a sophisticated financial dashboard that
 **Key capabilities include:**
 
 * 💼 **Dynamic Financial Modes**
-  * **Income Tracking:** Tracks total accumulated income and overall savings rates.
+  * **Income Tracking:** Tracks total accumulated income from all sources (salary and extra income).
   * **Budget Tracking:** Focuses on a specific month's limits to prevent overspending.
   * The system intelligently calculates metrics based on the active `viewMode`.
 
@@ -111,12 +111,26 @@ The **Budget & Income** module provides a sophisticated financial dashboard that
     * Reviewing earnings for specific periods.
     * Simplifying historical income comparisons.
 
-* 📊 **Advanced Financial Analytics**
-  * **Income Growth:** Automatically calculates the percentage increase or decrease in income compared to the previous month.
-  * **Savings Rate:** Real-time calculation of the percentage of income retained after expenses.
+* 💰 **Multiple Income Sources**
+  * Besides your salary, you can record money from other places by choosing a **Source** (dropdown) when adding or editing an income entry:
+    * 💼 **Salary**
+    * 🎁 **Bonus / Gift**
+    * 📈 **Interest**
+    * 🔁 **Refund**
+    * ➕ **Other** – a note is required to describe it (e.g. *"sold old phone"*).
+  * Every income row shows a colored **source badge** and its note.
+  * **Total Income, Balance and Income Usage** include all sources, so extra income is counted automatically.
+  * Existing entries (made before this feature) are treated as **Salary**, so no data is lost.
+  * The source is included in JSON export, import and cloud backup.
+
+* 📊 **Income Breakdown & Source Filter**
+  * An **Income Breakdown** card (shown once you have more than one source) displays a split bar and the amount per source, plus the total extra income.
+  * **Source chips** above the list (*All, Salary, Freelance, …*) filter the income list by source. Totals are not affected by this filter.
+  * Works together with the **Income Date Range Filter**.
+  * The Income tab keeps a clean layout: the three daily stat cards (Allowed/Day, Spent/Day, Suggested/Day) are shown only in the **Budget** view.
 
 
-* 📅 **Daily Spending Intelligence**
+* 📅 **Daily Spending Intelligence** *(Budget view)*
   * **Allowed/Day:** Your theoretical daily limit based on the total budget and days in the month.
   * **Spent/Day:** Actual average spending calculated from the day of your first expense to today.
   * **Suggested/Day:** A dynamic "correction" metric that tells you exactly how much you can spend for the remaining days to stay on target.
@@ -132,7 +146,7 @@ The **Budget & Income** module provides a sophisticated financial dashboard that
   * **Full CRUD Operations:** Add, edit, and delete income/budget records.
   * **Validation Layer:** Integrated error handling for:
     * Maximum amount limits
-    * Required notes
+    * Required notes (mandatory when the income source is *Other*)
     * Month selection validation
 ---
 

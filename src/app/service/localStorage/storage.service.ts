@@ -95,6 +95,7 @@ export class StorageService {
     budget: 0,
     note: "",
     viewMode: "salary",
+    source: "salary",
   }
 
   /** Schema for Liked song */
