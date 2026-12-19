@@ -134,8 +134,18 @@ export class StorageService {
     is_from_income: false
   };
 
+  /** Schema for wishlist items */
   private readonly wishlistSchema: Schema = {
-
+    wishlist_id: "",
+    name: "",
+    price: 0,
+    priority: "medium",
+    link: "",
+    note: "",
+    date_added: "",
+    target_date: "",
+    is_purchased: false,
+    purchased_date: ""
   };
 
   /**

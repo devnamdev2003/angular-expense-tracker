@@ -5,6 +5,7 @@ import { SalaryService, Salary, IncomeSource, INCOME_SOURCES } from '../../servi
 import { ExpenseService, Expense } from '../../service/localStorage/expense.service';
 import { UserService } from '../../service/localStorage/user.service';
 import { SavingComponent } from '../../component/income-components/saving/saving.component';
+import { WishlistComponent } from '../../component/income-components/wishlist/wishlist.component';
 import { SavingsService } from '../../service/localStorage/savings.service';
 /**
  * Component for managing and visualizing user salary, budgets, and financial metrics.
@@ -13,14 +14,14 @@ import { SavingsService } from '../../service/localStorage/savings.service';
 @Component({
   selector: 'app-salary',
   standalone: true,
-  imports: [CommonModule, FormsModule, SavingComponent],
+  imports: [CommonModule, FormsModule, SavingComponent, WishlistComponent],
   templateUrl: './salary.component.html',
   styleUrls: ['./salary.component.css']
 })
 export class SalaryComponent implements OnInit {
 
   /** Current active view mode of the component */
-  viewMode: 'salary' | 'budget' | 'saving' = 'salary';
+  viewMode: 'salary' | 'budget' | 'saving' | 'wishlist' = 'salary';
 
   /** Reference to the amount input field in the modal for auto-focusing */
   @ViewChild('amountInput') amountInput!: ElementRef;
@@ -147,7 +148,7 @@ export class SalaryComponent implements OnInit {
     private savingsService: SavingsService
   ) {
     this.userCurrancy = this.userService.getValue<string>('currency') || '';
-    this.viewMode = this.userService.getValue<'salary' | 'budget' | 'saving'>('salary_view_mode') || 'salary';
+    this.viewMode = this.userService.getValue<'salary' | 'budget' | 'saving' | 'wishlist'>('salary_view_mode') || 'salary';
 
   }
 
@@ -661,7 +662,7 @@ export class SalaryComponent implements OnInit {
    * Switches the UI between 'salary' and 'budget' views.
    * @param mode The view mode to switch to
    */
-  toggleView(mode: 'salary' | 'budget' | 'saving') {
+  toggleView(mode: 'salary' | 'budget' | 'saving' | 'wishlist') {
     if (this.isFilterActive) {
       this.clearFilter();
     }
