@@ -3,9 +3,9 @@
 
     <div class="relative h-full max-w-3xl p-4 mx-auto md:p-8">
 
-        <header class="flex items-center justify-center mb-6 animate-fade-in">
+        <header class="mb-5 animate-fade-in">
             <div
-                class="relative flex w-64 h-8 bg-[var(--color-surface)] rounded-full shadow-md transition-all duration-300 ease-out select-none cursor-pointer">
+                class="relative flex w-full h-10 bg-[var(--color-surface)] rounded-full shadow-md transition-all duration-300 ease-out select-none cursor-pointer">
 
                 <div class="absolute top-0 left-0 h-full w-1/4 bg-[var(--theme-color)] rounded-full transition-transform duration-300 ease-out shadow-sm"
                     [ngClass]="{ 
@@ -17,7 +17,7 @@
                 </div>
 
                 <button
-                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-xs transition-colors duration-200 focus:outline-none"
+                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-sm font-medium transition-colors duration-200 focus:outline-none"
                     (click)="toggleView('salary')"
                     [ngClass]="{ 'text-white': viewMode === 'salary', 'text-[var(--color-text)] opacity-70': viewMode !== 'salary' }"
                     title="Salary View">
@@ -25,7 +25,7 @@
                 </button>
 
                 <button
-                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-xs transition-colors duration-200 focus:outline-none"
+                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-sm font-medium transition-colors duration-200 focus:outline-none"
                     (click)="toggleView('budget')"
                     [ngClass]="{ 'text-white': viewMode === 'budget', 'text-[var(--color-text)] opacity-70': viewMode !== 'budget' }"
                     title="Budget View">
@@ -33,7 +33,7 @@
                 </button>
 
                 <button
-                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-xs transition-colors duration-200 focus:outline-none"
+                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-sm font-medium transition-colors duration-200 focus:outline-none"
                     (click)="toggleView('saving')"
                     [ngClass]="{ 'text-white': viewMode === 'saving', 'text-[var(--color-text)] opacity-70': viewMode !== 'saving' }"
                     title="Savings View">
@@ -41,7 +41,7 @@
                 </button>
 
                 <button
-                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-xs transition-colors duration-200 focus:outline-none"
+                    class="relative z-10 w-1/4 h-full flex items-center justify-center text-sm font-medium transition-colors duration-200 focus:outline-none"
                     (click)="toggleView('wishlist')"
                     [ngClass]="{ 'text-white': viewMode === 'wishlist', 'text-[var(--color-text)] opacity-70': viewMode !== 'wishlist' }"
                     title="Wishlist View">

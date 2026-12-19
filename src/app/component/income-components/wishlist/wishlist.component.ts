@@ -114,6 +114,13 @@ export class WishlistComponent implements OnInit {
     this.applyFilter();
   }
 
+  /** Number of items behind each filter tab. */
+  filterCount(f: WishlistFilter): number {
+    if (f === 'pending') return this.pendingCount;
+    if (f === 'purchased') return this.purchasedCount;
+    return this.items.length;
+  }
+
   setSort(s: WishlistSort): void {
     this.sortOrder = s;
     this.applyFilter();
