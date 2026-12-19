@@ -368,8 +368,8 @@ This service should be invoked during application initialization.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="84"
-                                    class="link-to-prism">src/app/service/localStorage/sync-schema.service.ts:84</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/service/localStorage/sync-schema.service.ts:85</a></div>
                         </td>
                     </tr>
 
@@ -460,8 +460,8 @@ This service should be invoked during application initialization.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="52"
-                                    class="link-to-prism">src/app/service/localStorage/sync-schema.service.ts:52</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/service/localStorage/sync-schema.service.ts:53</a></div>
                         </td>
                     </tr>
 
@@ -578,6 +578,7 @@ export class SyncSchemaService {
             this.syncWithSchema(this.storageService.getUserLikedSongsKey(), this.storageService.getlikedSongSchema());
             this.syncWithSchema(this.storageService.getGoalKey(), this.storageService.getGoalSchema());
             this.syncWithSchema(this.storageService.getSavingsKey(), this.storageService.getSavingsSchema());
+            this.syncWithSchema(this.storageService.getWishlistKey(), this.storageService.getWishlistSchema());
         }
     }
 

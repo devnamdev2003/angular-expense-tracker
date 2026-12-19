@@ -213,8 +213,14 @@
 </li>
 </ul>
 <hr>
-<h3>5. <strong>Budget &amp; Income Management</strong></h3>
-<p>The <strong>Budget &amp; Income</strong> module provides a sophisticated financial dashboard that transitions between total income tracking and granular monthly budgeting, along with advanced filtering capabilities for deeper financial insights.</p>
+<h3>5. <strong>Financial Dashboard (Income, Budget, Savings &amp; Wishlist)</strong></h3>
+<p>The <strong>Financial Dashboard</strong> is a single screen with <strong>four tabs</strong> — <strong>Income | Budget | Savings | Wishlist</strong> — centered at the top. It transitions between total income tracking, granular monthly budgeting, savings goals and a purchase wishlist, along with advanced filtering capabilities for deeper financial insights.</p>
+<ul>
+<li><strong>Income</strong> – record income from all sources and see your balance.</li>
+<li><strong>Budget</strong> – set a monthly limit and track daily spending against it.</li>
+<li><strong>Savings</strong> – set a savings goal and record the money you put aside.</li>
+<li><strong>Wishlist</strong> – plan the things you want to buy, with priorities and target dates <em>(see below)</em>.</li>
+</ul>
 <p><strong>Key capabilities include:</strong></p>
 <ul>
 <li><p>💼 <strong>Dynamic Financial Modes</strong></p>
@@ -290,6 +296,20 @@
 <li>Month selection validation</li>
 </ul>
 </li>
+</ul>
+</li>
+<li><p>🎁 <strong>Wishlist Planner</strong> <em>(Wishlist tab)</em></p>
+<ul>
+<li><strong>Add wishes</strong> with an <strong>item name</strong>, <strong>price</strong>, <strong>priority</strong> (🔥 High / ⚡ Medium / 🍃 Low), an optional <strong>target date</strong> (<em>&quot;by when do I want this?&quot;</em>) and an optional <strong>description</strong> (up to <strong>500 characters</strong>, with a live counter).</li>
+<li><strong>Clean list view:</strong> every wish shows only its <strong>title, priority badge, days left and amount</strong>. The days-left label reads <em>&quot;12 days left&quot;</em>, <em>&quot;Due today&quot;</em> or <em>&quot;Overdue by 3 days&quot;</em> and turns <strong>amber</strong> (7 days or fewer) or <strong>red</strong> (overdue).</li>
+<li><strong>Sort by priority</strong> using the <strong>Sort by</strong> dropdown: <em>Priority: High → Low</em> (default), <em>Priority: Low → High</em> or <em>Nearest target date</em>. Pending wishes always stay above bought ones.</li>
+<li><strong>Filter chips:</strong> <em>Pending</em>, <em>Bought</em> and <em>All</em>.</li>
+<li><strong>Mark as bought</strong> with the round check button on each card (tap again to undo). The <strong>Bought</strong> stat adds up everything you have already purchased.</li>
+<li><strong>Summary card &amp; savings coverage:</strong> shows the <strong>Wishlist Total</strong>, your current <strong>Savings</strong> (from the Savings tab), the amount <strong>Still Needed</strong>, and a progress bar of how much of your pending wishlist your savings already cover.</li>
+<li><strong>Quick stats:</strong> number of pending wishes, number of high-priority wishes and total bought.</li>
+<li><strong>Edit / delete:</strong> tap a wish to edit it, or use the delete button (also available while hovering/swiping the card).</li>
+<li><strong>Compact add/edit form:</strong> Price and Target date sit side by side, with validation for the name (max 50 characters), price (&gt; 0), target date (cannot be in the past) and description (max 500 characters).</li>
+<li>Wishlist items are stored in LocalStorage and are included in <strong>JSON export/import</strong> and <strong>Cloud Backup</strong>. The target date is optional, so existing items keep working.</li>
 </ul>
 </li>
 </ul>
@@ -405,7 +425,7 @@ This page can be accessed from <strong>Settings → Cloud Backup</strong> and he
 <ul>
 <li><strong>Calendar</strong> to view per-date expenses.</li>
 <li><strong>List</strong> for detailed log with <strong>search, filter, and sort</strong> options.</li>
-<li><strong>Budget</strong> to monitor spending.</li>
+<li><strong>Financial Dashboard</strong> to switch between <strong>Income</strong>, <strong>Budget</strong>, <strong>Savings</strong> and <strong>Wishlist</strong>.</li>
 <li><strong>Settings</strong> for customization.</li>
 </ul>
 </li>

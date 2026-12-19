@@ -188,13 +188,20 @@
 </button>
 
 @if (showModal) {
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 pb-14 bg-black/50 backdrop-blur-sm"
     (click)="closeModal()">
-    <div class="w-[90%] md:w-[500px] rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+    <div class="w-full max-w-[460px] max-h-full overflow-y-auto no-scrollbar rounded-3xl p-5 shadow-2xl animate-slide-up"
         style="background-color: var(--color-bg-100);" (click)="$event.stopPropagation()">
 
-        <div class="flex items-center justify-between mb-6">
-            <h3 class="text-xl font-bold">{{ editingId ? 'Edit Wish' : 'Add to Wishlist' }}</h3>
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+                <div
+                    class="flex items-center justify-center w-10 h-10 text-white shadow-lg rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 shadow-pink-500/30">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <h3 class="text-lg font-bold">{{ editingId ? 'Edit Wish' : 'Add to Wishlist' }}</h3>
+            </div>
             <button (click)="closeModal()"
                 class="flex items-center justify-center w-8 h-8 transition rounded-full hover:opacity-70"
                 style="background-color: var(--color-bg-500); color: var(--color-text);">
@@ -202,14 +209,15 @@
             </button>
         </div>
 
-        <div class="mb-6 space-y-4">
+        <div class="space-y-3.5 mb-5">
+            <!-- Name -->
             <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Item name</label>
+                <label class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Item name</label>
                 <div class="relative">
-                    <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-gift"></i></span>
+                    <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-tag"></i></span>
                     <input type="text" [(ngModel)]="form.name" placeholder="e.g. Noise-cancelling headphones"
                         maxlength="50"
-                        class="w-full py-3 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                        class="w-full py-2.5 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
                         [class.border-red-500]="formSubmitted && nameError"
                         style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
                 </div>
@@ -219,27 +227,46 @@
                 }
             </div>
 
-            <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Price ({{ currency }})</label>
-                <div class="relative">
-                    <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-money-bill-wave"></i></span>
-                    <input type="number" [(ngModel)]="form.price" placeholder="0.00" min="1" max="100000000"
-                        class="w-full py-3 pl-10 pr-4 text-lg font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
-                        [class.border-red-500]="formSubmitted && priceError"
-                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+            <!-- Price + Target date -->
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                    <label class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Price ({{ currency }})</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-money-bill-wave"></i></span>
+                        <input type="number" [(ngModel)]="form.price" placeholder="0.00" min="1" max="100000000"
+                            class="w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                            [class.border-red-500]="formSubmitted && priceError"
+                            style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                    </div>
+                    @if (formSubmitted && priceError) {
+                    <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
+                            class="mr-1 fa-solid fa-circle-exclamation"></i>{{ priceError }}</p>
+                    }
                 </div>
-                @if (formSubmitted && priceError) {
-                <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
-                        class="mr-1 fa-solid fa-circle-exclamation"></i>{{ priceError }}</p>
-                }
+
+                <div>
+                    <label class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Target date</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-calendar-day"></i></span>
+                        <input type="date" [(ngModel)]="form.target_date" [min]="todayDateStr"
+                            class="w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500 color-scheme-dynamic"
+                            [class.border-red-500]="formSubmitted && targetDateError"
+                            style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                    </div>
+                    @if (formSubmitted && targetDateError) {
+                    <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
+                            class="mr-1 fa-solid fa-circle-exclamation"></i>{{ targetDateError }}</p>
+                    }
+                </div>
             </div>
 
+            <!-- Priority -->
             <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Priority</label>
+                <label class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Priority</label>
                 <div class="grid grid-cols-3 gap-2">
                     @for (p of priorities; track p.key) {
                     <button type="button" (click)="form.priority = p.key"
-                        class="flex items-center justify-center gap-1.5 py-3 text-sm font-medium border rounded-xl transition-colors"
+                        class="flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium border rounded-xl transition-colors"
                         [ngClass]="form.priority === p.key ? p.badge : 'opacity-70'"
                         [style.background-color]="form.priority === p.key ? '' : 'var(--color-bg-500)'"
                         [style.border-color]="form.priority === p.key ? '' : 'var(--color-bg-600)'">
@@ -249,53 +276,37 @@
                 </div>
             </div>
 
+            <!-- Description -->
             <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Target date (optional)</label>
-                <div class="relative">
-                    <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-calendar-day"></i></span>
-                    <input type="date" [(ngModel)]="form.target_date" [min]="todayDateStr"
-                        class="w-full py-3 pl-10 pr-4 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500 color-scheme-dynamic"
-                        [class.border-red-500]="formSubmitted && targetDateError"
-                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
-                </div>
-                <p class="text-[11px] opacity-50 mt-1.5">The date by which you want to get this.</p>
-                @if (formSubmitted && targetDateError) {
-                <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
-                        class="mr-1 fa-solid fa-circle-exclamation"></i>{{ targetDateError }}</p>
-                }
-            </div>
-
-            <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Description (optional)</label>
-                <textarea [(ngModel)]="form.note" rows="4" [attr.maxlength]="noteMaxLength"
-                    placeholder="Colour, size, where to buy, why you want it…"
-                    class="w-full px-4 py-3 transition-colors border resize-none rounded-xl focus:outline-none focus:border-pink-500"
-                    [class.border-red-500]="formSubmitted && noteError"
-                    style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;"></textarea>
-                <div class="flex justify-between mt-1.5">
-                    @if (formSubmitted && noteError) {
-                    <p class="text-xs text-red-500 animate-fade-in"><i
-                            class="mr-1 fa-solid fa-circle-exclamation"></i>{{ noteError }}</p>
-                    } @else {
-                    <span></span>
-                    }
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-xs font-semibold tracking-wide uppercase opacity-60">Description</label>
                     <span class="text-[11px] opacity-50">{{ (form.note || '').length }}/{{ noteMaxLength }}</span>
                 </div>
+                <textarea [(ngModel)]="form.note" rows="3" [attr.maxlength]="noteMaxLength"
+                    placeholder="Colour, size, where to buy, why you want it…"
+                    class="w-full px-4 py-2.5 transition-colors border resize-none rounded-xl focus:outline-none focus:border-pink-500 no-scrollbar"
+                    [class.border-red-500]="formSubmitted && noteError"
+                    style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;"></textarea>
+                @if (formSubmitted && noteError) {
+                <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
+                        class="mr-1 fa-solid fa-circle-exclamation"></i>{{ noteError }}</p>
+                }
             </div>
         </div>
 
+        <!-- Actions -->
         <div class="flex gap-3">
             @if (editingId) {
             <button (click)="deleteItem(editingId)"
-                class="px-5 py-4 font-medium text-red-500 transition border rounded-xl hover:opacity-80"
+                class="px-4 py-3 font-medium text-red-500 transition border rounded-xl hover:opacity-80"
                 style="background-color: var(--color-bg-500); border-color: var(--color-bg-600);" title="Delete">
                 <i class="fa-solid fa-trash"></i>
             </button>
             }
-            <button (click)="closeModal()" class="flex-1 py-4 font-medium transition border rounded-xl hover:opacity-80"
+            <button (click)="closeModal()" class="flex-1 py-3 font-medium transition border rounded-xl hover:opacity-80"
                 style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">Cancel</button>
             <button (click)="saveItem()"
-                class="flex-1 py-4 font-medium text-white transition bg-pink-500 shadow-lg rounded-xl active:scale-95">
+                class="flex-1 py-3 font-medium text-white transition shadow-lg bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl shadow-pink-500/30 active:scale-95">
                 {{ editingId ? 'Update' : 'Save' }}
             </button>
         </div>

@@ -228,6 +228,8 @@ export class StorageService {
   /** LocalStorage key for savings */
   private readonly savingsKey &#x3D; &#x27;savings&#x27;;
 
+  private readonly wishlistKey &#x3D; &#x27;wishlist&#x27;
+
   /** Schema for categories */
   private readonly categorySchema: Schema &#x3D; {
     category_id: &quot;&quot;,
@@ -319,6 +321,19 @@ export class StorageService {
     is_from_income: false
   };
 
+  /** Schema for wishlist items */
+  private readonly wishlistSchema: Schema &#x3D; {
+    wishlist_id: &quot;&quot;,
+    name: &quot;&quot;,
+    price: 0,
+    priority: &quot;medium&quot;,
+    note: &quot;&quot;,
+    date_added: &quot;&quot;,
+    target_date: &quot;&quot;,
+    is_purchased: false,
+    purchased_date: &quot;&quot;
+  };
+
   /**
    * Retrieves all categories from localStorage.
    *
@@ -372,6 +387,10 @@ export class StorageService {
     return JSON.parse(localStorage.getItem(this.savingsKey) || &#x27;[]&#x27;);
   }
 
+  getAlWishlist(): any[] {
+    return JSON.parse(localStorage.getItem(this.wishlistKey) || &#x27;[]&#x27;);
+  }
+
   /** Returns the localStorage key used for categories */
   getCategoryKey(): string { return this.categoryKey; }
 
@@ -388,7 +407,10 @@ export class StorageService {
   getUserLikedSongsKey(): string { return this.userLikedSongsKey; }
 
   getGoalKey(): string { return this.goalKey; }
+
   getSavingsKey(): string { return this.savingsKey; }
+
+  getWishlistKey(): string { return this.wishlistKey; }
 
   /**
    * Updates the categories in localStorage.
@@ -423,6 +445,10 @@ export class StorageService {
 
   updateSavings(savings: any[]): void {
     localStorage.setItem(this.savingsKey, JSON.stringify(savings));
+  }
+
+  updateWishlist(wishlist: any[]): void {
+    localStorage.setItem(this.wishlistKey, JSON.stringify(wishlist));
   }
 
   /** Returns the schema for categories
@@ -473,6 +499,10 @@ export class StorageService {
     return this.savingsSchema;
   }
 
+  getWishlistSchema(): Schema {
+    return this.wishlistSchema;
+  }
+
   resetAllData(): void {
     const categories &#x3D; this.getAllCategories();
     const defaultCategories &#x3D; categories.filter(
@@ -485,6 +515,7 @@ export class StorageService {
     localStorage.setItem(this.userLikedSongsKey, JSON.stringify([]));
     localStorage.setItem(this.goalKey, JSON.stringify([]));
     localStorage.setItem(this.savingsKey, JSON.stringify([]));
+    localStorage.setItem(this.wishlistKey, JSON.stringify([]));
   }
 }
 </code></pre>

@@ -47,7 +47,7 @@
                 How can we help you?
             </h1>
             <p class="text-indigo-100 mb-10 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed font-light">
-                Find answers about budgeting algorithms, heatmap customization, data security, and more.
+                Find answers about budgeting, wishlist planning, heatmap customization, data security, and more.
             </p>
 
             <!-- Search Bar -->
@@ -58,7 +58,7 @@
                 </div>
                 <input type="text" [value]="searchQuery()" (input)="onSearchInput($event)"
                     class="block w-full pl-12 pr-12 py-5 rounded-2xl text-slate-900 placeholder-slate-400 bg-white/95 backdrop-blur-xl shadow-2xl shadow-indigo-900/30 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 focus:bg-white transition-all border border-white/10 text-lg font-medium"
-                    placeholder="Search 'backup', 'heatmap', 'budget'..." aria-label="Search help topics"
+                    placeholder="Search 'backup', 'heatmap', 'budget', 'wishlist'..." aria-label="Search help topics"
                     autocomplete="off">
                 @if (searchQuery().length > 0) {
                 <button (click)="resetSearch()" aria-label="Clear search"
@@ -108,7 +108,7 @@
                     class="bg-amber-50 text-amber-600 p-3.5 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors shadow-sm">
                     <i data-lucide="pie-chart" class="w-6 h-6"></i>
                 </div>
-                <span class="text-sm font-bold text-slate-700">Budget & Income</span>
+                <span class="text-sm font-bold text-slate-700">Budget, Income & Wishlist</span>
             </button>
             <button (click)="setCategory('Data & Settings')"
                 class="quick-filter group bg-white p-6 rounded-2xl shadow-soft hover:shadow-glow border border-white flex flex-col items-center text-center gap-4 hover:-translate-y-1.5 transition-all duration-300">

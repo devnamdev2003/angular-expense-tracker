@@ -204,6 +204,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             <li class="link">
                                 <a href="components/ToastComponent.html" data-type="entity-link" >ToastComponent</a>
                             </li>
+                            <li class="link">
+                                <a href="components/WishlistComponent.html" data-type="entity-link" >WishlistComponent</a>
+                            </li>
                         </ul>
                     </li>
                         <li class="chapter">
@@ -284,6 +287,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                     <a href="injectables/UtilService.html" data-type="entity-link" >UtilService</a>
                                 </li>
                                 <li class="link">
+                                    <a href="injectables/WishlistService.html" data-type="entity-link" >WishlistService</a>
+                                </li>
+                                <li class="link">
                                     <a href="injectables/ZipExportService.html" data-type="entity-link" >ZipExportService</a>
                                 </li>
                             </ul>
@@ -349,6 +355,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             </li>
                             <li class="link">
                                 <a href="interfaces/UserData.html" data-type="entity-link" >UserData</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/Wishlist.html" data-type="entity-link" >Wishlist</a>
                             </li>
                         </ul>
                     </li>

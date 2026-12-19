@@ -184,9 +184,21 @@
                                         </a>
                                 </li>
                                 <li>
+                                        <a href="#savingData" 
+>
+                                            savingData
+                                        </a>
+                                </li>
+                                <li>
                                         <a href="#userData" 
 >
                                             userData
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#wishlistData" 
+>
+                                            wishlistData
                                         </a>
                                 </li>
                             </ul>
@@ -321,6 +333,39 @@
                         <tbody>
                                 <tr>
                                     <td class="col-md-4">
+                                        <a name="savingData"></a>
+                                        <span class="name "><b>savingData</b>
+                                            <a href="#savingData">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>savingData:         <code><a href="../interfaces/Saving.html" target="_self" >Saving[] | unknown</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/Saving.html" target="_self" >Saving[] | unknown</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
                                         <a name="userData"></a>
                                         <span class="name "><b>userData</b>
                                             <a href="#userData">
@@ -356,6 +401,39 @@
                             </tr>
                         </tbody>
                     </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="wishlistData"></a>
+                                        <span class="name "><b>wishlistData</b>
+                                            <a href="#wishlistData">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>wishlistData:         <code><a href="../interfaces/Wishlist.html" target="_self" >Wishlist[] | unknown</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/Wishlist.html" target="_self" >Wishlist[] | unknown</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
             </section>
     </div>
 
@@ -375,6 +453,8 @@ import { Category, CategoryService } from &#x27;../../../service/localStorage/ca
 import { UserService, User } from &#x27;../../../service/localStorage/user.service&#x27;;
 import { ConfigService } from &#x27;../../../service/config/config.service&#x27;;
 import { SalaryService, Salary } from &#x27;../../../service/localStorage/salary.service&#x27;;
+import { Wishlist, WishlistService } from &#x27;../../../service/localStorage/wishlist.service&#x27;;
+import { Saving, SavingsService } from &#x27;../../../service/localStorage/savings.service&#x27;;
 
 /**
  * Interface representing the structure of user data
@@ -391,6 +471,10 @@ export interface UserData {
 
   /** Salary data */
   salaryData: Salary[] | [];
+
+  savingData: Saving[] | [],
+
+  wishlistData: Wishlist[] | []
 };
 
 /**
@@ -448,7 +532,9 @@ export class DownloadComponentComponent {
     private categoryService: CategoryService,
     private userService: UserService,
     private salaryService: SalaryService,
-    private configService: ConfigService
+    private savingsService: SavingsService,
+    private configService: ConfigService,
+    private wishlistService: WishlistService
   ) {
     this.today &#x3D; this.configService.getLocalTime().split(&#x27;T&#x27;)[0];
   }
@@ -495,6 +581,8 @@ export class DownloadComponentComponent {
     const categoryData: Category[] &#x3D; this.categoryService.getAll().filter(item &#x3D;&gt; item.user_id !&#x3D; &#x27;0&#x27;);
     const userData: User | null &#x3D; this.userService.getUserData();
     const salaryData: Salary[] &#x3D; this.salaryService.getAll();
+    const savingsData: Saving[] &#x3D; this.savingsService.getAll();
+    const wishlistData: Wishlist[] &#x3D; this.wishlistService.getAll();
 
     if (!expenseData || expenseData.length &#x3D;&#x3D;&#x3D; 0) {
       this.toastService.show(&#x27;No expenses found in this date range&#x27;, &#x27;info&#x27;, 3000);
@@ -520,7 +608,9 @@ export class DownloadComponentComponent {
       userData: userData || {},
       expenseData: filteredExpenseData || [],
       categoryData: categoryData || [],
-      salaryData: salaryData || []
+      salaryData: salaryData || [],
+      savingData: savingsData || [],
+      wishlistData: wishlistData || []
     };
 
     try {

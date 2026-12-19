@@ -91,9 +91,14 @@ All expenses are stored in the device's **LocalStorage** and reflected immediate
 
 ---
 
-### 5. **Budget & Income Management**
+### 5. **Financial Dashboard (Income, Budget, Savings & Wishlist)**
 
-The **Budget & Income** module provides a sophisticated financial dashboard that transitions between total income tracking and granular monthly budgeting, along with advanced filtering capabilities for deeper financial insights.
+The **Financial Dashboard** is a single screen with **four tabs** — **Income | Budget | Savings | Wishlist** — centered at the top. It transitions between total income tracking, granular monthly budgeting, savings goals and a purchase wishlist, along with advanced filtering capabilities for deeper financial insights.
+
+* **Income** – record income from all sources and see your balance.
+* **Budget** – set a monthly limit and track daily spending against it.
+* **Savings** – set a savings goal and record the money you put aside.
+* **Wishlist** – plan the things you want to buy, with priorities and target dates *(see below)*.
 
 **Key capabilities include:**
 
@@ -148,6 +153,19 @@ The **Budget & Income** module provides a sophisticated financial dashboard that
     * Maximum amount limits
     * Required notes (mandatory when the income source is *Other*)
     * Month selection validation
+
+* 🎁 **Wishlist Planner** *(Wishlist tab)*
+  * **Add wishes** with an **item name**, **price**, **priority** (🔥 High / ⚡ Medium / 🍃 Low), an optional **target date** (*"by when do I want this?"*) and an optional **description** (up to **500 characters**, with a live counter).
+  * **Clean list view:** every wish shows only its **title, priority badge, days left and amount**. The days-left label reads *"12 days left"*, *"Due today"* or *"Overdue by 3 days"* and turns **amber** (7 days or fewer) or **red** (overdue).
+  * **Sort by priority** using the **Sort by** dropdown: *Priority: High → Low* (default), *Priority: Low → High* or *Nearest target date*. Pending wishes always stay above bought ones.
+  * **Filter chips:** *Pending*, *Bought* and *All*.
+  * **Mark as bought** with the round check button on each card (tap again to undo). The **Bought** stat adds up everything you have already purchased.
+  * **Summary card & savings coverage:** shows the **Wishlist Total**, your current **Savings** (from the Savings tab), the amount **Still Needed**, and a progress bar of how much of your pending wishlist your savings already cover.
+  * **Quick stats:** number of pending wishes, number of high-priority wishes and total bought.
+  * **Edit / delete:** tap a wish to edit it, or use the delete button (also available while hovering/swiping the card).
+  * **Compact add/edit form:** Price and Target date sit side by side, with validation for the name (max 50 characters), price (> 0), target date (cannot be in the past) and description (max 500 characters).
+  * Wishlist items are stored in LocalStorage and are included in **JSON export/import** and **Cloud Backup**. The target date is optional, so existing items keep working.
+
 ---
 
 ### 6. **Settings View**
@@ -256,7 +274,7 @@ All user data is stored using the **browser’s LocalStorage API**, ensuring:
 
    * **Calendar** to view per-date expenses.
    * **List** for detailed log with **search, filter, and sort** options.
-   * **Budget** to monitor spending.
+   * **Financial Dashboard** to switch between **Income**, **Budget**, **Savings** and **Wishlist**.
    * **Settings** for customization.
 
 ---
