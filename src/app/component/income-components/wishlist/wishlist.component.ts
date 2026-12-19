@@ -93,6 +93,7 @@ export class WishlistComponent implements OnInit {
 
   /** Reloads items from storage and recalculates every stat. */
   refreshData(): void {
+    this.todayDateStr = this.configService.getLocalTime().split('T')[0]; // keep 'today' fresh if the app stays open
     this.items = this.wishlistService.getAll();
 
     const pending = this.items.filter(i => !i.is_purchased);
@@ -170,19 +171,6 @@ export class WishlistComponent implements OnInit {
     if (d < 0) return 'text-red-500';
     if (d <= 7) return 'text-amber-500';
     return 'opacity-70';
-  }
-
-  /** Amount to set aside per day to reach this item's price by its target date (after current savings). */
-  perDayNeeded(item: Wishlist): number {
-    const d = this.daysLeft(item);
-    if (d === null || d < 0 || item.is_purchased) return 0;
-    const remaining = Math.max(Number(item.price) - this.totalSavings, 0);
-    return remaining / (d + 1);
-  }
-
-  /** True when current savings alone could pay for this single item. */
-  canAfford(item: Wishlist): boolean {
-    return !item.is_purchased && this.totalSavings >= Number(item.price);
   }
 
   /* ---------- Form validation ---------- */
@@ -264,6 +252,7 @@ export class WishlistComponent implements OnInit {
   /* ---------- Modal control ---------- */
 
   openAddModal(): void {
+    this.todayDateStr = this.configService.getLocalTime().split('T')[0];
     this.formSubmitted = false;
     this.editingId = null;
     this.form = { name: '', price: undefined, priority: 'medium', note: '', target_date: '' };

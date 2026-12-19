@@ -367,7 +367,8 @@ export class SettingsComponent {
         if (!Array.isArray(json.categoryData)) throw new Error('Invalid or missing category data.');
         if (!Array.isArray(json.salaryData)) throw new Error('Invalid or missing salary data.');
         if (!Array.isArray(json.savingData)) throw new Error('Invalid or missing saving data.');
-        if (!Array.isArray(json.wishlistData)) throw new Error('Invalid or missing wishlist data.');
+        // wishlistData is optional so exports made before the Wishlist feature can still be imported
+        if (json.wishlistData !== undefined && !Array.isArray(json.wishlistData)) throw new Error('Invalid wishlist data.');
         
 
         // Validate each item
@@ -398,7 +399,7 @@ export class SettingsComponent {
         this.categoryService.addBulk(validCategories);
         this.salaryService.updateAllSalaries(json.salaryData);
         this.savingsService.updateAllSavings(json.savingData);
-        this.wishlistService.updateAllWishlist(json.wishlistData);
+        this.wishlistService.updateAllWishlist(json.wishlistData ?? []);
         this.expenseService.addBulk(validData);
         isFileUploaded = true;
 

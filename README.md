@@ -162,7 +162,7 @@ The **Financial Dashboard** is a single screen with **four tabs** — **Income |
   * **Mark as bought** with the round check button on each card (tap again to undo). The **Bought** stat adds up everything you have already purchased.
   * **Summary card & savings coverage:** shows the **Wishlist Total**, your current **Savings** (from the Savings tab), the amount **Still Needed**, and a progress bar of how much of your pending wishlist your savings already cover.
   * **Quick stats:** number of pending wishes, number of high-priority wishes and total bought.
-  * **Edit / delete:** tap a wish to edit it, or use the delete button (also available while hovering/swiping the card).
+  * **Edit / delete:** tap a wish to edit it, or use the delete button that appears when hovering over a card on desktop.
   * **Compact add/edit form:** Price and Target date sit side by side, with validation for the name (max 50 characters), price (> 0), target date (cannot be in the past) and description (max 500 characters).
   * Wishlist items are stored in LocalStorage and are included in **JSON export/import** and **Cloud Backup**. The target date is optional, so existing items keep working.
 

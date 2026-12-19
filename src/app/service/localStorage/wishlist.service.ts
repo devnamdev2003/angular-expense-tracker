@@ -102,9 +102,45 @@ export class WishlistService {
             .reduce((acc, i) => acc + Number(i.price || 0), 0);
     }
 
-    /** Replaces the whole wishlist (used by restore / import). */
-    updateAllWishlist(wishlist: Wishlist[]): void {
+    /**
+     * Replaces the whole wishlist (used by restore / import).
+     *
+     * Accepts missing / malformed input (for example a backup made before the
+     * wishlist existed, or items that only contain an id) and fills in defaults,
+     * so a bad file can never corrupt localStorage.
+     */
+    updateAllWishlist(wishlist: Wishlist[] | null | undefined): void {
         if (!this.isBrowser()) return;
-        this.storageService.updateWishlist(wishlist);
+        this.storageService.updateWishlist(this.normalize(wishlist));
+    }
+
+    /** Turns raw / partial data into a clean Wishlist[] (invalid entries are dropped). */
+    private normalize(raw: unknown): Wishlist[] {
+        if (!Array.isArray(raw)) return [];
+        const priorities: WishlistPriority[] = ['high', 'medium', 'low'];
+        const seen = new Set<string>();
+        const result: Wishlist[] = [];
+
+        for (const item of raw) {
+            if (!item || typeof item !== 'object') continue;
+            const r = item as Partial<Wishlist>;
+            let id = typeof r.wishlist_id === 'string' && r.wishlist_id ? r.wishlist_id : crypto.randomUUID();
+            if (seen.has(id)) id = crypto.randomUUID();
+            seen.add(id);
+
+            const price = Number(r.price);
+            result.push({
+                wishlist_id: id,
+                name: typeof r.name === 'string' ? r.name : '',
+                price: isFinite(price) && price > 0 ? Math.round(price * 100) / 100 : 0,
+                priority: priorities.includes(r.priority as WishlistPriority) ? (r.priority as WishlistPriority) : 'medium',
+                note: typeof r.note === 'string' ? r.note : '',
+                date_added: typeof r.date_added === 'string' ? r.date_added : '',
+                target_date: typeof r.target_date === 'string' ? r.target_date : '',
+                is_purchased: r.is_purchased === true,
+                purchased_date: typeof r.purchased_date === 'string' ? r.purchased_date : ''
+            });
+        }
+        return result;
     }
 }

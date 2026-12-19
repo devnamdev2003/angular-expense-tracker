@@ -191,7 +191,7 @@ export class CloudBackupComponent {
 
           this.savingsService.updateAllSavings(json.savingData)
 
-          this.wishlistService.updateAllWishlist(json.wishlistData)
+          this.wishlistService.updateAllWishlist(json.wishlistData ?? [])
 
           this.toastService.show(
             'Data successfully restored from cloud!',
