@@ -140,7 +140,6 @@ export class StorageService {
     name: "",
     price: 0,
     priority: "medium",
-    link: "",
     note: "",
     date_added: "",
     target_date: "",

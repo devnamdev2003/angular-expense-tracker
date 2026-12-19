@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule, DecimalPipe, DatePipe } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WishlistService, Wishlist, WishlistPriority } from '../../../service/localStorage/wishlist.service';
 import { SavingsService } from '../../../service/localStorage/savings.service';
@@ -7,6 +7,7 @@ import { UserService } from '../../../service/localStorage/user.service';
 import { ConfigService } from '../../../service/config/config.service';
 
 type WishlistFilter = 'all' | 'pending' | 'purchased';
+type WishlistSort = 'priority_desc' | 'priority_asc' | 'date';
 
 /**
  * Wishlist tab of the Financial Dashboard.
@@ -17,7 +18,7 @@ type WishlistFilter = 'all' | 'pending' | 'purchased';
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [CommonModule, DecimalPipe, DatePipe, FormsModule],
+  imports: [CommonModule, DecimalPipe, FormsModule],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css'
 })
@@ -31,6 +32,12 @@ export class WishlistComponent implements OnInit {
 
   /** Active filter chip */
   filter: WishlistFilter = 'pending';
+
+  /** Active sort order */
+  sortOrder: WishlistSort = 'priority_desc';
+
+  /** Max characters allowed in the description */
+  readonly noteMaxLength = 500;
 
   /** Currency symbol/code configured by the user */
   currency = '';
@@ -56,6 +63,12 @@ export class WishlistComponent implements OnInit {
     { key: 'pending', label: 'Pending' },
     { key: 'purchased', label: 'Bought' },
     { key: 'all', label: 'All' }
+  ];
+
+  readonly sortOptions: { key: WishlistSort; label: string }[] = [
+    { key: 'priority_desc', label: 'Priority: High → Low' },
+    { key: 'priority_asc', label: 'Priority: Low → High' },
+    { key: 'date', label: 'Nearest target date' }
   ];
 
   readonly priorities: { key: WishlistPriority; label: string; icon: string; badge: string; dot: string }[] = [
@@ -100,6 +113,11 @@ export class WishlistComponent implements OnInit {
     this.applyFilter();
   }
 
+  setSort(s: WishlistSort): void {
+    this.sortOrder = s;
+    this.applyFilter();
+  }
+
   setFilter(f: WishlistFilter): void {
     this.filter = f;
     this.applyFilter();
@@ -111,11 +129,15 @@ export class WishlistComponent implements OnInit {
     if (this.filter === 'pending') list = list.filter(i => !i.is_purchased);
     if (this.filter === 'purchased') list = list.filter(i => i.is_purchased);
 
-    // Pending first, then by priority, then the nearest target date (items without a date last)
-    this.displayItems = [...list].sort((a, b) =>
-      Number(a.is_purchased) - Number(b.is_purchased) ||
-      rank[a.priority] - rank[b.priority] ||
-      (a.target_date || '9999-12-31').localeCompare(b.target_date || '9999-12-31')
+    // Pending items always come before purchased ones, then the chosen sort applies
+    const byDate = (x: Wishlist, y: Wishlist) =>
+      (x.target_date || '9999-12-31').localeCompare(y.target_date || '9999-12-31');
+    const byPriority = (x: Wishlist, y: Wishlist) =>
+      this.sortOrder === 'priority_asc' ? rank[y.priority] - rank[x.priority] : rank[x.priority] - rank[y.priority];
+
+    this.displayItems = [...list].sort((x, y) =>
+      Number(x.is_purchased) - Number(y.is_purchased) ||
+      (this.sortOrder === 'date' ? byDate(x, y) || byPriority(x, y) : byPriority(x, y) || byDate(x, y))
     );
   }
 
@@ -179,13 +201,6 @@ export class WishlistComponent implements OnInit {
     return null;
   }
 
-  get linkError(): string | null {
-    const l = (this.form.link || '').trim();
-    if (!l) return null;
-    if (l.length > 300) return 'Link is too long.';
-    return /^https?:\/\/\S+\.\S+/i.test(l) ? null : 'Enter a valid link starting with http:// or https://';
-  }
-
   get targetDateError(): string | null {
     const t = this.form.target_date;
     if (!t) return null; // optional
@@ -197,12 +212,12 @@ export class WishlistComponent implements OnInit {
   }
 
   get noteError(): string | null {
-    if (this.form.note && this.form.note.length > 100) return 'Note cannot exceed 100 characters.';
+    if (this.form.note && this.form.note.length > this.noteMaxLength) return `Description cannot exceed ${this.noteMaxLength} characters.`;
     return null;
   }
 
   get isFormValid(): boolean {
-    return !this.nameError && !this.priceError && !this.linkError && !this.targetDateError && !this.noteError;
+    return !this.nameError && !this.priceError && !this.targetDateError && !this.noteError;
   }
 
   /* ---------- Actions ---------- */
@@ -215,7 +230,6 @@ export class WishlistComponent implements OnInit {
       name: (this.form.name || '').trim(),
       price: Number(this.form.price),
       priority: (this.form.priority || 'medium') as WishlistPriority,
-      link: (this.form.link || '').trim(),
       note: (this.form.note || '').trim(),
       date_added: this.form.date_added || this.todayDateStr,
       target_date: this.form.target_date || '',
@@ -247,17 +261,12 @@ export class WishlistComponent implements OnInit {
     }
   }
 
-  openLink(item: Wishlist, event: Event): void {
-    event.stopPropagation();
-    if (item.link) window.open(item.link, '_blank', 'noopener,noreferrer');
-  }
-
   /* ---------- Modal control ---------- */
 
   openAddModal(): void {
     this.formSubmitted = false;
     this.editingId = null;
-    this.form = { name: '', price: undefined, priority: 'medium', link: '', note: '', target_date: '' };
+    this.form = { name: '', price: undefined, priority: 'medium', note: '', target_date: '' };
     this.showModal = true;
   }
 

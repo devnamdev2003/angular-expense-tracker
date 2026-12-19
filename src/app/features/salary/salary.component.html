@@ -3,27 +3,9 @@
 
     <div class="relative h-full max-w-3xl p-4 mx-auto md:p-8">
 
-        <header class="flex items-center justify-between mb-6 animate-fade-in">
-            <div class="flex items-center gap-3">
-                <div
-                    class="flex items-center justify-center w-8 h-8 shadow-lg rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-indigo-500/30">
-                    <i class="text-white fa-solid" [ngClass]="{
-                           'fa-wallet': viewMode === 'salary',
-                           'fa-chart-pie': viewMode === 'budget',
-                           'fa-piggy-bank': viewMode === 'saving',
-                           'fa-gift': viewMode === 'wishlist'
-                       }"></i>
-                </div>
-                <div>
-                    <p class="text-md font-bold">
-                        {{ viewMode === 'salary' ? 'Income' : (viewMode === 'budget' ? 'Budget' :
-                        (viewMode === 'saving' ? 'Savings' : 'Wishlist')) }}
-                    </p>
-                </div>
-            </div>
-
+        <header class="flex items-center justify-center mb-6 animate-fade-in">
             <div
-                class="relative flex w-56 h-8 bg-[var(--color-surface)] rounded-full shadow-md transition-all duration-300 ease-out select-none cursor-pointer">
+                class="relative flex w-64 h-8 bg-[var(--color-surface)] rounded-full shadow-md transition-all duration-300 ease-out select-none cursor-pointer">
 
                 <div class="absolute top-0 left-0 h-full w-1/4 bg-[var(--theme-color)] rounded-full transition-transform duration-300 ease-out shadow-sm"
                     [ngClass]="{ 

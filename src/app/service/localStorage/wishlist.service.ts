@@ -12,7 +12,6 @@ export interface Wishlist {
     name: string;
     price: number;
     priority: WishlistPriority;
-    link: string;
     note: string;
     date_added: string;
     /** Optional date (YYYY-MM-DD) by which the user wants to achieve / buy this item */

@@ -107,6 +107,18 @@
         </div>
     </div>
 
+    <!-- Sort -->
+    <div class="flex items-center justify-end gap-2 -mt-3">
+        <label for="wishlist-sort" class="text-xs font-medium opacity-60"><i class="mr-1 fa-solid fa-arrow-down-wide-short"></i>Sort by</label>
+        <select id="wishlist-sort" [ngModel]="sortOrder" (ngModelChange)="setSort($event)"
+            class="px-3 py-1.5 text-xs font-medium border rounded-lg focus:outline-none focus:border-pink-500"
+            style="background-color: var(--color-bg-100); border-color: var(--color-bg-600); color: inherit;">
+            @for (o of sortOptions; track o.key) {
+            <option [value]="o.key">{{ o.label }}</option>
+            }
+        </select>
+    </div>
+
     <!-- List -->
     <div class="pb-16 space-y-3">
         @if (displayItems.length === 0) {
@@ -145,43 +157,18 @@
                             {{ priorityMeta(item.priority).label }}
                         </span>
                     </div>
-                    <p class="text-[10px] md:text-xs opacity-60 font-medium mt-0.5 truncate">
-                        @if (item.is_purchased && item.purchased_date) {
-                        Bought {{ item.purchased_date | date:'mediumDate' }}
-                        } @else if (item.note) {
-                        {{ item.note }}
-                        } @else {
-                        Added {{ item.date_added | date:'mediumDate' }}
-                        }
-                    </p>
                     @if (item.target_date && !item.is_purchased) {
-                    <p class="text-[10px] font-semibold mt-0.5" [ngClass]="deadlineClass(item)">
-                        <i class="mr-1 fa-regular fa-calendar"></i>{{ item.target_date | date:'mediumDate' }} · {{ deadlineLabel(item) }}
-                        @if (perDayNeeded(item) > 0) {
-                        · save {{ currency }}{{ perDayNeeded(item) | number:'1.0-0' }}/day
-                        }
-                    </p>
-                    }
-                    @if (canAfford(item)) {
-                    <p class="text-[10px] font-semibold text-emerald-500 mt-0.5">
-                        <i class="fa-solid fa-circle-check mr-1"></i>You can afford this from savings
+                    <p class="text-[11px] font-semibold mt-1" [ngClass]="deadlineClass(item)">
+                        <i class="mr-1 fa-regular fa-clock"></i>{{ deadlineLabel(item) }}
                     </p>
                     }
                 </div>
             </div>
 
-            <div class="z-10 flex flex-col items-end gap-1 pr-2 shrink-0">
+            <div class="z-10 flex flex-col items-end pr-2 shrink-0">
                 <p class="text-sm font-bold md:text-base" [class.line-through]="item.is_purchased">
                     {{ currency }}{{ item.price | number:'1.2-2' }}
                 </p>
-                @if (item.link) {
-                <button (click)="openLink(item, $event)"
-                    class="text-[10px] font-medium text-pink-500 hover:underline">
-                    <i class="mr-1 fa-solid fa-arrow-up-right-from-square"></i>Open link
-                </button>
-                } @else {
-                <span class="text-[10px] opacity-40 font-medium">Tap to edit</span>
-                }
             </div>
 
             <button (click)="deleteItem(item.wishlist_id, $event)"
@@ -279,34 +266,21 @@
             </div>
 
             <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Link (optional)</label>
-                <div class="relative">
-                    <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-link"></i></span>
-                    <input type="url" [(ngModel)]="form.link" placeholder="https://..." maxlength="300"
-                        class="w-full py-3 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
-                        [class.border-red-500]="formSubmitted && linkError"
-                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                <label class="block mb-2 text-sm font-medium opacity-60">Description (optional)</label>
+                <textarea [(ngModel)]="form.note" rows="4" [attr.maxlength]="noteMaxLength"
+                    placeholder="Colour, size, where to buy, why you want it…"
+                    class="w-full px-4 py-3 transition-colors border resize-none rounded-xl focus:outline-none focus:border-pink-500"
+                    [class.border-red-500]="formSubmitted && noteError"
+                    style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;"></textarea>
+                <div class="flex justify-between mt-1.5">
+                    @if (formSubmitted && noteError) {
+                    <p class="text-xs text-red-500 animate-fade-in"><i
+                            class="mr-1 fa-solid fa-circle-exclamation"></i>{{ noteError }}</p>
+                    } @else {
+                    <span></span>
+                    }
+                    <span class="text-[11px] opacity-50">{{ (form.note || '').length }}/{{ noteMaxLength }}</span>
                 </div>
-                @if (formSubmitted && linkError) {
-                <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
-                        class="mr-1 fa-solid fa-circle-exclamation"></i>{{ linkError }}</p>
-                }
-            </div>
-
-            <div>
-                <label class="block mb-2 text-sm font-medium opacity-60">Note (optional)</label>
-                <div class="relative">
-                    <span class="absolute left-4 top-3.5 opacity-40"><i class="fa-solid fa-pen"></i></span>
-                    <input type="text" [(ngModel)]="form.note" placeholder="Colour, size, where to buy…"
-                        maxlength="100"
-                        class="w-full py-3 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
-                        [class.border-red-500]="formSubmitted && noteError"
-                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
-                </div>
-                @if (formSubmitted && noteError) {
-                <p class="text-xs text-red-500 mt-1.5 animate-fade-in"><i
-                        class="mr-1 fa-solid fa-circle-exclamation"></i>{{ noteError }}</p>
-                }
             </div>
         </div>
 
