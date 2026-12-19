@@ -27,7 +27,7 @@ export const environment = {
    * - 'live' for production (uses production API endpoint)
    * - leave empty for automatic detection based on current window location
    */
-  developmentEnvironment: 'live', // Change to 'live' for production or 'local' for local development
+  developmentEnvironment: 'local', // Change to 'live' for production or 'local' for local development
 
   /**
    * Application version.

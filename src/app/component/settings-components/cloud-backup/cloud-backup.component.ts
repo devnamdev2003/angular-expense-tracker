@@ -9,6 +9,7 @@ import { ExpenseService } from '../../../service/localStorage/expense.service';
 import { RestoreDataService } from '../../../service/backend-api/get/restore-data.service';
 import { StorageService } from '../../../service/localStorage/storage.service';
 import { SavingsService } from '../../../service/localStorage/savings.service';
+import { WishlistService } from '../../../service/localStorage/wishlist.service';
 @Component({
   selector: 'app-cloud-backup',
   standalone: true,
@@ -26,6 +27,7 @@ export class CloudBackupComponent {
     private backupKeyService: BackupKeyService,
     private categoryService: CategoryService,
     private salaryService: SalaryService,
+    private wishlistService: WishlistService,
     private expenseService: ExpenseService,
     private restoreDataService: RestoreDataService,
     private storageService: StorageService,
@@ -153,7 +155,9 @@ export class CloudBackupComponent {
       user: this.userService.getUserData() || {},
       categories: this.categoryService.getAll(),
       salaries: this.salaryService.getAll(),
-      expenses: this.expenseService.getAll()
+      expenses: this.expenseService.getAll(),
+      savings: this.savingsService.getAll(),
+      wishlist: this.wishlistService.getAll()
     };
 
     this.restoreDataService.getBackupData(key).subscribe({
@@ -187,6 +191,8 @@ export class CloudBackupComponent {
 
           this.savingsService.updateAllSavings(json.savingData)
 
+          this.wishlistService.updateAllWishlist(json.wishlistData)
+
           this.toastService.show(
             'Data successfully restored from cloud!',
             'success'
@@ -200,6 +206,8 @@ export class CloudBackupComponent {
           this.categoryService.addBulk(backup.categories);
           this.salaryService.updateAllSalaries(backup.salaries);
           this.expenseService.addBulk(backup.expenses);
+          this.savingsService.updateAllSavings(backup.savings);
+          this.wishlistService.updateAllWishlist(backup.wishlist);
 
           this.toastService.show(
             'Restore failed. Previous data restored.',

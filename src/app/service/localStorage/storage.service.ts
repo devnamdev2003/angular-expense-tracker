@@ -41,6 +41,8 @@ export class StorageService {
   /** LocalStorage key for savings */
   private readonly savingsKey = 'savings';
 
+  private readonly wishlistKey = 'wishlist'
+
   /** Schema for categories */
   private readonly categorySchema: Schema = {
     category_id: "",
@@ -132,6 +134,10 @@ export class StorageService {
     is_from_income: false
   };
 
+  private readonly wishlistSchema: Schema = {
+
+  };
+
   /**
    * Retrieves all categories from localStorage.
    *
@@ -185,6 +191,10 @@ export class StorageService {
     return JSON.parse(localStorage.getItem(this.savingsKey) || '[]');
   }
 
+  getAlWishlist(): any[] {
+    return JSON.parse(localStorage.getItem(this.wishlistKey) || '[]');
+  }
+
   /** Returns the localStorage key used for categories */
   getCategoryKey(): string { return this.categoryKey; }
 
@@ -201,7 +211,10 @@ export class StorageService {
   getUserLikedSongsKey(): string { return this.userLikedSongsKey; }
 
   getGoalKey(): string { return this.goalKey; }
+
   getSavingsKey(): string { return this.savingsKey; }
+
+  getWishlistKey(): string { return this.wishlistKey; }
 
   /**
    * Updates the categories in localStorage.
@@ -236,6 +249,10 @@ export class StorageService {
 
   updateSavings(savings: any[]): void {
     localStorage.setItem(this.savingsKey, JSON.stringify(savings));
+  }
+
+  updateWishlist(wishlist: any[]): void {
+    localStorage.setItem(this.wishlistKey, JSON.stringify(wishlist));
   }
 
   /** Returns the schema for categories
@@ -286,6 +303,10 @@ export class StorageService {
     return this.savingsSchema;
   }
 
+  getWishlistSchema(): Schema {
+    return this.wishlistSchema;
+  }
+
   resetAllData(): void {
     const categories = this.getAllCategories();
     const defaultCategories = categories.filter(
@@ -298,5 +319,6 @@ export class StorageService {
     localStorage.setItem(this.userLikedSongsKey, JSON.stringify([]));
     localStorage.setItem(this.goalKey, JSON.stringify([]));
     localStorage.setItem(this.savingsKey, JSON.stringify([]));
+    localStorage.setItem(this.wishlistKey, JSON.stringify([]));
   }
 }

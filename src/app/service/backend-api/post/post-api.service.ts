@@ -101,6 +101,7 @@ export class PostApiService {
     const salary = this.storageService.getAllSalaries();
     const categories = this.storageService.getAllCategories();
     const savings = this.storageService.getAllSavings();
+    const wishlist = this.storageService.getAlWishlist();
 
     return {
       user_id: userId,
@@ -109,6 +110,7 @@ export class PostApiService {
       category: categories || [],
       user_data: userData || {},
       savings: savings || [],
+      wishlist: wishlist || [],
     };
   }
 }

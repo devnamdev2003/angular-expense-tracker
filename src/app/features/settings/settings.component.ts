@@ -15,6 +15,8 @@ import { SalaryService } from '../../service/localStorage/salary.service';
 import { UserData } from '../../component/settings-components/download-component/download-component.component';
 import { GlobalLoaderService } from '../../service/global-loader/global-loader.service';
 import { SectionService } from '../../service/section/section.service';
+import { WishlistService } from '../../service/localStorage/wishlist.service';
+import { SavingsService } from '../../service/localStorage/savings.service';
 
 /**
  * @component
@@ -98,6 +100,8 @@ export class SettingsComponent {
     private expenseService: ExpenseService,
     private categoryService: CategoryService,
     private salaryService: SalaryService,
+    private savingsService: SavingsService,
+    private wishlistService: WishlistService,
     private fb: FormBuilder,
     private toastService: ToastService,
     private globalLoaderService: GlobalLoaderService,
@@ -362,6 +366,9 @@ export class SettingsComponent {
         if (typeof json.userData !== 'object' || json.userData === null) throw new Error('Invalid or missing user data.');
         if (!Array.isArray(json.categoryData)) throw new Error('Invalid or missing category data.');
         if (!Array.isArray(json.salaryData)) throw new Error('Invalid or missing salary data.');
+        if (!Array.isArray(json.savingData)) throw new Error('Invalid or missing saving data.');
+        if (!Array.isArray(json.wishlistData)) throw new Error('Invalid or missing wishlist data.');
+        
 
         // Validate each item
         const validData = json.expenseData.filter(item =>
@@ -390,6 +397,8 @@ export class SettingsComponent {
         const validCategories = json.categoryData.filter(cat => cat.user_id !== "0");
         this.categoryService.addBulk(validCategories);
         this.salaryService.updateAllSalaries(json.salaryData);
+        this.savingsService.updateAllSavings(json.savingData);
+        this.wishlistService.updateAllWishlist(json.wishlistData);
         this.expenseService.addBulk(validData);
         isFileUploaded = true;
 

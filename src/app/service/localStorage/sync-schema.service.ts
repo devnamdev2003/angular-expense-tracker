@@ -40,6 +40,7 @@ export class SyncSchemaService {
             this.syncWithSchema(this.storageService.getUserLikedSongsKey(), this.storageService.getlikedSongSchema());
             this.syncWithSchema(this.storageService.getGoalKey(), this.storageService.getGoalSchema());
             this.syncWithSchema(this.storageService.getSavingsKey(), this.storageService.getSavingsSchema());
+            this.syncWithSchema(this.storageService.getWishlistKey(), this.storageService.getWishlistSchema());
         }
     }
 

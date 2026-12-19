@@ -12,6 +12,8 @@ import { Category, CategoryService } from '../../../service/localStorage/categor
 import { UserService, User } from '../../../service/localStorage/user.service';
 import { ConfigService } from '../../../service/config/config.service';
 import { SalaryService, Salary } from '../../../service/localStorage/salary.service';
+import { Wishlist, WishlistService } from '../../../service/localStorage/wishlist.service';
+import { Saving, SavingsService } from '../../../service/localStorage/savings.service';
 
 /**
  * Interface representing the structure of user data
@@ -28,6 +30,10 @@ export interface UserData {
 
   /** Salary data */
   salaryData: Salary[] | [];
+
+  savingData: Saving[] | [],
+
+  wishlistData: Wishlist[] | []
 };
 
 /**
@@ -85,7 +91,9 @@ export class DownloadComponentComponent {
     private categoryService: CategoryService,
     private userService: UserService,
     private salaryService: SalaryService,
-    private configService: ConfigService
+    private savingsService: SavingsService,
+    private configService: ConfigService,
+    private wishlistService: WishlistService
   ) {
     this.today = this.configService.getLocalTime().split('T')[0];
   }
@@ -132,6 +140,8 @@ export class DownloadComponentComponent {
     const categoryData: Category[] = this.categoryService.getAll().filter(item => item.user_id != '0');
     const userData: User | null = this.userService.getUserData();
     const salaryData: Salary[] = this.salaryService.getAll();
+    const savingsData: Saving[] = this.savingsService.getAll();
+    const wishlistData: Wishlist[] = this.wishlistService.getAll();
 
     if (!expenseData || expenseData.length === 0) {
       this.toastService.show('No expenses found in this date range', 'info', 3000);
@@ -157,7 +167,9 @@ export class DownloadComponentComponent {
       userData: userData || {},
       expenseData: filteredExpenseData || [],
       categoryData: categoryData || [],
-      salaryData: salaryData || []
+      salaryData: salaryData || [],
+      savingData: savingsData || [],
+      wishlistData: wishlistData || []
     };
 
     try {
