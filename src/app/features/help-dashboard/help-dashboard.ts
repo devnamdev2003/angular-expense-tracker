@@ -375,7 +375,7 @@ export class HelpDashboard implements OnInit, AfterViewChecked {
 
     try {
       const response = await fetch(
-        'https://coders813-exwiseapi.hf.space/api/contact/',
+        'https://exwiseapi.vercel.app/api/contact/',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
