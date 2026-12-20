@@ -176,44 +176,47 @@
             </section>
             }
 
-            <section class="p-4 rounded-2xl  "
-                style="animation-delay: 0.15s; background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-                <div class="flex justify-between mb-2 text-xs opacity-60">
-                    <span>{{ viewMode === 'salary' ? 'Income Usage' : 'Budget Usage' }}</span>
-                    <span>{{ budgetPercentage }}% used</span>
-                </div>
-                <div class="w-full h-3 mb-2 overflow-hidden rounded-full"
-                    style="background-color: var(--color-bg-600);">
-                    <div class="h-full transition-all duration-1000 ease-out bg-gradient-to-r" [ngClass]="barColorClass"
-                        [style.width.%]="barWidth">
-                    </div>
-                </div>
-                <p class="text-[10px] text-center italic" [ngClass]="analysisTextClass">{{ analysisText }}</p>
-            </section>
-
-            @if (viewMode === 'salary' && sourceBreakdown.length > 1) {
             <section class="p-4 rounded-2xl animate-fade-in"
-                style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-                <div class="flex justify-between mb-2 text-xs opacity-60">
-                    <span>Income Breakdown</span>
-                    <span>Extra: {{ userCurrancy }}{{ extraIncomeTotal | number:'1.0-0' }}</span>
+                style="animation-delay: 0.15s; background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+
+                <!-- Usage -->
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium opacity-70">{{ viewMode === 'salary' ? 'Income used' : 'Budget used' }}</span>
+                    <span class="text-xs font-semibold">{{ budgetPercentage }}%</span>
                 </div>
-                <div class="flex w-full h-3 mb-3 overflow-hidden rounded-full" style="background-color: var(--color-bg-600);">
-                    @for (s of sourceBreakdown; track s.key) {
-                    <div class="h-full" [ngClass]="s.badge" [style.width.%]="s.percent"
-                        style="background-color: currentColor;"></div>
-                    }
+                <div class="w-full h-2 overflow-hidden rounded-full" style="background-color: var(--color-bg-600);">
+                    <div class="h-full transition-all duration-1000 ease-out rounded-full bg-gradient-to-r"
+                        [ngClass]="barColorClass" [style.width.%]="barWidth"></div>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                    @for (s of sourceBreakdown; track s.key) {
-                    <div class="flex items-center justify-between px-2 py-1 text-xs rounded-lg" [ngClass]="s.badge">
-                        <span><i class="mr-1 fa-solid" [ngClass]="s.icon"></i>{{ s.label }}</span>
-                        <span class="font-semibold">{{ userCurrancy }}{{ s.amount | number:'1.0-0' }}</span>
+                <p class="mt-2 text-[11px] font-medium" [ngClass]="analysisTextClass">{{ analysisText }}</p>
+
+                <!-- Income sources (only when there is more than one source) -->
+                @if (viewMode === 'salary' && sourceBreakdown.length > 1) {
+                <div class="pt-4 mt-4 border-t" style="border-color: var(--color-bg-600);">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium opacity-70">Income sources</span>
+                        <span class="text-[11px] opacity-60">Extra {{ userCurrancy }}{{ extraIncomeTotal | number:'1.0-0' }}</span>
                     </div>
-                    }
+                    <div class="flex w-full h-2 gap-0.5 overflow-hidden rounded-full"
+                        style="background-color: var(--color-bg-600);">
+                        @for (s of sourceBreakdown; track s.key) {
+                        <div class="h-full" [ngClass]="s.badge" [style.width.%]="s.percent"
+                            style="background-color: currentColor;"></div>
+                        }
+                    </div>
+                    <div class="flex flex-wrap mt-3 gap-x-5 gap-y-2">
+                        @for (s of sourceBreakdown; track s.key) {
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="w-2 h-2 rounded-full" [ngClass]="s.badge"
+                                style="background-color: currentColor;"></span>
+                            <span class="opacity-70">{{ s.label }}</span>
+                            <span class="font-semibold">{{ userCurrancy }}{{ s.amount | number:'1.0-0' }}</span>
+                        </div>
+                        }
+                    </div>
                 </div>
+                }
             </section>
-            }
 
             <div class="flex items-end justify-between  " style="animation-delay: 0.2s;">
                 <h3 class="text-xl font-semibold">

@@ -300,4 +300,5 @@ For developers and contributors, detailed code-level documentation is available 
     <img src="https://exwise.vercel.app/assets/appScreenshot/settings.jpg" alt="settings" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/budget.jpg" alt="budget" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/list.jpg" alt="list" style="width: 200px; border-radius: 8px;">
+    <img src="https://exwise.vercel.app/assets/appScreenshot/wishlist.jpg" alt="list" style="width: 200px; border-radius: 8px;">
 </div>
