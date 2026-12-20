@@ -7,7 +7,7 @@ import { UserService } from '../../../service/localStorage/user.service';
 import { ConfigService } from '../../../service/config/config.service';
 
 type WishlistFilter = 'all' | 'pending' | 'purchased';
-type WishlistSort = 'priority_desc' | 'priority_asc' | 'date';
+type WishlistSort = 'priority_desc' | 'priority_asc' | 'amount_desc' | 'amount_asc' | 'date';
 
 /**
  * Wishlist tab of the Financial Dashboard.
@@ -31,7 +31,7 @@ export class WishlistComponent implements OnInit {
   displayItems: Wishlist[] = [];
 
   /** Active filter chip */
-  filter: WishlistFilter = 'pending';
+  filter: WishlistFilter = 'all';
 
   /** Active sort order */
   sortOrder: WishlistSort = 'priority_desc';
@@ -60,21 +60,23 @@ export class WishlistComponent implements OnInit {
   stillNeeded = 0;
 
   readonly filters: { key: WishlistFilter; label: string }[] = [
+    { key: 'all', label: 'All' },
     { key: 'pending', label: 'Pending' },
-    { key: 'purchased', label: 'Bought' },
-    { key: 'all', label: 'All' }
+    { key: 'purchased', label: 'Bought' }
   ];
 
   readonly sortOptions: { key: WishlistSort; label: string }[] = [
     { key: 'priority_desc', label: 'Priority: High → Low' },
     { key: 'priority_asc', label: 'Priority: Low → High' },
+    { key: 'amount_desc', label: 'Amount: High → Low' },
+    { key: 'amount_asc', label: 'Amount: Low → High' },
     { key: 'date', label: 'Nearest target date' }
   ];
 
-  readonly priorities: { key: WishlistPriority; label: string; icon: string; badge: string; dot: string }[] = [
-    { key: 'high', label: 'High', icon: 'fa-fire', badge: 'bg-red-500/10 text-red-500 border-red-500/20', dot: 'border-red-500' },
-    { key: 'medium', label: 'Medium', icon: 'fa-bolt', badge: 'bg-amber-500/10 text-amber-500 border-amber-500/20', dot: 'border-amber-500' },
-    { key: 'low', label: 'Low', icon: 'fa-leaf', badge: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20', dot: 'border-emerald-500' }
+  readonly priorities: { key: WishlistPriority; label: string; icon: string; badge: string; dot: string; tile: string }[] = [
+    { key: 'high', label: 'High', icon: 'fa-fire', badge: 'bg-red-500/10 text-red-500 border-red-500/20', dot: 'border-red-500', tile: 'bg-red-500/10 text-red-500' },
+    { key: 'medium', label: 'Medium', icon: 'fa-bolt', badge: 'bg-amber-500/10 text-amber-500 border-amber-500/20', dot: 'border-amber-500', tile: 'bg-amber-500/10 text-amber-500' },
+    { key: 'low', label: 'Low', icon: 'fa-leaf', badge: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20', dot: 'border-emerald-500', tile: 'bg-emerald-500/10 text-emerald-500' }
   ];
 
   constructor(
@@ -142,10 +144,20 @@ export class WishlistComponent implements OnInit {
       (x.target_date || '9999-12-31').localeCompare(y.target_date || '9999-12-31');
     const byPriority = (x: Wishlist, y: Wishlist) =>
       this.sortOrder === 'priority_asc' ? rank[y.priority] - rank[x.priority] : rank[x.priority] - rank[y.priority];
+    const byAmount = (x: Wishlist, y: Wishlist) =>
+      this.sortOrder === 'amount_asc' ? Number(x.price) - Number(y.price) : Number(y.price) - Number(x.price);
+
+    const compare = (x: Wishlist, y: Wishlist): number => {
+      switch (this.sortOrder) {
+        case 'amount_desc':
+        case 'amount_asc': return byAmount(x, y) || byPriority(x, y) || byDate(x, y);
+        case 'date': return byDate(x, y) || byPriority(x, y);
+        default: return byPriority(x, y) || byDate(x, y);
+      }
+    };
 
     this.displayItems = [...list].sort((x, y) =>
-      Number(x.is_purchased) - Number(y.is_purchased) ||
-      (this.sortOrder === 'date' ? byDate(x, y) || byPriority(x, y) : byPriority(x, y) || byDate(x, y))
+      Number(x.is_purchased) - Number(y.is_purchased) || compare(x, y)
     );
   }
 

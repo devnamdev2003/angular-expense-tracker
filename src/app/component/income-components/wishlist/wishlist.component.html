@@ -38,34 +38,6 @@
         </div>
     </section>
 
-    <!-- Quick stats -->
-    <section class="grid grid-cols-3 gap-3 md:gap-4">
-        <div class="flex flex-col justify-between p-3 rounded-2xl"
-            style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <i class="mb-2 text-lg text-pink-500 fa-solid fa-list-check"></i>
-            <div>
-                <p class="text-[10px] opacity-60 uppercase tracking-wide">Pending</p>
-                <p class="text-sm font-bold md:text-base">{{ pendingCount }}</p>
-            </div>
-        </div>
-        <div class="flex flex-col justify-between p-3 rounded-2xl"
-            style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <i class="mb-2 text-lg text-red-500 fa-solid fa-fire"></i>
-            <div>
-                <p class="text-[10px] opacity-60 uppercase tracking-wide">High Priority</p>
-                <p class="text-sm font-bold md:text-base">{{ highPriorityCount }}</p>
-            </div>
-        </div>
-        <div class="flex flex-col justify-between p-3 rounded-2xl"
-            style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <i class="mb-2 text-lg text-emerald-500 fa-solid fa-bag-shopping"></i>
-            <div>
-                <p class="text-[10px] opacity-60 uppercase tracking-wide">Bought</p>
-                <p class="text-sm font-bold truncate md:text-base">{{ currency }}{{ totalPurchased | number:'1.0-0' }}</p>
-            </div>
-        </div>
-    </section>
-
     <!-- Savings coverage -->
     <section class="p-4 rounded-2xl"
         style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
@@ -141,9 +113,12 @@
 
             <div class="z-10 flex items-center min-w-0 gap-3 pl-1">
                 <button (click)="togglePurchased(item, $event)"
-                    class="flex items-center justify-center w-10 h-10 transition-colors border-2 rounded-full shrink-0"
-                    [ngClass]="item.is_purchased ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-pink-500/40 text-transparent hover:text-pink-500'"
-                    [title]="item.is_purchased ? 'Mark as not bought' : 'Mark as bought'">
+                    class="flex items-center justify-center w-10 h-10 transition-all duration-200 border-2 rounded-full shrink-0 active:scale-90"
+                    [ngClass]="item.is_purchased
+                        ? 'bg-emerald-500 border-emerald-500 text-white shadow-lg shadow-emerald-500/30'
+                        : 'border-slate-500/50 text-slate-500/60 hover:border-emerald-500 hover:text-emerald-500'"
+                    [title]="item.is_purchased ? 'Mark as not bought' : 'Mark as bought'"
+                    [attr.aria-pressed]="item.is_purchased">
                     <i class="fa-solid fa-check"></i>
                 </button>
                 <div class="min-w-0">

@@ -186,6 +186,10 @@
                                 <a href="#isBrowser" >isBrowser</a>
                             </li>
                             <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#normalize" >normalize</a>
+                            </li>
+                            <li>
                                 <a href="#setPurchased" >setPurchased</a>
                             </li>
                             <li>
@@ -558,6 +562,77 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="normalize"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>normalize</b></span>
+                        <a href="#normalize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>normalize(raw: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/service/localStorage/wishlist.service.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Turns raw / partial data into a clean Wishlist[] (invalid entries are dropped).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>raw</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Wishlist.html" target="_self" >Wishlist[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="setPurchased"></a>
                     <span class="name">
                         <span ><b>setPurchased</b></span>
@@ -749,15 +824,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>updateAllWishlist(wishlist: <a href="../interfaces/Wishlist.html" target="_self">Wishlist[]</a>)</code>
+<code>updateAllWishlist(wishlist: <a href="../interfaces/Wishlist.html" target="_self">Wishlist[] | null | undefined</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="106"
-                                    class="link-to-prism">src/app/service/localStorage/wishlist.service.ts:106</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/service/localStorage/wishlist.service.ts:112</a></div>
                         </td>
                     </tr>
 
@@ -765,6 +840,9 @@
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Replaces the whole wishlist (used by restore / import).</p>
+<p>Accepts missing / malformed input (for example a backup made before the
+wishlist existed, or items that only contain an id) and fills in defaults,
+so a bad file can never corrupt localStorage.</p>
 </div>
 
                             <div class="io-description">
@@ -782,7 +860,7 @@
                                         <tr>
                                                 <td>wishlist</td>
                                             <td>
-                                                            <code><a href="../interfaces/Wishlist.html" target="_self" >Wishlist[]</a></code>
+                                                            <code><a href="../interfaces/Wishlist.html" target="_self" >Wishlist[] | null | undefined</a></code>
                                             </td>
 
                                             <td>
@@ -915,10 +993,46 @@ export class WishlistService {
             .reduce((acc, i) &#x3D;&gt; acc + Number(i.price || 0), 0);
     }
 
-    /** Replaces the whole wishlist (used by restore / import). */
-    updateAllWishlist(wishlist: Wishlist[]): void {
+    /**
+     * Replaces the whole wishlist (used by restore / import).
+     *
+     * Accepts missing / malformed input (for example a backup made before the
+     * wishlist existed, or items that only contain an id) and fills in defaults,
+     * so a bad file can never corrupt localStorage.
+     */
+    updateAllWishlist(wishlist: Wishlist[] | null | undefined): void {
         if (!this.isBrowser()) return;
-        this.storageService.updateWishlist(wishlist);
+        this.storageService.updateWishlist(this.normalize(wishlist));
+    }
+
+    /** Turns raw / partial data into a clean Wishlist[] (invalid entries are dropped). */
+    private normalize(raw: unknown): Wishlist[] {
+        if (!Array.isArray(raw)) return [];
+        const priorities: WishlistPriority[] &#x3D; [&#x27;high&#x27;, &#x27;medium&#x27;, &#x27;low&#x27;];
+        const seen &#x3D; new Set&lt;string&gt;();
+        const result: Wishlist[] &#x3D; [];
+
+        for (const item of raw) {
+            if (!item || typeof item !&#x3D;&#x3D; &#x27;object&#x27;) continue;
+            const r &#x3D; item as Partial&lt;Wishlist&gt;;
+            let id &#x3D; typeof r.wishlist_id &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; r.wishlist_id ? r.wishlist_id : crypto.randomUUID();
+            if (seen.has(id)) id &#x3D; crypto.randomUUID();
+            seen.add(id);
+
+            const price &#x3D; Number(r.price);
+            result.push({
+                wishlist_id: id,
+                name: typeof r.name &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.name : &#x27;&#x27;,
+                price: isFinite(price) &amp;&amp; price &gt; 0 ? Math.round(price * 100) / 100 : 0,
+                priority: priorities.includes(r.priority as WishlistPriority) ? (r.priority as WishlistPriority) : &#x27;medium&#x27;,
+                note: typeof r.note &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.note : &#x27;&#x27;,
+                date_added: typeof r.date_added &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.date_added : &#x27;&#x27;,
+                target_date: typeof r.target_date &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.target_date : &#x27;&#x27;,
+                is_purchased: r.is_purchased &#x3D;&#x3D;&#x3D; true,
+                purchased_date: typeof r.purchased_date &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.purchased_date : &#x27;&#x27;
+            });
+        }
+        return result;
     }
 }
 </code></pre>

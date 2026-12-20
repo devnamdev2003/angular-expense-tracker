@@ -156,12 +156,11 @@ The **Financial Dashboard** is a single screen with **four tabs** — **Income |
 
 * 🎁 **Wishlist Planner** *(Wishlist tab)*
   * **Add wishes** with an **item name**, **price**, **priority** (🔥 High / ⚡ Medium / 🍃 Low), an optional **target date** (*"by when do I want this?"*) and an optional **description** (up to **500 characters**, with a live counter).
-  * **Clean list view:** every wish shows only its **title, priority badge, days left and amount**. The days-left label reads *"12 days left"*, *"Due today"* or *"Overdue by 3 days"* and turns **amber** (7 days or fewer) or **red** (overdue).
-  * **Sort by priority** using the **Sort by** dropdown: *Priority: High → Low* (default), *Priority: Low → High* or *Nearest target date*. Pending wishes always stay above bought ones.
-  * **Filter chips:** *Pending*, *Bought* and *All*.
-  * **Mark as bought** with the round check button on each card (tap again to undo). The **Bought** stat adds up everything you have already purchased.
+  * **Clean list view:** every wish shows a round check button, its **title, priority badge, days left and amount**. The days-left label reads *"12 days left"*, *"Due today"* or *"Overdue by 3 days"* and turns **amber** (7 days or fewer) or **red** (overdue).
+  * **Sorting** with the sort dropdown: *Priority: High → Low* (default), *Priority: Low → High*, *Amount: High → Low*, *Amount: Low → High* or *Nearest target date*. Pending wishes always stay above bought ones.
+  * **Filter tabs:** *All* (shown by default), *Pending* and *Bought*, each with a count.
+  * **Mark as bought** by tapping the round check button on a card — it turns solid green (tap again to undo).
   * **Summary card & savings coverage:** shows the **Wishlist Total**, your current **Savings** (from the Savings tab), the amount **Still Needed**, and a progress bar of how much of your pending wishlist your savings already cover.
-  * **Quick stats:** number of pending wishes, number of high-priority wishes and total bought.
   * **Edit / delete:** tap a wish to edit it, or use the delete button that appears when hovering over a card on desktop.
   * **Compact add/edit form:** Price and Target date sit side by side, with validation for the name (max 50 characters), price (> 0), target date (cannot be in the past) and description (max 500 characters).
   * Wishlist items are stored in LocalStorage and are included in **JSON export/import** and **Cloud Backup**. The target date is optional, so existing items keep working.
