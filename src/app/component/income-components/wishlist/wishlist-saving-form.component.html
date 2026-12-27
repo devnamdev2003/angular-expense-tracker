@@ -1,0 +1,129 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 pb-14 bg-black/50 backdrop-blur-sm" (click)="cancel()">
+    <div class="w-full max-w-[460px] max-h-full overflow-y-auto no-scrollbar rounded-3xl p-5 shadow-2xl animate-slide-up"
+        style="background-color: var(--color-bg-100);" (click)="$event.stopPropagation()"
+        role="dialog" aria-modal="true" [attr.aria-label]="title">
+
+        @if (item && !item.is_purchased) {
+
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="flex items-center min-w-0 gap-3">
+                <div
+                    class="flex items-center justify-center w-10 h-10 text-white shadow-lg rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 shadow-pink-500/30 shrink-0">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="text-lg font-bold leading-tight">{{ title }}</h3>
+                    <p class="text-xs truncate opacity-60">
+                        {{ item.name }} · saved {{ currency }}{{ savedTotal | number:'1.0-0' }} of {{ currency }}{{ item.price | number:'1.0-0' }}
+                    </p>
+                </div>
+            </div>
+            <button (click)="cancel()" aria-label="Close"
+                class="flex items-center justify-center w-8 h-8 transition rounded-full hover:opacity-70 shrink-0"
+                style="background-color: var(--color-bg-500); color: var(--color-text);">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="space-y-3.5 mb-5">
+
+            @if (!isEdit) {
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl" style="background-color: var(--color-bg-500);">
+                <button (click)="setMode('deposit')" class="py-2 text-sm font-semibold transition-colors rounded-lg"
+                    [ngClass]="mode === 'deposit' ? 'bg-pink-500 text-white shadow' : 'opacity-70'">
+                    <i class="mr-1 text-xs fa-solid fa-plus"></i>Add money
+                </button>
+                <button (click)="setMode('withdraw')" class="py-2 text-sm font-semibold transition-colors rounded-lg"
+                    [ngClass]="mode === 'withdraw' ? 'bg-pink-500 text-white shadow' : 'opacity-70'">
+                    <i class="mr-1 text-xs fa-solid fa-minus"></i>Withdraw
+                </button>
+            </div>
+            }
+
+            <!-- Amount -->
+            <div>
+                <label for="sv-amount" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Amount</label>
+                <div class="relative">
+                    <span class="absolute left-3.5 top-3 text-sm opacity-50">{{ currency }}</span>
+                    <input id="sv-amount" type="number" [(ngModel)]="entry.amount" min="1" placeholder="0.00"
+                        class="w-full py-2.5 pl-8 pr-3 text-lg font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                        [class.border-red-500]="submitted && amountError"
+                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                </div>
+
+                @if (quickAmounts().length) {
+                <div class="flex flex-wrap gap-2 mt-2">
+                    @for (q of quickAmounts(); track q.label) {
+                    <button (click)="entry.amount = q.value"
+                        class="px-3 py-1 text-[11px] font-semibold border rounded-full border-pink-500/40 text-pink-500 hover:bg-pink-500/10">
+                        {{ q.label }} · {{ currency }}{{ q.value | number:'1.0-0' }}
+                    </button>
+                    }
+                </div>
+                }
+
+                @if (submitted && amountError) {
+                <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ amountError }}</p>
+                } @else if (overshootHint) {
+                <p class="text-xs text-amber-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-info"></i>{{ overshootHint }}</p>
+                } @else {
+                <p class="text-[11px] opacity-60 mt-1.5">
+                    @if (mode === 'deposit') { Available income balance: {{ currency }}{{ available | number:'1.2-2' }} }
+                    @else { You can withdraw up to {{ currency }}{{ baseNet | number:'1.2-2' }} }
+                </p>
+                }
+            </div>
+
+            <!-- Date + note -->
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                    <label for="sv-date" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Date</label>
+                    <input id="sv-date" type="date" [(ngModel)]="entry.date" [max]="today"
+                        class="w-full px-3 py-2.5 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                        [class.border-red-500]="submitted && dateError"
+                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                    @if (submitted && dateError) {
+                    <p class="text-xs text-red-500 mt-1.5">{{ dateError }}</p>
+                    }
+                </div>
+                <div>
+                    <label for="sv-note" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Note (optional)</label>
+                    <input id="sv-note" type="text" [(ngModel)]="entry.note" maxlength="60" placeholder="e.g. December top-up"
+                        class="w-full px-3 py-2.5 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                        [class.border-red-500]="submitted && noteError"
+                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                    @if (submitted && noteError) {
+                    <p class="text-xs text-red-500 mt-1.5">{{ noteError }}</p>
+                    }
+                </div>
+            </div>
+
+            <p class="text-[11px] opacity-60">
+                <i class="mr-1 fa-solid fa-circle-info"></i>
+                {{ mode === 'deposit' ? 'This amount is deducted from your income balance automatically.' : 'This amount goes back to your income balance.' }}
+            </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+            <button (click)="cancel()" class="flex-1 py-3 font-medium transition border rounded-xl hover:opacity-80"
+                style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">Cancel</button>
+            <button (click)="save()"
+                class="flex-1 py-3 font-semibold text-white transition shadow-lg bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl shadow-pink-500/30 active:scale-95">
+                {{ submitLabel }}
+            </button>
+        </div>
+
+        } @else {
+        <div class="py-6 text-center">
+            <i class="mb-3 text-4xl opacity-60 fa-solid fa-circle-question"></i>
+            <p class="mb-5 text-sm opacity-70">
+                {{ item ? 'This wish is marked as bought. Undo it to change its savings.' : 'This wish could not be found.' }}
+            </p>
+            <button (click)="cancel()" class="w-full py-3 font-medium transition border rounded-xl hover:opacity-80"
+                style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">Close</button>
+        </div>
+        }
+    </div>
+</div>

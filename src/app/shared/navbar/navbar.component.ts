@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { SectionService } from '../../service/section/section.service';
 import { HamburgerMenuComponent } from '../hamburger-menu/hamburger-menu.component';
 import { NativeAppServiceService } from '../../service/native-app/native-app-service.service';
+import { BackNavigationService } from '../../service/navigation/back-navigation.service';
 
 /**
  * Navbar component that displays the top navigation bar.
@@ -56,7 +57,11 @@ export class NavbarComponent {
    * @param sectionService Service used to manage and broadcast the active section state.
    * @param nativeAppServiceService Provides functionality related to the native mobile app environment.
    */
-  constructor(private sectionService: SectionService, public nativeAppServiceService: NativeAppServiceService,) {
+  constructor(
+    private sectionService: SectionService,
+    public nativeAppServiceService: NativeAppServiceService,
+    private backNavigationService: BackNavigationService
+  ) {
     this.sectionService.currentSection$.subscribe(section => {
       this.showBackButton = section !== 'home';
       this.navBarLable = this.sectionLabels[section];
@@ -72,6 +77,8 @@ export class NavbarComponent {
    */
   navigateAndClose(section: string, event: Event): void {
     event.preventDefault();
+    // A sub page (e.g. wish details) may want to handle "back" itself
+    if (this.backNavigationService.handleBack()) return;
     this.sectionService.setSection(section);
   }
 }

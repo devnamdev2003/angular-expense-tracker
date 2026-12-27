@@ -1,0 +1,218 @@
+@if (item) {
+<div class="pb-24 space-y-5 animate-fade-in">
+
+    <!-- Title -->
+    <header class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+            <h2 class="text-2xl font-bold leading-tight break-words">{{ item.name }}</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border whitespace-nowrap"
+                    [ngClass]="priority(item).badge">
+                    <i class="mr-1 text-[10px] fa-solid" [ngClass]="priority(item).icon"></i>{{ priority(item).label }}
+                </span>
+                @if (statusChip) {
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border whitespace-nowrap"
+                    [ngClass]="statusChip.cls">
+                    <i class="mr-1 text-[10px] fa-solid" [ngClass]="statusChip.icon"></i>{{ statusChip.label }}
+                </span>
+                }
+            </div>
+        </div>
+        <div class="flex gap-2 shrink-0">
+            <button (click)="edit.emit()" aria-label="Edit wish" title="Edit"
+                class="flex items-center justify-center w-10 h-10 transition rounded-full hover:opacity-80"
+                style="background-color: var(--color-bg-100);">
+                <i class="text-sm fa-solid fa-pen"></i>
+            </button>
+            <button (click)="deleteWish()" aria-label="Delete wish" title="Delete"
+                class="flex items-center justify-center w-10 h-10 text-red-500 transition rounded-full hover:opacity-80"
+                style="background-color: var(--color-bg-100);">
+                <i class="text-sm fa-solid fa-trash"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Progress -->
+    <section class="relative overflow-hidden text-white shadow-2xl rounded-3xl shadow-pink-500/20">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-700"></div>
+        <div class="absolute top-0 right-0 p-4 opacity-20 rotate-12">
+            <i class="text-9xl fa-solid fa-piggy-bank"></i>
+        </div>
+        <div class="relative z-10 p-6">
+            <p class="mb-1 text-xs font-medium tracking-wider uppercase opacity-80">Saved so far</p>
+            <h3 class="flex items-baseline gap-1 text-4xl font-bold tracking-tight">
+                <span class="text-2xl font-medium">{{ currency }}</span>{{ saved | number:'1.2-2' }}
+            </h3>
+            <p class="mt-1 text-sm opacity-80">of {{ currency }}{{ item.price | number:'1.2-2' }} goal</p>
+
+            <div class="flex items-center gap-3 mt-5">
+                <div class="flex-1 h-2.5 overflow-hidden rounded-full bg-white/25">
+                    <div class="h-full transition-all duration-700 bg-white rounded-full" [style.width.%]="percent"></div>
+                </div>
+                <span class="text-sm font-semibold">{{ percent | number:'1.0-0' }}%</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-5 mt-6 border-t border-white/20">
+                <div>
+                    <p class="text-[11px] opacity-70">Remaining</p>
+                    <p class="text-sm font-semibold">{{ currency }}{{ remaining | number:'1.0-0' }}</p>
+                </div>
+                <div>
+                    <p class="text-[11px] opacity-70">Target date</p>
+                    <p class="text-sm font-semibold">{{ item.target_date ? (item.target_date | date:'mediumDate') : 'Not set' }}</p>
+                </div>
+                <div>
+                    <p class="text-[11px] opacity-70">Time left</p>
+                    <p class="text-sm font-semibold">{{ timeLeft }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saved this month -->
+    @if (item.monthly_plan > 0 && !item.is_purchased) {
+    <section class="p-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold">Saved this month</h3>
+            <span class="text-xs opacity-60">{{ currentMonthLabel }}</span>
+        </div>
+        <div class="flex items-baseline justify-between mb-2">
+            <span class="text-lg font-bold">{{ currency }}{{ thisMonth | number:'1.0-0' }}</span>
+            <span class="text-xs opacity-60">of {{ currency }}{{ item.monthly_plan | number:'1.0-0' }} plan</span>
+        </div>
+        <div class="w-full h-2 overflow-hidden rounded-full" style="background-color: var(--color-bg-600);">
+            <div class="h-full transition-all duration-700 rounded-full bg-gradient-to-r from-pink-400 to-rose-500"
+                [style.width.%]="monthPercent"></div>
+        </div>
+    </section>
+    }
+
+    @if (item.is_purchased) {
+    <section class="flex items-start gap-3 p-4 text-sm rounded-2xl bg-emerald-500/10 text-emerald-500">
+        <i class="mt-0.5 fa-solid fa-circle-check"></i>
+        <span>This wish is marked as bought. Undo it below if you want to change its savings.</span>
+    </section>
+    }
+
+    <!-- History -->
+    <section class="p-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <div class="flex items-center justify-between mb-2">
+            <div>
+                <h3 class="font-semibold">Savings history</h3>
+                <span class="text-xs opacity-60">{{ item.savings.length }} {{ item.savings.length === 1 ? 'entry' : 'entries' }}</span>
+            </div>
+            @if (!item.is_purchased) {
+            <button (click)="addSaving.emit()" aria-label="Add savings" title="Add or withdraw money"
+                class="flex items-center justify-center w-10 h-10 text-white transition rounded-full shadow-lg bg-gradient-to-br from-pink-500 to-rose-500 shadow-pink-500/30 active:scale-90">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            }
+        </div>
+
+        @if (groups.length === 0) {
+        <div class="py-8 text-center opacity-50">
+            <i class="mb-2 text-3xl fa-solid fa-piggy-bank"></i>
+            <p class="text-sm">No savings yet. Tap + to add your first amount.</p>
+        </div>
+        }
+
+        @for (g of groups; track g.key) {
+        <div class="mb-3 last:mb-0">
+            <div class="flex items-center justify-between py-2 text-xs font-semibold border-b"
+                style="border-color: var(--color-bg-600);">
+                <span>{{ g.label }}</span>
+                <span [ngClass]="monthClass(g)">
+                    @if (item.monthly_plan > 0 && g.net >= item.monthly_plan) { <i class="mr-1 fa-solid fa-check"></i> }
+                    {{ currency }}{{ g.net | number:'1.0-0' }}
+                    @if (item.monthly_plan > 0) { <span class="opacity-60">/ {{ currency }}{{ item.monthly_plan | number:'1.0-0' }}</span> }
+                </span>
+            </div>
+
+            @for (e of g.entries; track e.saving_id) {
+            <div class="flex items-center gap-3 py-2.5">
+                <div class="flex items-center justify-center w-9 h-9 rounded-full shrink-0"
+                    [ngClass]="e.type === 'deposit' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-red-500/10 text-red-500'">
+                    <i class="text-xs fa-solid" [ngClass]="e.type === 'deposit' ? 'fa-arrow-down' : 'fa-arrow-up'"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium truncate">{{ e.note || (e.type === 'deposit' ? 'Added to savings' : 'Withdrawn') }}</p>
+                    <p class="text-[11px] opacity-60">{{ e.date | date:'mediumDate' }}</p>
+                </div>
+                <p class="text-sm font-semibold" [ngClass]="e.type === 'deposit' ? 'text-emerald-500' : 'text-red-500'">
+                    {{ e.type === 'deposit' ? '+' : '−' }}{{ currency }}{{ e.amount | number:'1.2-2' }}
+                </p>
+                @if (!item.is_purchased) {
+                <div class="flex items-center shrink-0">
+                    <button (click)="editSaving.emit(e.saving_id)" aria-label="Edit entry" title="Edit"
+                        class="flex items-center justify-center w-8 h-8 rounded-full opacity-50 hover:opacity-100 hover:text-pink-500">
+                        <i class="text-xs fa-solid fa-pen"></i>
+                    </button>
+                    <button (click)="deleteEntry(e)" aria-label="Remove entry" title="Remove"
+                        class="flex items-center justify-center w-8 h-8 rounded-full opacity-50 hover:opacity-100 hover:text-red-500">
+                        <i class="text-xs fa-solid fa-trash"></i>
+                    </button>
+                </div>
+                }
+            </div>
+            }
+        </div>
+        }
+    </section>
+
+    <!-- Details -->
+    <section class="p-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <h3 class="mb-3 font-semibold">Details</h3>
+        <dl class="space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+                <dt class="opacity-60">Priority</dt>
+                <dd class="font-medium">{{ priority(item).label }}</dd>
+            </div>
+            <div class="flex items-center justify-between">
+                <dt class="opacity-60">Price</dt>
+                <dd class="font-medium">{{ currency }}{{ item.price | number:'1.2-2' }}</dd>
+            </div>
+            <div class="flex items-center justify-between">
+                <dt class="opacity-60">Target date</dt>
+                <dd class="font-medium">{{ item.target_date ? (item.target_date | date:'mediumDate') : 'Not set' }}</dd>
+            </div>
+            <div class="flex items-center justify-between">
+                <dt class="opacity-60">Added on</dt>
+                <dd class="font-medium">{{ item.date_added ? (item.date_added | date:'mediumDate') : '—' }}</dd>
+            </div>
+            @if (item.is_purchased && item.purchased_date) {
+            <div class="flex items-center justify-between">
+                <dt class="opacity-60">Bought on</dt>
+                <dd class="font-medium">{{ item.purchased_date | date:'mediumDate' }}</dd>
+            </div>
+            }
+        </dl>
+        <div class="pt-3 mt-3 border-t" style="border-color: var(--color-bg-600);">
+            <p class="mb-1 text-xs opacity-60">Description</p>
+            <p class="text-sm break-words whitespace-pre-wrap">{{ item.note || 'No description added.' }}</p>
+        </div>
+    </section>
+
+    <!-- Bought -->
+    <div>
+        <button (click)="toggleBought()"
+            class="w-full py-3.5 font-semibold transition rounded-2xl active:scale-95"
+            [ngClass]="item.is_purchased ? 'border border-emerald-500/50 text-emerald-500' : 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30'">
+            <i class="mr-2 fa-solid" [ngClass]="item.is_purchased ? 'fa-rotate-left' : 'fa-check'"></i>
+            {{ item.is_purchased ? 'Mark as not bought' : 'Mark as bought' }}
+        </button>
+        @if (saved > 0) {
+        <p class="mt-2 text-[11px] text-center opacity-60">
+            The {{ currency }}{{ saved | number:'1.0-0' }} you saved stays deducted from your income, as money spent on this wish.
+        </p>
+        }
+    </div>
+</div>
+} @else {
+<div class="py-16 text-center opacity-60">
+    <i class="mb-3 text-4xl fa-solid fa-circle-question"></i>
+    <p class="text-sm">This wish could not be found.</p>
+</div>
+}

@@ -7,6 +7,7 @@ import { UserService } from '../../service/localStorage/user.service';
 import { SavingComponent } from '../../component/income-components/saving/saving.component';
 import { WishlistComponent } from '../../component/income-components/wishlist/wishlist.component';
 import { SavingsService } from '../../service/localStorage/savings.service';
+import { WishlistService } from '../../service/localStorage/wishlist.service';
 /**
  * Component for managing and visualizing user salary, budgets, and financial metrics.
  * Provides views for tracking income and monthly budget planning.
@@ -118,6 +119,12 @@ export class SalaryComponent implements OnInit {
 
   totalSavings: number = 0;
 
+  /** Money set aside for wishes (net). It is deducted from the income balance. */
+  wishlistSaved: number = 0;
+
+  /** True while a full-page wish screen (details / form) is open, so the tab bar is hidden */
+  wishlistSubView: boolean = false;
+
   /** All available income sources (used by modal chips and badges) */
   incomeSources = INCOME_SOURCES;
 
@@ -145,7 +152,8 @@ export class SalaryComponent implements OnInit {
     private salaryService: SalaryService,
     private expenseService: ExpenseService,
     private userService: UserService,
-    private savingsService: SavingsService
+    private savingsService: SavingsService,
+    private wishlistService: WishlistService
   ) {
     this.userCurrancy = this.userService.getValue<string>('currency') || '';
     this.viewMode = this.userService.getValue<'salary' | 'budget' | 'saving' | 'wishlist'>('salary_view_mode') || 'salary';
@@ -197,6 +205,7 @@ export class SalaryComponent implements OnInit {
     this.totalIncome = this.filteredTransactions.reduce((acc, t) => acc + (t.amount || 0), 0);
     this.totalBudget = this.filteredTransactions.reduce((acc, t) => acc + (t.budget || 0), 0);
     this.totalSavings = this.savingsService.getTotalSavingsFromIncome() > 0 ? this.savingsService.getTotalSavingsFromIncome() : 0;
+    this.wishlistSaved = Math.max(this.wishlistService.getTotalSaved(), 0);
     this.salaryGrowth = this.salaryGrowthFunction(allTransactions);
     this.dateMetrics = this.dateMetricsFunction();
     this.dailyAllowed = this.dailyAllowedFunction();

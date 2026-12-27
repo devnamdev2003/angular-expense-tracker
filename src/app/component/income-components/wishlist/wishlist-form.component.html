@@ -1,0 +1,137 @@
+<div class="pb-24 space-y-5 animate-fade-in">
+
+    <header>
+        <h2 class="text-2xl font-bold">{{ isEdit ? 'Edit wish' : 'New wish' }}</h2>
+        <p class="mt-1 text-sm opacity-60">
+            {{ isEdit ? 'Update the details of this wish.' : 'Add something you want to save for.' }}
+        </p>
+    </header>
+
+    <!-- Basics -->
+    <section class="p-4 space-y-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+
+        <div>
+            <label for="wl-name" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Item name</label>
+            <div class="relative">
+                <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-tag"></i></span>
+                <input id="wl-name" type="text" [(ngModel)]="form.name" maxlength="50"
+                    placeholder="e.g. Noise-cancelling headphones"
+                    class="w-full py-2.5 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                    [class.border-red-500]="submitted && nameError"
+                    style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+            </div>
+            @if (submitted && nameError) {
+            <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ nameError }}</p>
+            }
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label for="wl-price" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Price ({{ currency }})</label>
+                <div class="relative">
+                    <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-money-bill-wave"></i></span>
+                    <input id="wl-price" type="number" [(ngModel)]="form.price" min="1" max="100000000" placeholder="0.00"
+                        class="w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                        [class.border-red-500]="submitted && priceError"
+                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                </div>
+                @if (submitted && priceError) {
+                <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ priceError }}</p>
+                }
+            </div>
+
+            <div>
+                <label for="wl-date" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Target date</label>
+                <div class="relative">
+                    <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-calendar-day"></i></span>
+                    <input id="wl-date" type="date" [(ngModel)]="form.target_date" [min]="today"
+                        class="w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                        [class.border-red-500]="submitted && targetDateError"
+                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+                </div>
+                @if (submitted && targetDateError) {
+                <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ targetDateError }}</p>
+                } @else {
+                <p class="text-[11px] opacity-50 mt-1.5">Optional. The date by which you want this.</p>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Priority -->
+    <section class="p-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <p class="mb-2 text-xs font-semibold tracking-wide uppercase opacity-60">Priority</p>
+        <div class="grid grid-cols-3 gap-2">
+            @for (p of priorities; track p.key) {
+            <button type="button" (click)="form.priority = p.key"
+                class="flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium border rounded-xl transition-colors"
+                [ngClass]="form.priority === p.key ? p.badge : 'opacity-70'"
+                [style.background-color]="form.priority === p.key ? '' : 'var(--color-bg-500)'"
+                [style.border-color]="form.priority === p.key ? '' : 'var(--color-bg-600)'">
+                <i class="text-xs fa-solid" [ngClass]="p.icon"></i>{{ p.label }}
+            </button>
+            }
+        </div>
+    </section>
+
+    <!-- Savings plan -->
+    <section class="p-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <label for="wl-plan" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Monthly savings plan ({{ currency }})</label>
+        <div class="relative">
+            <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-piggy-bank"></i></span>
+            <input id="wl-plan" type="number" [(ngModel)]="form.monthly_plan" min="0" max="100000000"
+                placeholder="How much will you save each month?"
+                class="w-full py-2.5 pl-10 pr-3 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"
+                [class.border-red-500]="submitted && planError"
+                style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
+        </div>
+        @if (submitted && planError) {
+        <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ planError }}</p>
+        }
+
+        @if (suggestion > 0) {
+        <div class="flex items-center justify-between gap-3 p-3 mt-3 text-xs rounded-xl bg-pink-500/10 text-pink-500">
+            <span>
+                <i class="mr-1 fa-solid fa-lightbulb"></i>
+                Save about <strong>{{ currency }}{{ suggestion | number:'1.0-0' }}</strong> per month
+                ({{ monthsAvailable }} {{ monthsAvailable === 1 ? 'month' : 'months' }} left).
+            </span>
+            <button type="button" (click)="useSuggestion()" class="font-semibold underline shrink-0">Use this</button>
+        </div>
+        } @else {
+        <p class="text-[11px] opacity-50 mt-2">
+            Set a price and a target date to get a suggested monthly amount. You can change the plan any time.
+        </p>
+        }
+    </section>
+
+    <!-- Description -->
+    <section class="p-4 rounded-2xl"
+        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <div class="flex items-center justify-between mb-1.5">
+            <label for="wl-note" class="text-xs font-semibold tracking-wide uppercase opacity-60">Description</label>
+            <span class="text-[11px] opacity-50">{{ (form.note || '').length }}/{{ noteMaxLength }}</span>
+        </div>
+        <textarea id="wl-note" [(ngModel)]="form.note" rows="4" [attr.maxlength]="noteMaxLength"
+            placeholder="Colour, size, where to buy, why you want it…"
+            class="w-full px-4 py-2.5 transition-colors border resize-none rounded-xl focus:outline-none focus:border-pink-500"
+            [class.border-red-500]="submitted && noteError"
+            style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;"></textarea>
+        @if (submitted && noteError) {
+        <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ noteError }}</p>
+        }
+    </section>
+
+    <!-- Actions -->
+    <div class="flex gap-3">
+        <button (click)="cancel()" class="flex-1 py-3.5 font-medium transition border rounded-2xl hover:opacity-80"
+            style="background-color: var(--color-bg-100); border-color: var(--color-bg-600); color: inherit;">Cancel</button>
+        <button (click)="save()"
+            class="flex-1 py-3.5 font-semibold text-white transition shadow-lg bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl shadow-pink-500/30 active:scale-95">
+            {{ isEdit ? 'Save changes' : 'Add wish' }}
+        </button>
+    </div>
+</div>

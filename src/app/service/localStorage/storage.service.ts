@@ -143,6 +143,8 @@ export class StorageService {
     note: "",
     date_added: "",
     target_date: "",
+    monthly_plan: 0,
+    savings: [],
     is_purchased: false,
     purchased_date: ""
   };

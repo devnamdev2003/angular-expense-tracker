@@ -155,15 +155,25 @@ The **Financial Dashboard** is a single screen with **four tabs** — **Income |
     * Month selection validation
 
 * 🎁 **Wishlist Planner** *(Wishlist tab)*
-  * **Add wishes** with an **item name**, **price**, **priority** (🔥 High / ⚡ Medium / 🍃 Low), an optional **target date** (*"by when do I want this?"*) and an optional **description** (up to **500 characters**, with a live counter).
-  * **Clean list view:** every wish shows a round check button, its **title, priority badge, days left and amount**. The days-left label reads *"12 days left"*, *"Due today"* or *"Overdue by 3 days"* and turns **amber** (7 days or fewer) or **red** (overdue).
+  * **Add wishes** with an **item name**, **price**, **priority** (🔥 High / ⚡ Medium / 🍃 Low), an optional **target date** (*"by when do I want this?"*), an optional **monthly savings plan** and an optional **description** (up to **500 characters**, with a live counter). Adding and editing happen on a **full-page form**, not a pop-up.
+  * **Clean list view:** every wish shows a round check button, its **title, priority badge, days left and amount**, plus a thin **progress bar** once you have saved money for it. The days-left label reads *"12 days left"*, *"Due today"* or *"Overdue by 3 days"* and turns **amber** (7 days or fewer) or **red** (overdue).
   * **Sorting** with the sort dropdown: *Priority: High → Low* (default), *Priority: Low → High*, *Amount: High → Low*, *Amount: Low → High* or *Nearest target date*. Pending wishes always stay above bought ones.
   * **Filter tabs:** *All* (shown by default), *Pending* and *Bought*, each with a count.
-  * **Mark as bought** by tapping the round check button on a card — it turns solid green (tap again to undo).
-  * **Summary card & savings coverage:** shows the **Wishlist Total**, your current **Savings** (from the Savings tab), the amount **Still Needed**, and a progress bar of how much of your pending wishlist your savings already cover.
-  * **Edit / delete:** tap a wish to edit it, or use the delete button that appears when hovering over a card on desktop.
-  * **Compact add/edit form:** Price and Target date sit side by side, with validation for the name (max 50 characters), price (> 0), target date (cannot be in the past) and description (max 500 characters).
-  * Wishlist items are stored in LocalStorage and are included in **JSON export/import** and **Cloud Backup**. The target date is optional, so existing items keep working.
+  * **Mark as bought** by tapping the round check button on a card (or the button on the details page) — it turns solid green (tap again to undo).
+  * **Summary card & progress:** shows the **Wishlist Total**, how much you have **Saved** toward your pending wishes, the amount **Still Needed**, and a progress bar of how much of your pending wishlist is already funded.
+
+  **💰 Savings per wish** *(new)*
+  * **Tap any wish to open its full-page details screen** with a progress card (*saved so far / goal*, remaining amount, target date, time left) and a status chip: **On track**, **Behind plan**, **Ready to buy**, **Past target date** or **Bought**.
+  * **Monthly plan:** set it in the wish's **add / edit form**. The form **suggests an amount** — *(price − already saved) ÷ months left until the target date* — and you can apply it with one tap. The details page then shows a **"Saved this month" progress bar** against the plan.
+  * **Add money / Withdraw:** tap the **+** button in the *Savings history* header to open a **pop-up form** (like the other forms in the app) for deposits and withdrawals (amount, date, note). Quick buttons fill in your *monthly plan* or the *remaining* amount. Withdrawals can never exceed what is saved in that wish.
+  * **Savings history:** entries are grouped by month, showing what you saved against your plan (✓ when the plan was met). Each entry has an **edit** (pencil) and a **delete** (trash) icon, so you can correct an amount, date or note later — the income balance is adjusted automatically.
+  * **Automatically deducted from your income:** every amount you add to a wish is subtracted from the **Current Balance** on the **Income** tab (a note under the balance shows how much is set aside for the wishlist). Withdrawing, removing an entry or deleting a wish returns the money. A deposit cannot be larger than your available income balance. When you mark a wish as bought, the money stays deducted — it has been spent on that wish.
+  * **Delete** a wish from its details page (the saved money is returned to your balance after a confirmation).
+
+  **⬅️ Back button behaviour**
+  * The details page, the add/edit wish form and the add/edit-money pop-up all use the browser history, so the **phone's back button, the browser back button and the top-bar back arrow** go back **one step** — closing the pop-up, or returning from details to the wishlist — instead of closing the app. Saving a new wish opens its details page, and Back from there returns to the list.
+
+  * Wishlist data (including each wish's plan and savings history) is stored in LocalStorage and included in **JSON export/import** and **Cloud Backup**. Older backups and wishes without a plan or savings keep working.
 
 ---
 
@@ -300,5 +310,4 @@ For developers and contributors, detailed code-level documentation is available 
     <img src="https://exwise.vercel.app/assets/appScreenshot/settings.jpg" alt="settings" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/budget.jpg" alt="budget" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/list.jpg" alt="list" style="width: 200px; border-radius: 8px;">
-    <img src="https://exwise.vercel.app/assets/appScreenshot/wishlist.jpg" alt="list" style="width: 200px; border-radius: 8px;">
 </div>

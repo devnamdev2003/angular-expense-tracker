@@ -3,6 +3,7 @@
 
     <div class="relative h-full max-w-3xl p-4 mx-auto md:p-8">
 
+        @if (!wishlistSubView) {
         <header class="mb-5 animate-fade-in">
             <div
                 class="relative flex w-full h-10 bg-[var(--color-surface)] rounded-full shadow-md transition-all duration-300 ease-out select-none cursor-pointer">
@@ -50,6 +51,7 @@
 
             </div>
         </header>
+        }
 
         @if (viewMode === 'saving') {
 
@@ -60,7 +62,7 @@
         } @else if (viewMode === 'wishlist') {
 
         <div>
-            <app-wishlist></app-wishlist>
+            <app-wishlist (subViewChange)="wishlistSubView = $event"></app-wishlist>
         </div>
 
         } @else {
@@ -96,7 +98,7 @@
                         <h2 class="mb-6 text-3xl font-bold tracking-tight md:text-5xl">
                             {{ userCurrancy }}
                             @if(viewMode === 'salary') {
-                            {{ (totalIncome - totalExpense) - totalSavings | number:'1.2-2' }}
+                            {{ (totalIncome - totalExpense) - totalSavings - wishlistSaved | number:'1.2-2' }}
                             } @else {
                             {{ (totalBudget - totalExpense) | number:'1.2-2' }}
                             }
@@ -128,6 +130,13 @@
                                 </p>
                             </div>
                         </div>
+
+                        @if (viewMode === 'salary' && wishlistSaved > 0) {
+                        <p class="flex items-center gap-2 mt-4 text-[11px] font-medium opacity-80">
+                            <i class="fa-solid fa-gift"></i>
+                            {{ userCurrancy }}{{ wishlistSaved | number:'1.2-2' }} set aside for your wishlist
+                        </p>
+                        }
                     </div>
 
                 </div>
