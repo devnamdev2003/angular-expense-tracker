@@ -5,7 +5,8 @@
     <i class="text-2xl text-violet-600 fa-solid fa-building-columns"></i>
     <span class="flex-1">
         <span class="block text-sm font-semibold">Bank Balances</span>
-        <span class="block text-xs text-violet-500">{{ accounts.length }} {{ accounts.length === 1 ? 'Account' : 'Accounts' }}</span>
+        <span class="block text-xs text-violet-500">{{ accounts.length }} {{ accounts.length === 1 ? 'Account' :
+            'Accounts' }}</span>
     </span>
     <span class="font-bold">{{ money(total) }}</span>
     <i class="text-violet-600 fa-solid fa-chevron-right"></i>
@@ -13,8 +14,10 @@
 } @else {
 <div class="pb-20 rounded-2xl bg-[var(--bb-page)] text-[var(--bb-text)]">
     <div class="space-y-3">
-        <div class="relative flex items-center gap-4 px-5 overflow-hidden text-white shadow-lg py-7 rounded-2xl bg-gradient-to-br from-[#7c3aed] to-[#5b21d6] shadow-violet-500/30">
-            <svg class="absolute inset-x-0 bottom-0 w-full h-1/2" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <div
+            class="relative flex items-center gap-4 px-5 overflow-hidden text-white shadow-lg py-7 rounded-2xl bg-gradient-to-br from-[#7c3aed] to-[#5b21d6] shadow-violet-500/30">
+            <svg class="absolute inset-x-0 bottom-0 w-full h-1/2" viewBox="0 0 100 40" preserveAspectRatio="none"
+                aria-hidden="true">
                 <path d="M0 24C20 8 36 34 58 28S84 6 100 12V40H0Z" fill="#fff" fill-opacity=".12" />
             </svg>
             <span class="relative flex items-center justify-center rounded-full w-14 h-14 bg-white/20">
@@ -25,12 +28,20 @@
                 <p class="text-3xl font-bold">{{ money(total) }}</p>
             </div>
         </div>
-
+        @if (share !== null) {
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-[var(--bb-soft)]">
+            <i class="text-3xl text-[var(--bb-accent)] fa-solid fa-chart-simple"></i>
+            <p class="text-sm font-medium max-w-[15rem]">Your bank balance is {{ share | number:'1.0-1' }}% of your net
+                worth.</p>
+        </div>
+        }
         @for (account of accounts; track account.id) {
         <div class="flex items-center bg-[var(--bb-card)] shadow-md rounded-2xl shadow-violet-900/5">
-            <button type="button" (click)="go('form', account)" class="flex items-center flex-1 min-w-0 gap-3 py-4 pl-4 text-left">
+            <button type="button" (click)="go('form', account)"
+                class="flex items-center flex-1 min-w-0 gap-3 py-4 pl-4 text-left">
                 @if (noLogo.has(account.bank_name)) {
-                <span class="flex items-center justify-center font-bold text-white rounded-full w-11 h-11 shrink-0 bg-[#4f46e5]">
+                <span
+                    class="flex items-center justify-center font-bold text-white rounded-full w-11 h-11 shrink-0 bg-[#4f46e5]">
                     {{ account.bank_name.charAt(0).toUpperCase() }}
                 </span>
                 } @else {
@@ -50,13 +61,6 @@
         </div>
         } @empty {
         <p class="py-8 text-sm text-center text-[var(--bb-muted)]">No accounts yet. Tap + to add your first bank.</p>
-        }
-
-        @if (share !== null) {
-        <div class="flex items-center gap-4 p-4 rounded-2xl bg-[var(--bb-soft)]">
-            <i class="text-3xl text-[var(--bb-accent)] fa-solid fa-chart-simple"></i>
-            <p class="text-sm font-medium max-w-[15rem]">Your bank balance is {{ share | number:'1.0-1' }}% of your net worth.</p>
-        </div>
         }
     </div>
 
@@ -84,12 +88,16 @@
         </div>
 
         @if (view === 'form') {
+        <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-violet-500/15">
+            <i class="text-4xl text-violet-600 fa-solid fa-building-columns"></i>
+        </div>
         <form (submit)="save()">
             <label class="block mb-4">
                 <span class="block mb-2 text-sm opacity-60">Bank Name</span>
                 <span class="relative block">
                     <span class="absolute left-4 top-3 opacity-40"><i class="fa-solid fa-building-columns"></i></span>
-                    <input type="text" [(ngModel)]="bankName" name="bankName" maxlength="40" placeholder="e.g. SBI, HDFC, ICICI"
+                    <input type="text" [(ngModel)]="bankName" name="bankName" maxlength="40"
+                        placeholder="e.g. SBI, HDFC, ICICI"
                         class="w-full py-3 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-indigo-500"
                         style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
                 </span>
@@ -98,7 +106,8 @@
                 <span class="block mb-2 text-sm opacity-60">Current Balance</span>
                 <span class="relative block">
                     <span class="absolute left-4 top-3 opacity-40"><i class="fa-solid fa-money-bill-1-wave"></i></span>
-                    <input type="number" [(ngModel)]="balance" name="balance" inputmode="decimal" step="any" placeholder="0.00"
+                    <input type="number" [(ngModel)]="balance" name="balance" inputmode="decimal" step="any"
+                        placeholder="0.00"
                         class="w-full py-3 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-indigo-500"
                         style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">
                 </span>
@@ -107,22 +116,29 @@
             <p class="text-xs text-red-500" role="alert">{{ error }}</p>
             }
             <div class="flex gap-3 mt-6">
-                <button type="button" (click)="back()" class="flex-1 py-4 font-bold border rounded-xl active:scale-95"
-                style="background-color: var(--color-bg-500); border-color: var(--color-bg-600);">Cancel</button>
+                <button type="button" (click)="back()"
+                    class="flex-1 py-3 font-semibold border rounded-xl active:scale-95"
+                    style="background-color: var(--color-bg-500); border-color: var(--color-bg-600);">Cancel</button>
                 <button type="submit"
-                    class="flex-1 py-4 font-bold text-white transition bg-indigo-500 shadow-lg rounded-xl shadow-indigo-500/25 hover:bg-indigo-600 active:scale-95">
+                    class="flex-1 py-3 font-semibold text-white transition bg-indigo-500 shadow-lg rounded-xl shadow-indigo-500/25 hover:bg-indigo-600 active:scale-95">
                     {{ selected ? 'Update' : 'Save' }}
                 </button>
             </div>
         </form>
         } @else {
-        <p class="text-sm opacity-70">
-            Delete {{ selected?.bank_name }}? {{ money(selected?.balance ?? 0) }} will be removed from your total.
-        </p>
+        <div class="text-center">
+            <span class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-[var(--bb-danger-soft)]">
+                <i class="text-2xl text-red-500 fa-solid fa-trash-can"></i>
+            </span>
+            <h3 class="mt-3 text-lg font-bold">Delete {{ selected?.bank_name }}?</h3>
+            <p class="mt-1 text-sm text-[var(--bb-muted)]">{{ money(selected?.balance ?? 0) }} will be removed from your
+                total.</p>
+        </div>
         <div class="flex gap-3 mt-6">
-            <button type="button" (click)="back()" class="flex-1 py-4 font-bold border rounded-xl active:scale-95"
+            <button type="button" (click)="back()" class="flex-1 py-3 font-semibold border rounded-xl active:scale-95"
                 style="background-color: var(--color-bg-500); border-color: var(--color-bg-600);">Cancel</button>
-            <button type="button" (click)="remove()" class="flex-1 py-4 font-bold text-white bg-red-500 rounded-xl active:scale-95">
+            <button type="button" (click)="remove()"
+                class="flex-1 py-3 font-semibold text-white bg-red-500 rounded-xl active:scale-95">
                 Delete
             </button>
         </div>
