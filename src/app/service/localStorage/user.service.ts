@@ -1,6 +1,13 @@
 import { Injectable } from '@angular/core';
 import { StorageService } from './storage.service';
 
+/** A bank account whose balance the user tracks manually. */
+export interface BankAccount {
+  id: string;
+  bank_name: string;
+  balance: number;
+}
+
 /**
  * Interface representing a user profile and application settings.
  */
@@ -58,6 +65,9 @@ export interface User {
 
   /** */
   is_backup_enable: boolean;
+
+  /** Manually maintained bank balances. */
+  bank_accounts: BankAccount[];
 }
 
 /**

@@ -3,7 +3,7 @@
 
     <div class="relative h-full max-w-3xl p-4 mx-auto md:p-8">
 
-        @if (!wishlistSubView) {
+        @if (!wishlistSubView && !bankSubView) {
         <header class="mb-5 animate-fade-in">
             <div
                 class="relative flex w-full h-10 bg-[var(--color-surface)] rounded-full shadow-md transition-all duration-300 ease-out select-none cursor-pointer">
@@ -69,6 +69,7 @@
 
         <main class="space-y-6">
 
+            @if (!bankSubView) {
             <section class="relative overflow-hidden text-white transition-all duration-500 rounded-3xl group"
                 [ngClass]="viewMode === 'salary' ? 'shadow-2xl shadow-indigo-500/20' : 'shadow-2xl shadow-emerald-500/20'">
 
@@ -141,6 +142,13 @@
 
                 </div>
             </section>
+            }
+
+            @if (viewMode === 'salary') {
+            <app-bank-accounts (subViewChange)="bankSubView = $event"></app-bank-accounts>
+            }
+
+            @if (!bankSubView) {
 
             @if (viewMode !== 'salary') {
             <section class="grid grid-cols-3 gap-3 md:gap-4  " style="animation-delay: 0.1s;">
@@ -327,9 +335,10 @@
                 }
             </div>
 
+            }
         </main>
 
-        @if (viewMode === 'salary' || (viewMode === 'budget' && !hasBudgetForCurrentMonth)) {
+        @if (!bankSubView && (viewMode === 'salary' || (viewMode === 'budget' && !hasBudgetForCurrentMonth))) {
         <button (click)="openModal()"
             class="fixed z-40 flex items-center justify-center w-14 h-14 text-2xl text-white transition duration-200 rounded-full shadow-xl bottom-16 right-6 bg-indigo-500 shadow-indigo-500/40 hover:bg-indigo-600 active:scale-90 animate-bounce-subtle group">
             <i class="transition-transform duration-300 fa-solid fa-plus group-hover:rotate-90"></i>

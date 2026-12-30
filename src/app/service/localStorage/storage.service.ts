@@ -86,6 +86,7 @@ export class StorageService {
     graph_view_type: "month",
     salary_view_mode: "salary",
     is_backup_enable: false,
+    bank_accounts: [],
   };
 
   /** Schema for salary */

@@ -6,6 +6,7 @@ import { ExpenseService, Expense } from '../../service/localStorage/expense.serv
 import { UserService } from '../../service/localStorage/user.service';
 import { SavingComponent } from '../../component/income-components/saving/saving.component';
 import { WishlistComponent } from '../../component/income-components/wishlist/wishlist.component';
+import { BankAccountsComponent } from '../../component/income-components/bank-accounts/bank-accounts.component';
 import { SavingsService } from '../../service/localStorage/savings.service';
 import { WishlistService } from '../../service/localStorage/wishlist.service';
 /**
@@ -15,7 +16,7 @@ import { WishlistService } from '../../service/localStorage/wishlist.service';
 @Component({
   selector: 'app-salary',
   standalone: true,
-  imports: [CommonModule, FormsModule, SavingComponent, WishlistComponent],
+  imports: [CommonModule, FormsModule, SavingComponent, WishlistComponent, BankAccountsComponent],
   templateUrl: './salary.component.html',
   styleUrls: ['./salary.component.css']
 })
@@ -23,6 +24,9 @@ export class SalaryComponent implements OnInit {
 
   /** Current active view mode of the component */
   viewMode: 'salary' | 'budget' | 'saving' | 'wishlist' = 'salary';
+
+  /** True while the Bank Balances page replaces the Income tab content. */
+  bankSubView = false;
 
   /** Reference to the amount input field in the modal for auto-focusing */
   @ViewChild('amountInput') amountInput!: ElementRef;

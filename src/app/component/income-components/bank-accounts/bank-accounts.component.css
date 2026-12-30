@@ -1,0 +1,21 @@
+/* Colors follow the app's theme: Settings adds the .dark class to <html>. */
+:host {
+    display: block;
+    --bb-page: #f9f8fe;
+    --bb-card: #ffffff;
+    --bb-text: #17163a;
+    --bb-muted: #6b6a85;
+    --bb-soft: #eeeafd;
+    --bb-accent: #6d28d9;
+    --bb-danger-soft: #fef2f2;
+}
+
+:host-context(.dark) {
+    --bb-page: #000000;
+    --bb-card: #111827;
+    --bb-text: #f9fafb;
+    --bb-muted: #9ca3af;
+    --bb-soft: #1e1b3a;
+    --bb-accent: #a78bfa;
+    --bb-danger-soft: #2a1620;
+}
