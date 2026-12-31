@@ -8,9 +8,9 @@
 
     <!-- SEO Management -->
     <meta name="description"
-        content="ExWise is a mobile-first, privacy-focused expense tracker app built with Angular and Tailwind. Track daily expenses, set budgets, plan your wishlist, and analyze spending habits locally without a server.">
+        content="ExWise is a mobile-first, privacy-focused expense tracker app built with Angular and Tailwind. Track daily expenses, set budgets, manage payment sources, plan your wishlist, and analyze spending habits locally without a server.">
     <meta name="keywords"
-        content="expense tracker, finance app, budget planner, wishlist planner, savings goals, personal finance, angular app, mobile-first, localstorage, privacy focused, exwise, offline finance, pwa">
+        content="expense tracker, finance app, budget planner, wishlist planner, payment sources, bank balance, savings goals, personal finance, angular app, mobile-first, localstorage, privacy focused, exwise, offline finance, pwa">
     <meta name="author" content="devnamdev">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://exwise.vercel.app/">
@@ -625,6 +625,27 @@
                         Plan what you want to buy. Set a <strong>Priority</strong> and a <strong>Target Date</strong>,
                         save a little every month with a <strong>Monthly Plan</strong>, and track progress and savings history on a full
                         details page. Money you save is <strong>deducted from your income</strong> automatically.
+                    </p>
+                </div>
+
+                <!-- Payment Sources Feature -->
+                <div class="glass p-8 rounded-3xl border border-white/5 reveal delay-200 hover-card cursor-default">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-cyan-600/20 rounded-xl flex items-center justify-center text-cyan-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2" />
+                                <path d="M2 10h20" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Payment Sources</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Track balances for your <strong>Bank, Card, UPI Lite and Cash</strong>. Expenses are deducted
+                        automatically, overspending is blocked, and you can <strong>transfer money</strong> between
+                        sources. Hide amounts with one tap.
                     </p>
                 </div>
 

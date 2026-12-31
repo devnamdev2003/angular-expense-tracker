@@ -166,7 +166,7 @@
 <li>💰 <strong>Amount</strong></li>
 <li>📅 <strong>Date &amp; Time</strong></li>
 <li>🏷️ <strong>Category</strong> (chosen from a dropdown list)</li>
-<li>💳 <strong>Payment Mode</strong></li>
+<li>💳 <strong>Payment Source</strong> (optional, see <em>Payment Sources</em> below). If the amount is more than the source&#39;s balance, an error appears under the amount field and the expense is not saved.</li>
 <li>📍 <strong>Location</strong> (chosen from a dropdown list or manually typed)</li>
 <li>📝 <strong>Note</strong> (chosen from a dropdown list or manually typed)</li>
 <li>💡 <strong>Extra Spending</strong></li>
@@ -205,10 +205,11 @@
 </li>
 <li><p>Users can:</p>
 <ul>
-<li>🔍 <strong>Search</strong> expenses quickly by typing keywords (category, note, or payment mode).</li>
+<li>🔍 <strong>Search</strong> expenses quickly by typing keywords (note or location).</li>
 <li>🧾 <strong>Sort</strong> expenses by date, amount, or category.</li>
-<li>🎯 <strong>Filter</strong> by category, date, extra spending, and payment mode.</li>
-<li>🖱️ Tap any entry to open a <strong>modal</strong> with complete details and options to <strong>edit</strong> or <strong>delete</strong> the expense.</li>
+<li>🎯 <strong>Filter</strong> by category, date, extra spending, and payment source.</li>
+<li>🖱️ Tap any entry to open a <strong>modal</strong> with complete details and options to <strong>edit</strong> or <strong>delete</strong> the expense. Editing checks the source balance too, and deleting returns the money to the source.</li>
+<li>Expenses saved before payment sources existed still show their old payment mode. Choosing a source for one deducts its amount from that source&#39;s current balance.</li>
 </ul>
 </li>
 </ul>
@@ -216,10 +217,24 @@
 <h3>5. <strong>Financial Dashboard (Income, Budget, Savings &amp; Wishlist)</strong></h3>
 <p>The <strong>Financial Dashboard</strong> is a single screen with <strong>four tabs</strong> — <strong>Income | Budget | Savings | Wishlist</strong> — centered at the top. It transitions between total income tracking, granular monthly budgeting, savings goals and a purchase wishlist, along with advanced filtering capabilities for deeper financial insights.</p>
 <ul>
-<li><strong>Income</strong> – record income from all sources and see your balance.</li>
+<li><strong>Income</strong> – record income from all sources, see your balance and manage your <strong>Payment Sources</strong>.</li>
 <li><strong>Budget</strong> – set a monthly limit and track daily spending against it.</li>
 <li><strong>Savings</strong> – set a savings goal and record the money you put aside.</li>
 <li><strong>Wishlist</strong> – plan the things you want to buy, with priorities and target dates <em>(see below)</em>.</li>
+</ul>
+<h4>🏦 Payment Sources <em>(Income tab)</em></h4>
+<ul>
+<li>Add your bank accounts, cards, UPI Lite or cash, each with a <strong>name</strong>, <strong>type</strong> and <strong>current balance</strong>. One source can be set as the <strong>default</strong> for new expenses.</li>
+<li>See the <strong>total active balance</strong>, and sort sources by <em>Recent</em>, <em>Name</em> or <em>Amount</em>.</li>
+<li><strong>Automatic balance:</strong> adding an expense deducts it from the chosen source; editing or deleting the expense adjusts it back. Choosing <strong>None</strong> changes no balance.</li>
+<li><strong>No overspending:</strong> an expense larger than the source&#39;s balance is blocked. This applies to every source type, including cards.</li>
+<li><strong>Transfer Money</strong> between sources. You cannot transfer more than the source holds.</li>
+<li>A source used by expenses is <strong>archived</strong> instead of deleted, and can be restored.</li>
+<li>Source balances are kept separately from the Income balance: recording income does not add money to a source.</li>
+</ul>
+<h4>👁️ Hide Amounts</h4>
+<ul>
+<li>Tap the <strong>eye</strong> button on the Income, Savings, Wishlist or Payment Sources screens to hide or show money amounts.</li>
 </ul>
 <p><strong>Key capabilities include:</strong></p>
 <ul>
@@ -334,7 +349,7 @@
 <li>📤 <strong>Import Data</strong> — Upload and import expense data into the application</li>
 <li>🔄 <strong>Update App</strong> — Update the application to the latest available version</li>
 <li>☁️ <strong>Data Backup</strong> — Enable automatic or manual data backup for data safety. When enabled, a backend API runs automatically in the background to upload your data to the database.</li>
-<li>❓ <strong><a href="https://devnamdev2003.github.io/angular-expense-tracker/public/help.html">Help &amp; Support</a></strong> — Redirects to the external help center for FAQs, guides, and customer support</li>
+<li>❓ <strong><a href="https://exwise.vercel.app/help">Help &amp; Support</a></strong> — Opens the help page for FAQs, guides, and customer support</li>
 <li>➕ <strong>Add Category</strong> — Create custom categories for better expense organization</li>
 <li>✏️ <strong>Edit Category</strong> — Update or rename existing categories</li>
 <li>❌ <strong>Delete Category</strong> — Remove unused or incorrect categories</li>
@@ -412,6 +427,9 @@ This page can be accessed from <strong>Settings → Cloud Backup</strong> and he
 <li>Save your <strong>Backup Key</strong> securely.</li>
 <li>Use <strong>Restore from Backup Key</strong> when reinstalling or changing devices.</li>
 </ol>
+<h2>🤖 8. AI Assistant</h2>
+<p>Ask questions about your expenses in a chat. This option appears only for users who have AI access enabled.</p>
+<hr>
 <h2>📱 Mobile-First Design</h2>
 <ul>
 <li>The application is specifically designed for <strong>mobile devices</strong>.</li>

@@ -51,7 +51,7 @@ Allows users to add new expense entries through a form. Input fields include:
 * 💰 **Amount**
 * 📅 **Date & Time**
 * 🏷️ **Category** (chosen from a dropdown list)
-* 💳 **Payment Mode**
+* 💳 **Payment Source** (optional, see *Payment Sources* below). If the amount is more than the source's balance, an error appears under the amount field and the expense is not saved.
 * 📍 **Location** (chosen from a dropdown list or manually typed)
 * 📝 **Note** (chosen from a dropdown list or manually typed)
 * 💡 **Extra Spending**
@@ -84,10 +84,11 @@ All expenses are stored in the device's **LocalStorage** and reflected immediate
 * Displays all user expenses in a scrollable, and sortable list.
 * Users can:
 
-  * 🔍 **Search** expenses quickly by typing keywords (category, note, or payment mode).
+  * 🔍 **Search** expenses quickly by typing keywords (note or location).
   * 🧾 **Sort** expenses by date, amount, or category.
-  * 🎯 **Filter** by category, date, extra spending, and payment mode.
-  * 🖱️ Tap any entry to open a **modal** with complete details and options to **edit** or **delete** the expense.
+  * 🎯 **Filter** by category, date, extra spending, and payment source.
+  * 🖱️ Tap any entry to open a **modal** with complete details and options to **edit** or **delete** the expense. Editing checks the source balance too, and deleting returns the money to the source.
+  * Expenses saved before payment sources existed still show their old payment mode. Choosing a source for one deducts its amount from that source's current balance.
 
 ---
 
@@ -95,10 +96,24 @@ All expenses are stored in the device's **LocalStorage** and reflected immediate
 
 The **Financial Dashboard** is a single screen with **four tabs** — **Income | Budget | Savings | Wishlist** — centered at the top. It transitions between total income tracking, granular monthly budgeting, savings goals and a purchase wishlist, along with advanced filtering capabilities for deeper financial insights.
 
-* **Income** – record income from all sources and see your balance.
+* **Income** – record income from all sources, see your balance and manage your **Payment Sources**.
 * **Budget** – set a monthly limit and track daily spending against it.
 * **Savings** – set a savings goal and record the money you put aside.
 * **Wishlist** – plan the things you want to buy, with priorities and target dates *(see below)*.
+
+#### 🏦 Payment Sources *(Income tab)*
+
+* Add your bank accounts, cards, UPI Lite or cash, each with a **name**, **type** and **current balance**. One source can be set as the **default** for new expenses.
+* See the **total active balance**, and sort sources by *Recent*, *Name* or *Amount*.
+* **Automatic balance:** adding an expense deducts it from the chosen source; editing or deleting the expense adjusts it back. Choosing **None** changes no balance.
+* **No overspending:** an expense larger than the source's balance is blocked. This applies to every source type, including cards.
+* **Transfer Money** between sources. You cannot transfer more than the source holds.
+* A source used by expenses is **archived** instead of deleted, and can be restored.
+* Source balances are kept separately from the Income balance: recording income does not add money to a source.
+
+#### 👁️ Hide Amounts
+
+* Tap the **eye** button on the Income, Savings, Wishlist or Payment Sources screens to hide or show money amounts.
 
 **Key capabilities include:**
 
@@ -186,7 +201,7 @@ Provides customization and utility options for better personalization:
 * 📤 **Import Data** — Upload and import expense data into the application
 * 🔄 **Update App** — Update the application to the latest available version
 * ☁️ **Data Backup** — Enable automatic or manual data backup for data safety. When enabled, a backend API runs automatically in the background to upload your data to the database.
-* ❓ **[Help & Support](https://devnamdev2003.github.io/angular-expense-tracker/public/help.html)** — Redirects to the external help center for FAQs, guides, and customer support
+* ❓ **[Help & Support](https://exwise.vercel.app/help)** — Opens the help page for FAQs, guides, and customer support
 * ➕ **Add Category** — Create custom categories for better expense organization
 * ✏️ **Edit Category** — Update or rename existing categories
 * ❌ **Delete Category** — Remove unused or incorrect categories
@@ -256,6 +271,12 @@ This page can be accessed from **Settings → Cloud Backup** and helps users pro
 3. Save your **Backup Key** securely.
 4. Use **Restore from Backup Key** when reinstalling or changing devices.
 
+
+## 🤖 8. AI Assistant
+
+Ask questions about your expenses in a chat. This option appears only for users who have AI access enabled.
+
+---
 
 ## 📱 Mobile-First Design
 
