@@ -178,6 +178,12 @@
                                         </a>
                                 </li>
                                 <li>
+                                        <a href="#monthly_plan" 
+>
+                                            monthly_plan
+                                        </a>
+                                </li>
+                                <li>
                                         <a href="#name" 
 >
                                             name
@@ -205,6 +211,12 @@
                                         <a href="#purchased_date" 
 >
                                             purchased_date
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#savings" 
+>
+                                            savings
                                         </a>
                                 </li>
                                 <li>
@@ -294,6 +306,45 @@
 
 
 
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="monthly_plan"></a>
+                                        <span class="name "><b>monthly_plan</b>
+                                            <a href="#monthly_plan">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>monthly_plan:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Amount the user plans to put aside each month (0 = no plan)</p>
+</div>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                     <table class="table table-sm table-bordered">
@@ -465,6 +516,45 @@
                         <tbody>
                                 <tr>
                                     <td class="col-md-4">
+                                        <a name="savings"></a>
+                                        <span class="name "><b>savings</b>
+                                            <a href="#savings">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>savings:     <code>WishlistSaving[]</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>WishlistSaving[]</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Money put aside for this wish (deducted from the income balance)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
                                         <a name="target_date"></a>
                                         <span class="name "><b>target_date</b>
                                             <a href="#target_date">
@@ -540,6 +630,9 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
 import { StorageService } from &#x27;./storage.service&#x27;;
+import { WishlistSaving, SavingType, netSaved } from &#x27;./wishlist-plan.util&#x27;;
+
+export type { WishlistSaving, SavingType } from &#x27;./wishlist-plan.util&#x27;;
 
 /** Priority levels a wishlist item can have. */
 export type WishlistPriority &#x3D; &#x27;high&#x27; | &#x27;medium&#x27; | &#x27;low&#x27;;
@@ -556,6 +649,10 @@ export interface Wishlist {
     date_added: string;
     /** Optional date (YYYY-MM-DD) by which the user wants to achieve / buy this item */
     target_date: string;
+    /** Amount the user plans to put aside each month (0 &#x3D; no plan) */
+    monthly_plan: number;
+    /** Money put aside for this wish (deducted from the income balance) */
+    savings: WishlistSaving[];
     is_purchased: boolean;
     purchased_date: string;
 }
@@ -589,16 +686,20 @@ export class WishlistService {
         });
     }
 
-    /** Adds a new wishlist item (an id is generated). */
-    add(data: Omit&lt;Wishlist, &#x27;wishlist_id&#x27;&gt;): void {
-        if (!this.isBrowser()) return;
+    /** Adds a new wishlist item (an id is generated) and returns that id. */
+    add(data: Omit&lt;Wishlist, &#x27;wishlist_id&#x27; | &#x27;monthly_plan&#x27; | &#x27;savings&#x27;&gt; &amp; Partial&lt;Pick&lt;Wishlist, &#x27;monthly_plan&#x27; | &#x27;savings&#x27;&gt;&gt;): string {
+        if (!this.isBrowser()) return &#x27;&#x27;;
         const all &#x3D; this.getAll();
+        const id &#x3D; crypto.randomUUID();
         all.push({
             ...data,
-            wishlist_id: crypto.randomUUID(),
-            price: Math.round(Number(data.price) * 100) / 100
+            wishlist_id: id,
+            price: Math.round(Number(data.price) * 100) / 100,
+            monthly_plan: Math.max(Number(data.monthly_plan) || 0, 0),
+            savings: data.savings ?? []
         });
         this.storageService.updateWishlist(all);
+        return id;
     }
 
     /** Updates an existing wishlist item by id. */
@@ -628,6 +729,85 @@ export class WishlistService {
         });
     }
 
+    /** Returns one wish by id (or undefined). */
+    getById(wishlist_id: string): Wishlist | undefined {
+        return this.getAll().find(i &#x3D;&gt; i.wishlist_id &#x3D;&#x3D;&#x3D; wishlist_id);
+    }
+
+    /** Net amount saved for one wish (deposits − withdrawals). */
+    getSaved(item: Wishlist | undefined | null): number {
+        return item ? netSaved(item.savings) : 0;
+    }
+
+    /**
+     * Net amount saved across ALL wishes (also bought ones).
+     * This is the amount that is deducted from the income balance.
+     */
+    getTotalSaved(): number {
+        return Math.round(this.getAll().reduce((acc, i) &#x3D;&gt; acc + netSaved(i.savings), 0) * 100) / 100;
+    }
+
+    /** Sets the monthly plan of a wish (0 clears it). */
+    setMonthlyPlan(wishlist_id: string, plan: number): void {
+        this.update(wishlist_id, { monthly_plan: Math.max(Math.round(Number(plan) * 100) / 100 || 0, 0) });
+    }
+
+    /** Adds a deposit / withdrawal to a wish. Validation is done by the caller. */
+    addSaving(wishlist_id: string, data: { amount: number; type: SavingType; date: string; note: string }): void {
+        const item &#x3D; this.getById(wishlist_id);
+        if (!item) return;
+        const entry: WishlistSaving &#x3D; {
+            saving_id: crypto.randomUUID(),
+            amount: Math.round(Number(data.amount) * 100) / 100,
+            type: data.type,
+            date: data.date,
+            note: (data.note || &#x27;&#x27;).trim()
+        };
+        this.update(wishlist_id, { savings: [...(item.savings || []), entry] });
+    }
+
+    /**
+     * Changes the amount / date / note of an existing saving entry (its type stays the same).
+     * Returns false when the change is not allowed (the wish would go below zero).
+     */
+    updateSaving(wishlist_id: string, saving_id: string, data: { amount: number; date: string; note: string }): boolean {
+        const item &#x3D; this.getById(wishlist_id);
+        const entry &#x3D; item?.savings.find(s &#x3D;&gt; s.saving_id &#x3D;&#x3D;&#x3D; saving_id);
+        if (!item || !entry) return false;
+        const updated: WishlistSaving &#x3D; {
+            ...entry,
+            amount: Math.round(Number(data.amount) * 100) / 100,
+            date: data.date,
+            note: (data.note || &#x27;&#x27;).trim()
+        };
+        if (!(updated.amount &gt; 0)) return false;
+        const list &#x3D; item.savings.map(s &#x3D;&gt; s.saving_id &#x3D;&#x3D;&#x3D; saving_id ? updated : s);
+        if (netSaved(list) &lt; 0) return false;
+        this.update(wishlist_id, { savings: list });
+        return true;
+    }
+
+    /**
+     * Checks whether a saving entry can be removed.
+     * Removing a deposit must not push the wish below zero (that would create money from nothing).
+     */
+    canDeleteSaving(wishlist_id: string, saving_id: string): { ok: boolean; reason?: string } {
+        const item &#x3D; this.getById(wishlist_id);
+        const entry &#x3D; item?.savings.find(s &#x3D;&gt; s.saving_id &#x3D;&#x3D;&#x3D; saving_id);
+        if (!item || !entry) return { ok: false, reason: &#x27;Entry not found.&#x27; };
+        const after &#x3D; netSaved(item.savings.filter(s &#x3D;&gt; s.saving_id !&#x3D;&#x3D; saving_id));
+        if (after &lt; 0) return { ok: false, reason: &#x27;Remove the later withdrawals first — this wish would go below zero.&#x27; };
+        return { ok: true };
+    }
+
+    /** Deletes a saving entry (returns false if it is not allowed). */
+    deleteSaving(wishlist_id: string, saving_id: string): boolean {
+        if (!this.canDeleteSaving(wishlist_id, saving_id).ok) return false;
+        const item &#x3D; this.getById(wishlist_id)!;
+        this.update(wishlist_id, { savings: item.savings.filter(s &#x3D;&gt; s.saving_id !&#x3D;&#x3D; saving_id) });
+        return true;
+    }
+
     /** Total price of items that are still on the wishlist. */
     getTotalPending(): number {
         return this.getAll()
@@ -654,6 +834,31 @@ export class WishlistService {
         this.storageService.updateWishlist(this.normalize(wishlist));
     }
 
+    /** Cleans the savings list of one wish (invalid entries are dropped). */
+    private normalizeSavings(raw: unknown): WishlistSaving[] {
+        if (!Array.isArray(raw)) return [];
+        const seen &#x3D; new Set&lt;string&gt;();
+        const out: WishlistSaving[] &#x3D; [];
+        for (const e of raw) {
+            if (!e || typeof e !&#x3D;&#x3D; &#x27;object&#x27;) continue;
+            const r &#x3D; e as Partial&lt;WishlistSaving&gt;;
+            const amount &#x3D; Number(r.amount);
+            if (!isFinite(amount) || amount &lt;&#x3D; 0) continue;
+            let id &#x3D; typeof r.saving_id &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; r.saving_id ? r.saving_id : crypto.randomUUID();
+            if (seen.has(id)) id &#x3D; crypto.randomUUID();
+            seen.add(id);
+            out.push({
+                saving_id: id,
+                amount: Math.round(amount * 100) / 100,
+                type: r.type &#x3D;&#x3D;&#x3D; &#x27;withdraw&#x27; ? &#x27;withdraw&#x27; : &#x27;deposit&#x27;,
+                date: typeof r.date &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.date : &#x27;&#x27;,
+                note: typeof r.note &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.note : &#x27;&#x27;
+            });
+        }
+        // A wish can never hold negative money: drop the whole list if it would
+        return netSaved(out) &lt; 0 ? [] : out;
+    }
+
     /** Turns raw / partial data into a clean Wishlist[] (invalid entries are dropped). */
     private normalize(raw: unknown): Wishlist[] {
         if (!Array.isArray(raw)) return [];
@@ -677,6 +882,8 @@ export class WishlistService {
                 note: typeof r.note &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.note : &#x27;&#x27;,
                 date_added: typeof r.date_added &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.date_added : &#x27;&#x27;,
                 target_date: typeof r.target_date &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.target_date : &#x27;&#x27;,
+                monthly_plan: isFinite(Number(r.monthly_plan)) &amp;&amp; Number(r.monthly_plan) &gt; 0 ? Math.round(Number(r.monthly_plan) * 100) / 100 : 0,
+                savings: this.normalizeSavings(r.savings),
                 is_purchased: r.is_purchased &#x3D;&#x3D;&#x3D; true,
                 purchased_date: typeof r.purchased_date &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? r.purchased_date : &#x27;&#x27;
             });

@@ -300,15 +300,28 @@
 </li>
 <li><p>🎁 <strong>Wishlist Planner</strong> <em>(Wishlist tab)</em></p>
 <ul>
-<li><strong>Add wishes</strong> with an <strong>item name</strong>, <strong>price</strong>, <strong>priority</strong> (🔥 High / ⚡ Medium / 🍃 Low), an optional <strong>target date</strong> (<em>&quot;by when do I want this?&quot;</em>) and an optional <strong>description</strong> (up to <strong>500 characters</strong>, with a live counter).</li>
-<li><strong>Clean list view:</strong> every wish shows a round check button, its <strong>title, priority badge, days left and amount</strong>. The days-left label reads <em>&quot;12 days left&quot;</em>, <em>&quot;Due today&quot;</em> or <em>&quot;Overdue by 3 days&quot;</em> and turns <strong>amber</strong> (7 days or fewer) or <strong>red</strong> (overdue).</li>
+<li><strong>Add wishes</strong> with an <strong>item name</strong>, <strong>price</strong>, <strong>priority</strong> (🔥 High / ⚡ Medium / 🍃 Low), an optional <strong>target date</strong> (<em>&quot;by when do I want this?&quot;</em>), an optional <strong>monthly savings plan</strong> and an optional <strong>description</strong> (up to <strong>500 characters</strong>, with a live counter). Adding and editing happen on a <strong>full-page form</strong>, not a pop-up.</li>
+<li><strong>Clean list view:</strong> every wish shows a round check button, its <strong>title, priority badge, days left and amount</strong>, plus a thin <strong>progress bar</strong> once you have saved money for it. The days-left label reads <em>&quot;12 days left&quot;</em>, <em>&quot;Due today&quot;</em> or <em>&quot;Overdue by 3 days&quot;</em> and turns <strong>amber</strong> (7 days or fewer) or <strong>red</strong> (overdue).</li>
 <li><strong>Sorting</strong> with the sort dropdown: <em>Priority: High → Low</em> (default), <em>Priority: Low → High</em>, <em>Amount: High → Low</em>, <em>Amount: Low → High</em> or <em>Nearest target date</em>. Pending wishes always stay above bought ones.</li>
 <li><strong>Filter tabs:</strong> <em>All</em> (shown by default), <em>Pending</em> and <em>Bought</em>, each with a count.</li>
-<li><strong>Mark as bought</strong> by tapping the round check button on a card — it turns solid green (tap again to undo).</li>
-<li><strong>Summary card &amp; savings coverage:</strong> shows the <strong>Wishlist Total</strong>, your current <strong>Savings</strong> (from the Savings tab), the amount <strong>Still Needed</strong>, and a progress bar of how much of your pending wishlist your savings already cover.</li>
-<li><strong>Edit / delete:</strong> tap a wish to edit it, or use the delete button that appears when hovering over a card on desktop.</li>
-<li><strong>Compact add/edit form:</strong> Price and Target date sit side by side, with validation for the name (max 50 characters), price (&gt; 0), target date (cannot be in the past) and description (max 500 characters).</li>
-<li>Wishlist items are stored in LocalStorage and are included in <strong>JSON export/import</strong> and <strong>Cloud Backup</strong>. The target date is optional, so existing items keep working.</li>
+<li><strong>Mark as bought</strong> by tapping the round check button on a card (or the button on the details page) — it turns solid green (tap again to undo).</li>
+<li><strong>Summary card &amp; progress:</strong> shows the <strong>Wishlist Total</strong>, how much you have <strong>Saved</strong> toward your pending wishes, the amount <strong>Still Needed</strong>, and a progress bar of how much of your pending wishlist is already funded.</li>
+</ul>
+<p><strong>💰 Savings per wish*</strong><em>(new)</em></p>
+<ul>
+<li><strong>Tap any wish to open its full-page details screen</strong> with a progress card (<em>saved so far / goal</em>, remaining amount, target date, time left) and a status chip: <strong>On track</strong>, <strong>Behind plan</strong>, <strong>Ready to buy</strong>, <strong>Past target date</strong> or <strong>Bought</strong>.</li>
+<li><strong>Monthly plan:</strong> set it in the wish&#39;s <strong>add / edit form</strong>. The form <strong>suggests an amount</strong> — <em>(price − already saved) ÷ months left until the target date</em> — and you can apply it with one tap. The details page then shows a <strong>&quot;Saved this month&quot; progress bar</strong> against the plan.</li>
+<li><strong>Add money / Withdraw:</strong> tap the <strong>+</strong> button in the <em>Savings history</em> header to open a <strong>pop-up form</strong> (like the other forms in the app) for deposits and withdrawals (amount, date, note). Quick buttons fill in your <em>monthly plan</em> or the <em>remaining</em> amount. Withdrawals can never exceed what is saved in that wish.</li>
+<li><strong>Savings history:</strong> entries are grouped by month, showing what you saved against your plan (✓ when the plan was met). Each entry has an <strong>edit</strong> (pencil) and a <strong>delete</strong> (trash) icon, so you can correct an amount, date or note later — the income balance is adjusted automatically.</li>
+<li><strong>Automatically deducted from your income:</strong> every amount you add to a wish is subtracted from the <strong>Current Balance</strong> on the <strong>Income</strong> tab (a note under the balance shows how much is set aside for the wishlist). Withdrawing, removing an entry or deleting a wish returns the money. A deposit cannot be larger than your available income balance. When you mark a wish as bought, the money stays deducted — it has been spent on that wish.</li>
+<li><strong>Delete</strong> a wish from its details page (the saved money is returned to your balance after a confirmation).</li>
+</ul>
+<p><strong>⬅️ Back button behaviour</strong></p>
+<ul>
+<li><p>The details page, the add/edit wish form and the add/edit-money pop-up all use the browser history, so the <strong>phone&#39;s back button, the browser back button and the top-bar back arrow</strong> go back <strong>one step</strong> — closing the pop-up, or returning from details to the wishlist — instead of closing the app. Saving a new wish opens its details page, and Back from there returns to the list.</p>
+</li>
+<li><p>Wishlist data (including each wish&#39;s plan and savings history) is stored in LocalStorage and included in <strong>JSON export/import</strong> and <strong>Cloud Backup</strong>. Older backups and wishes without a plan or savings keep working.</p>
+</li>
 </ul>
 </li>
 </ul>
@@ -448,7 +461,6 @@ This page can be accessed from <strong>Settings → Cloud Backup</strong> and he
     <img src="https://exwise.vercel.app/assets/appScreenshot/settings.jpg" alt="settings" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/budget.jpg" alt="budget" style="width: 200px; border-radius: 8px;">
     <img src="https://exwise.vercel.app/assets/appScreenshot/list.jpg" alt="list" style="width: 200px; border-radius: 8px;">
-    <img src="https://exwise.vercel.app/assets/appScreenshot/wishlist.jpg" alt="list" style="width: 200px; border-radius: 8px;">
 </div>
 
 

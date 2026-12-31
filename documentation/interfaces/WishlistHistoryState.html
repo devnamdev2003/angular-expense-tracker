@@ -1,0 +1,799 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>expense-wise documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">expense-wise documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  WishlistHistoryState</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/component/income-components/wishlist/wishlist.component.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>State stored in the browser history for the full-page screens.</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#depth" 
+>
+                                            depth
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#sid" 
+>
+                                            sid
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#wl" 
+>
+                                            wl
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="depth"></a>
+                                        <span class="name "><b>depth</b>
+                                            <a href="#depth">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>depth:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>How many history entries this component has pushed so far</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Wish id (null = new wish)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="sid"></a>
+                                        <span class="name "><b>sid</b>
+                                            <a href="#sid">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>sid:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Savings entry id (only for the &#39;saving&#39; screen; null = new entry)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="wl"></a>
+                                        <span class="name "><b>wl</b>
+                                            <a href="#wl">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>wl:     <code>&quot;detail&quot; | &quot;form&quot; | &quot;saving&quot;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>&quot;detail&quot; | &quot;form&quot; | &quot;saving&quot;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { AmountEyeComponent } from &#x27;../../amount-eye/amount-eye.component&#x27;;
+import { Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output, ViewChild } from &#x27;@angular/core&#x27;;
+import { CommonModule, DecimalPipe } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { WishlistService, Wishlist, WishlistPriority } from &#x27;../../../service/localStorage/wishlist.service&#x27;;
+import { UserService } from &#x27;../../../service/localStorage/user.service&#x27;;
+import { ConfigService } from &#x27;../../../service/config/config.service&#x27;;
+import { BackNavigationService } from &#x27;../../../service/navigation/back-navigation.service&#x27;;
+import { netSaved } from &#x27;../../../service/localStorage/wishlist-plan.util&#x27;;
+import { WishlistDetailComponent } from &#x27;./wishlist-detail.component&#x27;;
+import { WishlistFormComponent } from &#x27;./wishlist-form.component&#x27;;
+import { WishlistSavingFormComponent } from &#x27;./wishlist-saving-form.component&#x27;;
+import { PRIORITIES, priorityMeta } from &#x27;./wishlist-ui&#x27;;
+
+type WishlistFilter &#x3D; &#x27;all&#x27; | &#x27;pending&#x27; | &#x27;purchased&#x27;;
+type WishlistSort &#x3D; &#x27;priority_desc&#x27; | &#x27;priority_asc&#x27; | &#x27;amount_desc&#x27; | &#x27;amount_asc&#x27; | &#x27;date&#x27;;
+type WishlistView &#x3D; &#x27;list&#x27; | &#x27;detail&#x27; | &#x27;form&#x27; | &#x27;saving&#x27;;
+
+/** State stored in the browser history for the full-page screens. */
+interface WishlistHistoryState {
+  wl: &#x27;detail&#x27; | &#x27;form&#x27; | &#x27;saving&#x27;;
+  /** Wish id (null &#x3D; new wish) */
+  id: string | null;
+  /** Savings entry id (only for the &#x27;saving&#x27; screen; null &#x3D; new entry) */
+  sid?: string | null;
+  /** How many history entries this component has pushed so far */
+  depth: number;
+}
+
+/**
+ * Wishlist tab of the Financial Dashboard.
+ *
+ * Shows the list of wishes. Tapping a wish opens a full-page details screen, and
+ * adding / editing a wish opens a full-page form. Adding / editing money for a wish
+ * opens a pop-up over the details page. All of these use the browser history, so the
+ * phone&#x27;s back button (or the top-bar back arrow) goes back one step (or closes the
+ * pop-up) instead of closing the app.
+ */
+@Component({
+  selector: &#x27;app-wishlist&#x27;,
+  standalone: true,
+  imports: [AmountEyeComponent, CommonModule, DecimalPipe, FormsModule, WishlistDetailComponent, WishlistFormComponent, WishlistSavingFormComponent],
+  templateUrl: &#x27;./wishlist.component.html&#x27;,
+  styleUrl: &#x27;./wishlist.component.css&#x27;
+})
+export class WishlistComponent implements OnInit, OnDestroy {
+
+  /** Emits true while a full-page screen (details / form) is open. */
+  @Output() subViewChange &#x3D; new EventEmitter&lt;boolean&gt;();
+
+  /** The details page (it stays on screen behind the add / edit money pop-up) */
+  @ViewChild(WishlistDetailComponent) detailPage?: WishlistDetailComponent;
+
+  /* ---------- Page state ---------- */
+  view: WishlistView &#x3D; &#x27;list&#x27;;
+  /** Wish shown on the details / edit screen (null &#x3D; new wish) */
+  activeId: string | null &#x3D; null;
+  /** Savings entry shown on the add / edit money screen (null &#x3D; new entry) */
+  activeSavingId: string | null &#x3D; null;
+  /** Number of history entries pushed by this component */
+  private depth &#x3D; 0;
+  private readonly backHandler &#x3D; () &#x3D;&gt; this.goBack();
+
+  /* ---------- List state ---------- */
+  items: Wishlist[] &#x3D; [];
+  displayItems: Wishlist[] &#x3D; [];
+  filter: WishlistFilter &#x3D; &#x27;all&#x27;;
+  sortOrder: WishlistSort &#x3D; &#x27;priority_desc&#x27;;
+  currency &#x3D; &#x27;&#x27;;
+  todayDateStr &#x3D; &#x27;&#x27;;
+
+  /* ---------- Summary ---------- */
+  totalPending &#x3D; 0;
+  totalPurchased &#x3D; 0;
+  pendingCount &#x3D; 0;
+  purchasedCount &#x3D; 0;
+  /** Money saved toward pending wishes (never more than each wish&#x27;s price) */
+  totalSaved &#x3D; 0;
+  stillNeeded &#x3D; 0;
+  fundedPercentage &#x3D; 0;
+
+  readonly filters: { key: WishlistFilter; label: string }[] &#x3D; [
+    { key: &#x27;all&#x27;, label: &#x27;All&#x27; },
+    { key: &#x27;pending&#x27;, label: &#x27;Pending&#x27; },
+    { key: &#x27;purchased&#x27;, label: &#x27;Bought&#x27; }
+  ];
+
+  readonly sortOptions: { key: WishlistSort; label: string }[] &#x3D; [
+    { key: &#x27;priority_desc&#x27;, label: &#x27;Priority: High → Low&#x27; },
+    { key: &#x27;priority_asc&#x27;, label: &#x27;Priority: Low → High&#x27; },
+    { key: &#x27;amount_desc&#x27;, label: &#x27;Amount: High → Low&#x27; },
+    { key: &#x27;amount_asc&#x27;, label: &#x27;Amount: Low → High&#x27; },
+    { key: &#x27;date&#x27;, label: &#x27;Nearest target date&#x27; }
+  ];
+
+  readonly priorities &#x3D; PRIORITIES;
+
+  constructor(
+    private wishlistService: WishlistService,
+    private userService: UserService,
+    private configService: ConfigService,
+    private backNavigation: BackNavigationService,
+    private host: ElementRef&lt;HTMLElement&gt;
+  ) {
+    this.todayDateStr &#x3D; this.configService.getLocalTime().split(&#x27;T&#x27;)[0];
+    this.currency &#x3D; this.userService.getValue&lt;string&gt;(&#x27;currency&#x27;) || &#x27;&#x27;;
+  }
+
+  ngOnInit(): void {
+    // Drop a stale entry left over from a previous page load (e.g. after a refresh)
+    if (this.hasHistory() &amp;&amp; (window.history.state as WishlistHistoryState | null)?.wl) {
+      window.history.replaceState(null, &#x27;&#x27;, window.location.href);
+    }
+    this.refreshData();
+  }
+
+  ngOnDestroy(): void {
+    this.backNavigation.unregister(this.backHandler);
+    // Leaving the tab while a full-page screen is open: remove the entries we added
+    if (this.depth &gt; 0 &amp;&amp; this.hasHistory()) {
+      window.history.go(-this.depth);
+    }
+  }
+
+  /* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;  Navigation (history)  &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+
+  private hasHistory(): boolean {
+    return typeof window !&#x3D;&#x3D; &#x27;undefined&#x27; &amp;&amp; !!window.history;
+  }
+
+  openDetail(id: string): void { this.push(&#x27;detail&#x27;, id); }
+
+  openForm(id: string | null): void { this.push(&#x27;form&#x27;, id); }
+
+  /** Opens the add / withdraw money pop-up of a wish (or edits one entry when &#x60;savingId&#x60; is given). */
+  openSavingForm(wishId: string, savingId: string | null &#x3D; null): void { this.push(&#x27;saving&#x27;, wishId, savingId); }
+
+  /** Goes back one screen. Falls back to the list if there is no history entry to pop. */
+  goBack(): void {
+    if (this.depth &gt; 0 &amp;&amp; this.hasHistory()) {
+      window.history.back();
+    } else {
+      this.setView(&#x27;list&#x27;, null);
+    }
+  }
+
+  private push(view: &#x27;detail&#x27; | &#x27;form&#x27; | &#x27;saving&#x27;, id: string | null, sid: string | null &#x3D; null): void {
+    if (!this.hasHistory()) { this.setView(view, id, sid); return; }
+    this.depth++;
+    const state: WishlistHistoryState &#x3D; { wl: view, id, sid, depth: this.depth };
+    window.history.pushState(state, &#x27;&#x27;, window.location.href);
+    this.setView(view, id, sid);
+  }
+
+  /** Does the wish (and the savings entry, if given) of a history state still exist? */
+  private stateIsValid(st: WishlistHistoryState | null): boolean {
+    if (!st?.wl) return false;
+    if (st.wl &#x3D;&#x3D;&#x3D; &#x27;form&#x27; &amp;&amp; st.id &#x3D;&#x3D;&#x3D; null) return true; // new wish
+    const item &#x3D; this.wishlistService.getById(st.id ?? &#x27;&#x27;);
+    if (!item) return false;
+    if (st.wl &#x3D;&#x3D;&#x3D; &#x27;saving&#x27; &amp;&amp; st.sid) return item.savings.some(s &#x3D;&gt; s.saving_id &#x3D;&#x3D;&#x3D; st.sid);
+    return true;
+  }
+
+  /** Browser / phone back (or forward) button. */
+  @HostListener(&#x27;window:popstate&#x27;, [&#x27;$event&#x27;])
+  onPopState(event: PopStateEvent): void {
+    const st &#x3D; event.state as WishlistHistoryState | null;
+    const valid &#x3D; this.stateIsValid(st);
+    if (valid &amp;&amp; st) {
+      this.depth &#x3D; st.depth ?? 1;
+      this.setView(st.wl, st.id, st.sid ?? null);
+    } else {
+      this.depth &#x3D; 0;
+      this.setView(&#x27;list&#x27;, null);
+    }
+  }
+
+  private setView(view: WishlistView, id: string | null, sid: string | null &#x3D; null): void {
+    // The money pop-up opens over the details page, so keep the scroll position when moving between them
+    const keepScroll &#x3D; view &#x3D;&#x3D;&#x3D; &#x27;saving&#x27; || (this.view &#x3D;&#x3D;&#x3D; &#x27;saving&#x27; &amp;&amp; view &#x3D;&#x3D;&#x3D; &#x27;detail&#x27;);
+    this.view &#x3D; view;
+    this.activeId &#x3D; id;
+    this.activeSavingId &#x3D; sid;
+    if (view &#x3D;&#x3D;&#x3D; &#x27;list&#x27;) {
+      this.backNavigation.unregister(this.backHandler);
+      this.refreshData();
+    } else {
+      // The top-bar back arrow should also go back one screen
+      this.backNavigation.register(this.backHandler);
+    }
+    this.subViewChange.emit(view !&#x3D;&#x3D; &#x27;list&#x27;);
+    if (!keepScroll) this.scrollToTop();
+  }
+
+  private scrollToTop(): void {
+    if (typeof window &#x3D;&#x3D;&#x3D; &#x27;undefined&#x27;) return;
+    setTimeout(() &#x3D;&gt; this.host.nativeElement.scrollIntoView?.({ block: &#x27;start&#x27; }), 0);
+  }
+
+  /* ---------- Events from the full-page screens ---------- */
+
+  onFormSaved(e: { id: string; isNew: boolean }): void {
+    if (e.isNew &amp;&amp; this.hasHistory()) {
+      // Replace the &quot;new wish&quot; entry with the new wish&#x27;s details, so Back goes to the list
+      const state: WishlistHistoryState &#x3D; { wl: &#x27;detail&#x27;, id: e.id, depth: this.depth };
+      window.history.replaceState(state, &#x27;&#x27;, window.location.href);
+      this.setView(&#x27;detail&#x27;, e.id);
+    } else if (e.isNew) {
+      this.setView(&#x27;detail&#x27;, e.id);
+    } else {
+      this.goBack(); // back to the details screen (it reloads the saved data)
+    }
+  }
+
+  /** The add / edit money pop-up saved something: refresh the page behind it and close the pop-up. */
+  onSavingSaved(): void {
+    this.detailPage?.reload();
+    this.goBack();
+  }
+
+  onWishDeleted(): void {
+    this.goBack();
+  }
+
+  /* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;  List  &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+
+  /** Reloads items from storage and recalculates the summary. */
+  refreshData(): void {
+    this.todayDateStr &#x3D; this.configService.getLocalTime().split(&#x27;T&#x27;)[0];
+    this.items &#x3D; this.wishlistService.getAll();
+
+    const pending &#x3D; this.items.filter(i &#x3D;&gt; !i.is_purchased);
+    const purchased &#x3D; this.items.filter(i &#x3D;&gt; i.is_purchased);
+
+    this.pendingCount &#x3D; pending.length;
+    this.purchasedCount &#x3D; purchased.length;
+    this.totalPending &#x3D; pending.reduce((a, i) &#x3D;&gt; a + Number(i.price || 0), 0);
+    this.totalPurchased &#x3D; purchased.reduce((a, i) &#x3D;&gt; a + Number(i.price || 0), 0);
+
+    this.totalSaved &#x3D; pending.reduce((a, i) &#x3D;&gt; a + Math.min(Math.max(this.savedOf(i), 0), Number(i.price || 0)), 0);
+    this.stillNeeded &#x3D; Math.max(this.totalPending - this.totalSaved, 0);
+    this.fundedPercentage &#x3D; this.totalPending &gt; 0 ? Math.min((this.totalSaved / this.totalPending) * 100, 100) : 0;
+
+    this.applyFilter();
+  }
+
+  /** Net money saved for one wish. */
+  savedOf(item: Wishlist): number {
+    return netSaved(item.savings);
+  }
+
+  /** Saved progress of one wish (0–100) for the thin bar on its card. */
+  progressOf(item: Wishlist): number {
+    const price &#x3D; Number(item.price || 0);
+    return price &gt; 0 ? Math.min((Math.max(this.savedOf(item), 0) / price) * 100, 100) : 0;
+  }
+
+  /** Number of items behind each filter tab. */
+  filterCount(f: WishlistFilter): number {
+    if (f &#x3D;&#x3D;&#x3D; &#x27;pending&#x27;) return this.pendingCount;
+    if (f &#x3D;&#x3D;&#x3D; &#x27;purchased&#x27;) return this.purchasedCount;
+    return this.items.length;
+  }
+
+  setSort(s: WishlistSort): void {
+    this.sortOrder &#x3D; s;
+    this.applyFilter();
+  }
+
+  setFilter(f: WishlistFilter): void {
+    this.filter &#x3D; f;
+    this.applyFilter();
+  }
+
+  private applyFilter(): void {
+    const rank: Record&lt;WishlistPriority, number&gt; &#x3D; { high: 0, medium: 1, low: 2 };
+    let list &#x3D; this.items;
+    if (this.filter &#x3D;&#x3D;&#x3D; &#x27;pending&#x27;) list &#x3D; list.filter(i &#x3D;&gt; !i.is_purchased);
+    if (this.filter &#x3D;&#x3D;&#x3D; &#x27;purchased&#x27;) list &#x3D; list.filter(i &#x3D;&gt; i.is_purchased);
+
+    // Pending items always come before purchased ones, then the chosen sort applies
+    const byDate &#x3D; (x: Wishlist, y: Wishlist) &#x3D;&gt;
+      (x.target_date || &#x27;9999-12-31&#x27;).localeCompare(y.target_date || &#x27;9999-12-31&#x27;);
+    const byPriority &#x3D; (x: Wishlist, y: Wishlist) &#x3D;&gt;
+      this.sortOrder &#x3D;&#x3D;&#x3D; &#x27;priority_asc&#x27; ? rank[y.priority] - rank[x.priority] : rank[x.priority] - rank[y.priority];
+    const byAmount &#x3D; (x: Wishlist, y: Wishlist) &#x3D;&gt;
+      this.sortOrder &#x3D;&#x3D;&#x3D; &#x27;amount_asc&#x27; ? Number(x.price) - Number(y.price) : Number(y.price) - Number(x.price);
+
+    const compare &#x3D; (x: Wishlist, y: Wishlist): number &#x3D;&gt; {
+      switch (this.sortOrder) {
+        case &#x27;amount_desc&#x27;:
+        case &#x27;amount_asc&#x27;: return byAmount(x, y) || byPriority(x, y) || byDate(x, y);
+        case &#x27;date&#x27;: return byDate(x, y) || byPriority(x, y);
+        default: return byPriority(x, y) || byDate(x, y);
+      }
+    };
+
+    this.displayItems &#x3D; [...list].sort((x, y) &#x3D;&gt;
+      Number(x.is_purchased) - Number(y.is_purchased) || compare(x, y)
+    );
+  }
+
+  priorityMeta(p: WishlistPriority) {
+    return priorityMeta(p);
+  }
+
+  /** Whole days from today until the item&#x27;s target date (negative &#x3D; overdue, null &#x3D; no date). */
+  daysLeft(item: Wishlist): number | null {
+    if (!item.target_date) return null;
+    const t &#x3D; new Date(item.target_date);
+    const n &#x3D; new Date(this.todayDateStr);
+    if (isNaN(t.getTime()) || isNaN(n.getTime())) return null;
+    return Math.round((t.getTime() - n.getTime()) / 86400000);
+  }
+
+  /** Short label such as &quot;5 days left&quot;, &quot;Due today&quot; or &quot;Overdue by 3 days&quot;. */
+  deadlineLabel(item: Wishlist): string {
+    const d &#x3D; this.daysLeft(item);
+    if (d &#x3D;&#x3D;&#x3D; null) return &#x27;&#x27;;
+    if (d &lt; 0) return &#x60;Overdue by ${-d} day${d &#x3D;&#x3D;&#x3D; -1 ? &#x27;&#x27; : &#x27;s&#x27;}&#x60;;
+    if (d &#x3D;&#x3D;&#x3D; 0) return &#x27;Due today&#x27;;
+    return &#x60;${d} day${d &#x3D;&#x3D;&#x3D; 1 ? &#x27;&#x27; : &#x27;s&#x27;} left&#x60;;
+  }
+
+  /** Colour classes for the deadline badge. */
+  deadlineClass(item: Wishlist): string {
+    const d &#x3D; this.daysLeft(item);
+    if (d &#x3D;&#x3D;&#x3D; null) return &#x27;&#x27;;
+    if (d &lt; 0) return &#x27;text-red-500&#x27;;
+    if (d &lt;&#x3D; 7) return &#x27;text-amber-500&#x27;;
+    return &#x27;opacity-70&#x27;;
+  }
+
+  /* ---------- Quick actions on a list card ---------- */
+
+  togglePurchased(item: Wishlist, event: Event): void {
+    event.stopPropagation();
+    this.wishlistService.setPurchased(item.wishlist_id, !item.is_purchased, this.todayDateStr);
+    this.refreshData();
+  }
+
+  deleteItem(item: Wishlist, event: Event): void {
+    event.stopPropagation();
+    const saved &#x3D; this.savedOf(item);
+    const back &#x3D; saved &gt; 0
+      ? &#x60; The ${this.currency}${saved.toLocaleString(&#x27;en-IN&#x27;, { maximumFractionDigits: 0 })} you saved will be returned to your income balance.&#x60;
+      : &#x27;&#x27;;
+    if (confirm(&#x60;Delete &quot;${item.name}&quot;?${back}&#x60;)) {
+      this.wishlistService.delete(item.wishlist_id);
+      this.refreshData();
+    }
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'WishlistHistoryState.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

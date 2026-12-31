@@ -1,0 +1,1611 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>expense-wise documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">expense-wise documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  WishlistFormComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/component/income-components/wishlist/wishlist-form.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Full-page form used to create a new wish or edit an existing one.
+(Savings for the wish are managed on the details page.)</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-wishlist-form</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/common/DecimalPipe" target="_blank" >DecimalPipe</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./wishlist-form.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#currency" >currency</a>
+                            </li>
+                            <li>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <a href="#isEdit" >isEdit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#noteMaxLength" >noteMaxLength</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#original" >original</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#priorities" >priorities</a>
+                            </li>
+                            <li>
+                                <a href="#savedSoFar" >savedSoFar</a>
+                            </li>
+                            <li>
+                                <a href="#submitted" >submitted</a>
+                            </li>
+                            <li>
+                                <a href="#today" >today</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cancel" >cancel</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#save" >save</a>
+                            </li>
+                            <li>
+                                <a href="#useSuggestion" >useSuggestion</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#wishId" >wishId</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cancelled" >cancelled</a>
+                            </li>
+                            <li>
+                                <a href="#saved" >saved</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#monthsAvailable" >monthsAvailable</a>
+                                </li>
+                                <li>
+                                    <a href="#suggestion" >suggestion</a>
+                                </li>
+                                <li>
+                                    <a href="#nameError" >nameError</a>
+                                </li>
+                                <li>
+                                    <a href="#priceError" >priceError</a>
+                                </li>
+                                <li>
+                                    <a href="#targetDateError" >targetDateError</a>
+                                </li>
+                                <li>
+                                    <a href="#planError" >planError</a>
+                                </li>
+                                <li>
+                                    <a href="#noteError" >noteError</a>
+                                </li>
+                                <li>
+                                    <a href="#isValid" >isValid</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(wishlistService: <a href="../injectables/WishlistService.html" target="_self">WishlistService</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, configService: <a href="../injectables/ConfigService.html" target="_self">ConfigService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:50</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>wishlistService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WishlistService.html" target="_self" >WishlistService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>configService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ConfigService.html" target="_self" >ConfigService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="wishId"></a>
+                        <b>wishId</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:23</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Id of the wish to edit. Leave empty to create a new wish.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="cancelled"></a>
+                        <b>cancelled</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:29</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Fired when the user cancels.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="saved"></a>
+                        <b>saved</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:26</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Fired after a successful save. <code>isNew</code> tells the parent whether a wish was created.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancel"></a>
+                    <span class="name">
+                        <span ><b>cancel</b></span>
+                        <a href="#cancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="168"
+                                    class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:168</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="save"></a>
+                    <span class="name">
+                        <span ><b>save</b></span>
+                        <a href="#save"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>save()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="141"
+                                    class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:141</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="useSuggestion"></a>
+                    <span class="name">
+                        <span ><b>useSuggestion</b></span>
+                        <a href="#useSuggestion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>useSuggestion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="90"
+                                    class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currency"></a>
+                    <span class="name">
+                        <span ><b>currency</b></span>
+                        <a href="#currency"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{ name: &#x27;&#x27;, price: null, priority: &#x27;medium&#x27;, target_date: &#x27;&#x27;, monthly_plan: null, note: &#x27;&#x27; }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEdit"></a>
+                    <span class="name">
+                        <span ><b>isEdit</b></span>
+                        <a href="#isEdit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="noteMaxLength"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>noteMaxLength</b></span>
+                        <a href="#noteMaxLength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>500</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="original"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>original</b></span>
+                        <a href="#original"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Wishlist.html" target="_self" >Wishlist</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="priorities"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>priorities</b></span>
+                        <a href="#priorities"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>PRIORITIES</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="savedSoFar"></a>
+                    <span class="name">
+                        <span ><b>savedSoFar</b></span>
+                        <a href="#savedSoFar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Money already saved for this wish (edit mode only)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitted"></a>
+                    <span class="name">
+                        <span ><b>submitted</b></span>
+                        <a href="#submitted"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="today"></a>
+                    <span class="name">
+                        <span ><b>today</b></span>
+                        <a href="#today"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="monthsAvailable"></a>
+                        <span class="name"><b>monthsAvailable</b><a href="#monthsAvailable"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>monthsAvailable()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:81</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Months available until the chosen target date (0 = no / past date).</p>
+</div>
+
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="suggestion"></a>
+                        <span class="name"><b>suggestion</b><a href="#suggestion"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>suggestion()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:86</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Monthly amount needed to reach the price by the target date.</p>
+</div>
+
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="nameError"></a>
+                        <span class="name"><b>nameError</b><a href="#nameError"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>nameError()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:96</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="priceError"></a>
+                        <span class="name"><b>priceError</b><a href="#priceError"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>priceError()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="103" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:103</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="targetDateError"></a>
+                        <span class="name"><b>targetDateError</b><a href="#targetDateError"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>targetDateError()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="110" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:110</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="planError"></a>
+                        <span class="name"><b>planError</b><a href="#planError"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>planError()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="119" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:119</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="noteError"></a>
+                        <span class="name"><b>noteError</b><a href="#noteError"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>noteError()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="128" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:128</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="isValid"></a>
+                        <span class="name"><b>isValid</b><a href="#isValid"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>isValid()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="135" class="link-to-prism">src/app/component/income-components/wishlist/wishlist-form.component.ts:135</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, EventEmitter, Input, OnInit, Output } from &#x27;@angular/core&#x27;;
+import { CommonModule, DecimalPipe } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { WishlistService, Wishlist, WishlistPriority } from &#x27;../../../service/localStorage/wishlist.service&#x27;;
+import { UserService } from &#x27;../../../service/localStorage/user.service&#x27;;
+import { ConfigService } from &#x27;../../../service/config/config.service&#x27;;
+import { monthsLeft, netSaved, suggestedMonthly } from &#x27;../../../service/localStorage/wishlist-plan.util&#x27;;
+import { PRIORITIES } from &#x27;./wishlist-ui&#x27;;
+
+/**
+ * Full-page form used to create a new wish or edit an existing one.
+ * (Savings for the wish are managed on the details page.)
+ */
+@Component({
+  selector: &#x27;app-wishlist-form&#x27;,
+  standalone: true,
+  imports: [CommonModule, DecimalPipe, FormsModule],
+  templateUrl: &#x27;./wishlist-form.component.html&#x27;
+})
+export class WishlistFormComponent implements OnInit {
+
+  /** Id of the wish to edit. Leave empty to create a new wish. */
+  @Input() wishId: string | null &#x3D; null;
+
+  /** Fired after a successful save. &#x60;isNew&#x60; tells the parent whether a wish was created. */
+  @Output() saved &#x3D; new EventEmitter&lt;{ id: string; isNew: boolean }&gt;();
+
+  /** Fired when the user cancels. */
+  @Output() cancelled &#x3D; new EventEmitter&lt;void&gt;();
+
+  readonly priorities &#x3D; PRIORITIES;
+  readonly noteMaxLength &#x3D; 500;
+
+  currency &#x3D; &#x27;&#x27;;
+  today &#x3D; &#x27;&#x27;;
+  isEdit &#x3D; false;
+  submitted &#x3D; false;
+
+  /** Money already saved for this wish (edit mode only) */
+  savedSoFar &#x3D; 0;
+  private original?: Wishlist;
+
+  form: {
+    name: string;
+    price: number | null;
+    priority: WishlistPriority;
+    target_date: string;
+    monthly_plan: number | null;
+    note: string;
+  } &#x3D; { name: &#x27;&#x27;, price: null, priority: &#x27;medium&#x27;, target_date: &#x27;&#x27;, monthly_plan: null, note: &#x27;&#x27; };
+
+  constructor(
+    private wishlistService: WishlistService,
+    private userService: UserService,
+    private configService: ConfigService
+  ) {
+    this.currency &#x3D; this.userService.getValue&lt;string&gt;(&#x27;currency&#x27;) || &#x27;&#x27;;
+  }
+
+  ngOnInit(): void {
+    this.today &#x3D; this.configService.getLocalTime().split(&#x27;T&#x27;)[0];
+    const item &#x3D; this.wishId ? this.wishlistService.getById(this.wishId) : undefined;
+    if (item) {
+      this.isEdit &#x3D; true;
+      this.original &#x3D; item;
+      this.savedSoFar &#x3D; netSaved(item.savings);
+      this.form &#x3D; {
+        name: item.name,
+        price: item.price,
+        priority: item.priority,
+        target_date: item.target_date || &#x27;&#x27;,
+        monthly_plan: item.monthly_plan &gt; 0 ? item.monthly_plan : null,
+        note: item.note || &#x27;&#x27;
+      };
+    }
+  }
+
+  /* ---------- Suggestion ---------- */
+
+  /** Months available until the chosen target date (0 &#x3D; no / past date). */
+  get monthsAvailable(): number {
+    return monthsLeft(this.form.target_date, this.today);
+  }
+
+  /** Monthly amount needed to reach the price by the target date. */
+  get suggestion(): number {
+    return suggestedMonthly(Number(this.form.price) || 0, this.savedSoFar, this.form.target_date, this.today);
+  }
+
+  useSuggestion(): void {
+    if (this.suggestion &gt; 0) this.form.monthly_plan &#x3D; this.suggestion;
+  }
+
+  /* ---------- Validation ---------- */
+
+  get nameError(): string | null {
+    const n &#x3D; (this.form.name || &#x27;&#x27;).trim();
+    if (!n) return &#x27;Item name is required.&#x27;;
+    if (n.length &gt; 50) return &#x27;Item name cannot exceed 50 characters.&#x27;;
+    return null;
+  }
+
+  get priceError(): string | null {
+    const p &#x3D; Number(this.form.price);
+    if (!this.form.price || isNaN(p) || p &lt;&#x3D; 0) return &#x27;Price must be greater than zero.&#x27;;
+    if (p &gt; 100000000) return &#x27;Price cannot exceed 100,000,000.&#x27;;
+    return null;
+  }
+
+  get targetDateError(): string | null {
+    const t &#x3D; this.form.target_date;
+    if (!t) return null; // optional
+    if (isNaN(new Date(t).getTime())) return &#x27;Enter a valid target date.&#x27;;
+    // Only block past dates when the date is new/changed, so old wishes stay editable
+    if (t &lt; this.today &amp;&amp; t !&#x3D;&#x3D; (this.original?.target_date || &#x27;&#x27;)) return &#x27;Target date cannot be in the past.&#x27;;
+    return null;
+  }
+
+  get planError(): string | null {
+    const v &#x3D; this.form.monthly_plan;
+    if (v &#x3D;&#x3D;&#x3D; null || v &#x3D;&#x3D;&#x3D; undefined || (v as unknown) &#x3D;&#x3D;&#x3D; &#x27;&#x27;) return null; // optional
+    const n &#x3D; Number(v);
+    if (isNaN(n) || n &lt; 0) return &#x27;Monthly plan cannot be negative.&#x27;;
+    if (n &gt; 100000000) return &#x27;Monthly plan is too large.&#x27;;
+    return null;
+  }
+
+  get noteError(): string | null {
+    if (this.form.note &amp;&amp; this.form.note.length &gt; this.noteMaxLength) {
+      return &#x60;Description cannot exceed ${this.noteMaxLength} characters.&#x60;;
+    }
+    return null;
+  }
+
+  get isValid(): boolean {
+    return !this.nameError &amp;&amp; !this.priceError &amp;&amp; !this.targetDateError &amp;&amp; !this.planError &amp;&amp; !this.noteError;
+  }
+
+  /* ---------- Actions ---------- */
+
+  save(): void {
+    this.submitted &#x3D; true;
+    if (!this.isValid) return;
+
+    const data &#x3D; {
+      name: this.form.name.trim(),
+      price: Number(this.form.price),
+      priority: this.form.priority,
+      target_date: this.form.target_date || &#x27;&#x27;,
+      monthly_plan: Number(this.form.monthly_plan) || 0,
+      note: (this.form.note || &#x27;&#x27;).trim()
+    };
+
+    if (this.isEdit &amp;&amp; this.wishId) {
+      this.wishlistService.update(this.wishId, data);
+      this.saved.emit({ id: this.wishId, isNew: false });
+    } else {
+      const id &#x3D; this.wishlistService.add({
+        ...data,
+        date_added: this.today,
+        is_purchased: false,
+        purchased_date: &#x27;&#x27;
+      });
+      this.saved.emit({ id, isNew: true });
+    }
+  }
+
+  cancel(): void {
+    this.cancelled.emit();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;pb-24 space-y-5 animate-fade-in&quot;&gt;
+
+    &lt;header&gt;
+        &lt;h2 class&#x3D;&quot;text-2xl font-bold&quot;&gt;{{ isEdit ? &#x27;Edit wish&#x27; : &#x27;New wish&#x27; }}&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;mt-1 text-sm opacity-60&quot;&gt;
+            {{ isEdit ? &#x27;Update the details of this wish.&#x27; : &#x27;Add something you want to save for.&#x27; }}
+        &lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;!-- Basics --&gt;
+    &lt;section class&#x3D;&quot;p-4 space-y-4 rounded-2xl&quot;
+        style&#x3D;&quot;background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);&quot;&gt;
+
+        &lt;div&gt;
+            &lt;label for&#x3D;&quot;wl-name&quot; class&#x3D;&quot;block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60&quot;&gt;Item name&lt;/label&gt;
+            &lt;div class&#x3D;&quot;relative&quot;&gt;
+                &lt;span class&#x3D;&quot;absolute left-3.5 top-3 opacity-40&quot;&gt;&lt;i class&#x3D;&quot;fa-solid fa-tag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+                &lt;input id&#x3D;&quot;wl-name&quot; type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;form.name&quot; maxlength&#x3D;&quot;50&quot;
+                    placeholder&#x3D;&quot;e.g. Noise-cancelling headphones&quot;
+                    class&#x3D;&quot;w-full py-2.5 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500&quot;
+                    [class.border-red-500]&#x3D;&quot;submitted &amp;&amp; nameError&quot;
+                    style&#x3D;&quot;background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;&quot;&gt;
+            &lt;/div&gt;
+            @if (submitted &amp;&amp; nameError) {
+            &lt;p class&#x3D;&quot;text-xs text-red-500 mt-1.5&quot;&gt;&lt;i class&#x3D;&quot;mr-1 fa-solid fa-circle-exclamation&quot;&gt;&lt;/i&gt;{{ nameError }}&lt;/p&gt;
+            }
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;grid grid-cols-1 gap-4 sm:grid-cols-2&quot;&gt;
+            &lt;div&gt;
+                &lt;label for&#x3D;&quot;wl-price&quot; class&#x3D;&quot;block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60&quot;&gt;Price ({{ currency }})&lt;/label&gt;
+                &lt;div class&#x3D;&quot;relative&quot;&gt;
+                    &lt;span class&#x3D;&quot;absolute left-3.5 top-3 opacity-40&quot;&gt;&lt;i class&#x3D;&quot;fa-solid fa-money-bill-wave&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+                    &lt;input id&#x3D;&quot;wl-price&quot; type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;form.price&quot; min&#x3D;&quot;1&quot; max&#x3D;&quot;100000000&quot; placeholder&#x3D;&quot;0.00&quot;
+                        class&#x3D;&quot;w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500&quot;
+                        [class.border-red-500]&#x3D;&quot;submitted &amp;&amp; priceError&quot;
+                        style&#x3D;&quot;background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;&quot;&gt;
+                &lt;/div&gt;
+                @if (submitted &amp;&amp; priceError) {
+                &lt;p class&#x3D;&quot;text-xs text-red-500 mt-1.5&quot;&gt;&lt;i class&#x3D;&quot;mr-1 fa-solid fa-circle-exclamation&quot;&gt;&lt;/i&gt;{{ priceError }}&lt;/p&gt;
+                }
+            &lt;/div&gt;
+
+            &lt;div&gt;
+                &lt;label for&#x3D;&quot;wl-date&quot; class&#x3D;&quot;block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60&quot;&gt;Target date&lt;/label&gt;
+                &lt;div class&#x3D;&quot;relative&quot;&gt;
+                    &lt;span class&#x3D;&quot;absolute left-3.5 top-3 opacity-40&quot;&gt;&lt;i class&#x3D;&quot;fa-solid fa-calendar-day&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+                    &lt;input id&#x3D;&quot;wl-date&quot; type&#x3D;&quot;date&quot; [(ngModel)]&#x3D;&quot;form.target_date&quot; [min]&#x3D;&quot;today&quot;
+                        class&#x3D;&quot;w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500&quot;
+                        [class.border-red-500]&#x3D;&quot;submitted &amp;&amp; targetDateError&quot;
+                        style&#x3D;&quot;background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;&quot;&gt;
+                &lt;/div&gt;
+                @if (submitted &amp;&amp; targetDateError) {
+                &lt;p class&#x3D;&quot;text-xs text-red-500 mt-1.5&quot;&gt;&lt;i class&#x3D;&quot;mr-1 fa-solid fa-circle-exclamation&quot;&gt;&lt;/i&gt;{{ targetDateError }}&lt;/p&gt;
+                } @else {
+                &lt;p class&#x3D;&quot;text-[11px] opacity-50 mt-1.5&quot;&gt;Optional. The date by which you want this.&lt;/p&gt;
+                }
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Priority --&gt;
+    &lt;section class&#x3D;&quot;p-4 rounded-2xl&quot;
+        style&#x3D;&quot;background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);&quot;&gt;
+        &lt;p class&#x3D;&quot;mb-2 text-xs font-semibold tracking-wide uppercase opacity-60&quot;&gt;Priority&lt;/p&gt;
+        &lt;div class&#x3D;&quot;grid grid-cols-3 gap-2&quot;&gt;
+            @for (p of priorities; track p.key) {
+            &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;form.priority &#x3D; p.key&quot;
+                class&#x3D;&quot;flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium border rounded-xl transition-colors&quot;
+                [ngClass]&#x3D;&quot;form.priority &#x3D;&#x3D;&#x3D; p.key ? p.badge : &#x27;opacity-70&#x27;&quot;
+                [style.background-color]&#x3D;&quot;form.priority &#x3D;&#x3D;&#x3D; p.key ? &#x27;&#x27; : &#x27;var(--color-bg-500)&#x27;&quot;
+                [style.border-color]&#x3D;&quot;form.priority &#x3D;&#x3D;&#x3D; p.key ? &#x27;&#x27; : &#x27;var(--color-bg-600)&#x27;&quot;&gt;
+                &lt;i class&#x3D;&quot;text-xs fa-solid&quot; [ngClass]&#x3D;&quot;p.icon&quot;&gt;&lt;/i&gt;{{ p.label }}
+            &lt;/button&gt;
+            }
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Savings plan --&gt;
+    &lt;section class&#x3D;&quot;p-4 rounded-2xl&quot;
+        style&#x3D;&quot;background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);&quot;&gt;
+        &lt;label for&#x3D;&quot;wl-plan&quot; class&#x3D;&quot;block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60&quot;&gt;Monthly savings plan ({{ currency }})&lt;/label&gt;
+        &lt;div class&#x3D;&quot;relative&quot;&gt;
+            &lt;span class&#x3D;&quot;absolute left-3.5 top-3 opacity-40&quot;&gt;&lt;i class&#x3D;&quot;fa-solid fa-piggy-bank&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+            &lt;input id&#x3D;&quot;wl-plan&quot; type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;form.monthly_plan&quot; min&#x3D;&quot;0&quot; max&#x3D;&quot;100000000&quot;
+                placeholder&#x3D;&quot;How much will you save each month?&quot;
+                class&#x3D;&quot;w-full py-2.5 pl-10 pr-3 transition-colors border rounded-xl focus:outline-none focus:border-pink-500&quot;
+                [class.border-red-500]&#x3D;&quot;submitted &amp;&amp; planError&quot;
+                style&#x3D;&quot;background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;&quot;&gt;
+        &lt;/div&gt;
+        @if (submitted &amp;&amp; planError) {
+        &lt;p class&#x3D;&quot;text-xs text-red-500 mt-1.5&quot;&gt;&lt;i class&#x3D;&quot;mr-1 fa-solid fa-circle-exclamation&quot;&gt;&lt;/i&gt;{{ planError }}&lt;/p&gt;
+        }
+
+        @if (suggestion &gt; 0) {
+        &lt;div class&#x3D;&quot;flex items-center justify-between gap-3 p-3 mt-3 text-xs rounded-xl bg-pink-500/10 text-pink-500&quot;&gt;
+            &lt;span&gt;
+                &lt;i class&#x3D;&quot;mr-1 fa-solid fa-lightbulb&quot;&gt;&lt;/i&gt;
+                Save about &lt;strong class&#x3D;&quot;amt&quot;&gt;{{ currency }}{{ suggestion | number:&#x27;1.0-0&#x27; }}&lt;/strong&gt; per month
+                ({{ monthsAvailable }} {{ monthsAvailable &#x3D;&#x3D;&#x3D; 1 ? &#x27;month&#x27; : &#x27;months&#x27; }} left).
+            &lt;/span&gt;
+            &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;useSuggestion()&quot; class&#x3D;&quot;font-semibold underline shrink-0&quot;&gt;Use this&lt;/button&gt;
+        &lt;/div&gt;
+        } @else {
+        &lt;p class&#x3D;&quot;text-[11px] opacity-50 mt-2&quot;&gt;
+            Set a price and a target date to get a suggested monthly amount. You can change the plan any time.
+        &lt;/p&gt;
+        }
+    &lt;/section&gt;
+
+    &lt;!-- Description --&gt;
+    &lt;section class&#x3D;&quot;p-4 rounded-2xl&quot;
+        style&#x3D;&quot;background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);&quot;&gt;
+        &lt;div class&#x3D;&quot;flex items-center justify-between mb-1.5&quot;&gt;
+            &lt;label for&#x3D;&quot;wl-note&quot; class&#x3D;&quot;text-xs font-semibold tracking-wide uppercase opacity-60&quot;&gt;Description&lt;/label&gt;
+            &lt;span class&#x3D;&quot;text-[11px] opacity-50&quot;&gt;{{ (form.note || &#x27;&#x27;).length }}/{{ noteMaxLength }}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;textarea id&#x3D;&quot;wl-note&quot; [(ngModel)]&#x3D;&quot;form.note&quot; rows&#x3D;&quot;4&quot; [attr.maxlength]&#x3D;&quot;noteMaxLength&quot;
+            placeholder&#x3D;&quot;Colour, size, where to buy, why you want it…&quot;
+            class&#x3D;&quot;w-full px-4 py-2.5 transition-colors border resize-none rounded-xl focus:outline-none focus:border-pink-500&quot;
+            [class.border-red-500]&#x3D;&quot;submitted &amp;&amp; noteError&quot;
+            style&#x3D;&quot;background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;&quot;&gt;&lt;/textarea&gt;
+        @if (submitted &amp;&amp; noteError) {
+        &lt;p class&#x3D;&quot;text-xs text-red-500 mt-1.5&quot;&gt;&lt;i class&#x3D;&quot;mr-1 fa-solid fa-circle-exclamation&quot;&gt;&lt;/i&gt;{{ noteError }}&lt;/p&gt;
+        }
+    &lt;/section&gt;
+
+    &lt;!-- Actions --&gt;
+    &lt;div class&#x3D;&quot;flex gap-3&quot;&gt;
+        &lt;button (click)&#x3D;&quot;cancel()&quot; class&#x3D;&quot;flex-1 py-3.5 font-medium transition border rounded-2xl hover:opacity-80&quot;
+            style&#x3D;&quot;background-color: var(--color-bg-100); border-color: var(--color-bg-600); color: inherit;&quot;&gt;Cancel&lt;/button&gt;
+        &lt;button (click)&#x3D;&quot;save()&quot;
+            class&#x3D;&quot;flex-1 py-3.5 font-semibold text-white transition shadow-lg bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl shadow-pink-500/30 active:scale-95&quot;&gt;
+            {{ isEdit ? &#x27;Save changes&#x27; : &#x27;Add wish&#x27; }}
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="pb-24 space-y-5 animate-fade-in">    <header>        <h2 class="text-2xl font-bold">{{ isEdit ? \'Edit wish\' : \'New wish\' }}</h2>        <p class="mt-1 text-sm opacity-60">            {{ isEdit ? \'Update the details of this wish.\' : \'Add something you want to save for.\' }}        </p>    </header>    <!-- Basics -->    <section class="p-4 space-y-4 rounded-2xl"        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">        <div>            <label for="wl-name" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Item name</label>            <div class="relative">                <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-tag"></i></span>                <input id="wl-name" type="text" [(ngModel)]="form.name" maxlength="50"                    placeholder="e.g. Noise-cancelling headphones"                    class="w-full py-2.5 pl-10 pr-4 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"                    [class.border-red-500]="submitted && nameError"                    style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">            </div>            @if (submitted && nameError) {            <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ nameError }}</p>            }        </div>        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">            <div>                <label for="wl-price" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Price ({{ currency }})</label>                <div class="relative">                    <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-money-bill-wave"></i></span>                    <input id="wl-price" type="number" [(ngModel)]="form.price" min="1" max="100000000" placeholder="0.00"                        class="w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"                        [class.border-red-500]="submitted && priceError"                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">                </div>                @if (submitted && priceError) {                <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ priceError }}</p>                }            </div>            <div>                <label for="wl-date" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Target date</label>                <div class="relative">                    <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-calendar-day"></i></span>                    <input id="wl-date" type="date" [(ngModel)]="form.target_date" [min]="today"                        class="w-full py-2.5 pl-10 pr-3 font-medium transition-colors border rounded-xl focus:outline-none focus:border-pink-500"                        [class.border-red-500]="submitted && targetDateError"                        style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">                </div>                @if (submitted && targetDateError) {                <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ targetDateError }}</p>                } @else {                <p class="text-[11px] opacity-50 mt-1.5">Optional. The date by which you want this.</p>                }            </div>        </div>    </section>    <!-- Priority -->    <section class="p-4 rounded-2xl"        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">        <p class="mb-2 text-xs font-semibold tracking-wide uppercase opacity-60">Priority</p>        <div class="grid grid-cols-3 gap-2">            @for (p of priorities; track p.key) {            <button type="button" (click)="form.priority = p.key"                class="flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium border rounded-xl transition-colors"                [ngClass]="form.priority === p.key ? p.badge : \'opacity-70\'"                [style.background-color]="form.priority === p.key ? \'\' : \'var(--color-bg-500)\'"                [style.border-color]="form.priority === p.key ? \'\' : \'var(--color-bg-600)\'">                <i class="text-xs fa-solid" [ngClass]="p.icon"></i>{{ p.label }}            </button>            }        </div>    </section>    <!-- Savings plan -->    <section class="p-4 rounded-2xl"        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">        <label for="wl-plan" class="block mb-1.5 text-xs font-semibold tracking-wide uppercase opacity-60">Monthly savings plan ({{ currency }})</label>        <div class="relative">            <span class="absolute left-3.5 top-3 opacity-40"><i class="fa-solid fa-piggy-bank"></i></span>            <input id="wl-plan" type="number" [(ngModel)]="form.monthly_plan" min="0" max="100000000"                placeholder="How much will you save each month?"                class="w-full py-2.5 pl-10 pr-3 transition-colors border rounded-xl focus:outline-none focus:border-pink-500"                [class.border-red-500]="submitted && planError"                style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;">        </div>        @if (submitted && planError) {        <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ planError }}</p>        }        @if (suggestion > 0) {        <div class="flex items-center justify-between gap-3 p-3 mt-3 text-xs rounded-xl bg-pink-500/10 text-pink-500">            <span>                <i class="mr-1 fa-solid fa-lightbulb"></i>                Save about <strong class="amt">{{ currency }}{{ suggestion | number:\'1.0-0\' }}</strong> per month                ({{ monthsAvailable }} {{ monthsAvailable === 1 ? \'month\' : \'months\' }} left).            </span>            <button type="button" (click)="useSuggestion()" class="font-semibold underline shrink-0">Use this</button>        </div>        } @else {        <p class="text-[11px] opacity-50 mt-2">            Set a price and a target date to get a suggested monthly amount. You can change the plan any time.        </p>        }    </section>    <!-- Description -->    <section class="p-4 rounded-2xl"        style="background-color: var(--color-bg-100); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">        <div class="flex items-center justify-between mb-1.5">            <label for="wl-note" class="text-xs font-semibold tracking-wide uppercase opacity-60">Description</label>            <span class="text-[11px] opacity-50">{{ (form.note || \'\').length }}/{{ noteMaxLength }}</span>        </div>        <textarea id="wl-note" [(ngModel)]="form.note" rows="4" [attr.maxlength]="noteMaxLength"            placeholder="Colour, size, where to buy, why you want it…"            class="w-full px-4 py-2.5 transition-colors border resize-none rounded-xl focus:outline-none focus:border-pink-500"            [class.border-red-500]="submitted && noteError"            style="background-color: var(--color-bg-500); border-color: var(--color-bg-600); color: inherit;"></textarea>        @if (submitted && noteError) {        <p class="text-xs text-red-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-exclamation"></i>{{ noteError }}</p>        }    </section>    <!-- Actions -->    <div class="flex gap-3">        <button (click)="cancel()" class="flex-1 py-3.5 font-medium transition border rounded-2xl hover:opacity-80"            style="background-color: var(--color-bg-100); border-color: var(--color-bg-600); color: inherit;">Cancel</button>        <button (click)="save()"            class="flex-1 py-3.5 font-semibold text-white transition shadow-lg bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl shadow-pink-500/30 active:scale-95">            {{ isEdit ? \'Save changes\' : \'Add wish\' }}        </button>    </div></div></div>'
+    var COMPONENTS = [{'name': 'AddExpenseComponent', 'selector': 'app-add-expense'},{'name': 'AiComponent', 'selector': 'app-ai'},{'name': 'AmountEyeComponent', 'selector': 'app-amount-eye'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'BankAccountsComponent', 'selector': 'app-bank-accounts'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'CategoryDropdownComponent', 'selector': 'app-category-dropdown'},{'name': 'CloudBackupComponent', 'selector': 'app-cloud-backup'},{'name': 'DownloadComponentComponent', 'selector': 'app-download-component'},{'name': 'ExpenseDetailsModalComponent', 'selector': 'app-expense-details-modal'},{'name': 'ExpenseListComponent', 'selector': 'app-expense-list'},{'name': 'ExpenseWiseComponent', 'selector': 'app-expense-wise'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'FormModelComponent', 'selector': 'app-form-model'},{'name': 'GlobalLoaderComponent', 'selector': 'app-global-loader'},{'name': 'GraphsComponent', 'selector': 'app-graphs'},{'name': 'HamburgerMenuComponent', 'selector': 'app-hamburger-menu'},{'name': 'HelpDashboard', 'selector': 'app-help-dashboard'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InstallAppPopupComponentComponent', 'selector': 'app-install-app-popup-component'},{'name': 'ListExpensesComponent', 'selector': 'app-list-expenses'},{'name': 'MusicComponent', 'selector': 'app-music'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PieChartComponent', 'selector': 'app-pie-chart'},{'name': 'PlaylistMusicComponent', 'selector': 'app-playlist-music'},{'name': 'SalaryComponent', 'selector': 'app-salary'},{'name': 'SavingComponent', 'selector': 'app-saving'},{'name': 'SearchButtonComponent', 'selector': 'app-search-button'},{'name': 'SearchMusicComponent', 'selector': 'app-search-music'},{'name': 'SettingItemComponent', 'selector': 'app-setting-item'},{'name': 'SettingsComponent', 'selector': 'app-settings'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SplashScreenComponent', 'selector': 'app-splash-screen'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'TestComponent', 'selector': 'app-test'},{'name': 'ToastComponent', 'selector': 'app-toast'},{'name': 'WishlistComponent', 'selector': 'app-wishlist'},{'name': 'WishlistDetailComponent', 'selector': 'app-wishlist-detail'},{'name': 'WishlistFormComponent', 'selector': 'app-wishlist-form'},{'name': 'WishlistSavingFormComponent', 'selector': 'app-wishlist-saving-form'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'WishlistFormComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'WishlistFormComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

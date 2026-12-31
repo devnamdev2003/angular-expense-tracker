@@ -597,6 +597,9 @@ export class DownloadComponentComponent {
       location: expense.location,
       note: expense.note,
       payment_mode: expense.payment_mode,
+      payment_source_id: expense.payment_source_id,
+      payment_source_name: expense.payment_source_name,
+      source_deducted: expense.source_deducted,
       category_name: expense.category_name,
       category_id: expense.category_id,
       expense_id: expense.expense_id,
@@ -701,7 +704,7 @@ export class DownloadComponentComponent {
     doc.text(sub, pageWidth / 2, 58, { align: &#x27;center&#x27; });
 
     // Table headers (order matches rows below)
-    const headers &#x3D; [&#x27;Index&#x27;, &#x27;Category&#x27;, &#x27;Amount&#x27;, &#x27;Date&#x27;, &#x27;Time&#x27;, &#x27;Location&#x27;, &#x27;Note&#x27;, &#x27;Payment Mode&#x27;, &#x27;Extra Spending&#x27;];
+    const headers &#x3D; [&#x27;Index&#x27;, &#x27;Category&#x27;, &#x27;Amount&#x27;, &#x27;Date&#x27;, &#x27;Time&#x27;, &#x27;Location&#x27;, &#x27;Note&#x27;, &#x27;Payment Source&#x27;, &#x27;Extra Spending&#x27;];
 
     // Rows
     const rows &#x3D; data.map((exp, i) &#x3D;&gt; [
@@ -712,7 +715,7 @@ export class DownloadComponentComponent {
       exp.time,
       exp.location,
       exp.note,
-      exp.payment_mode,
+      exp.payment_source_name || &#x27;-&#x27;,
       exp.isExtraSpending ? &#x27;Yes&#x27; : &#x27;No&#x27;
     ]);
 
@@ -740,7 +743,7 @@ export class DownloadComponentComponent {
         4: { cellWidth: 50 },                      // Time
         5: { cellWidth: 85, halign: &#x27;left&#x27; },      // Location
         6: { cellWidth: 110, halign: &#x27;left&#x27; },     // Note (wraps)
-        7: { cellWidth: 48 },                      // Payment Mode
+        7: { cellWidth: 48 },                      // Payment Source
         8: { cellWidth: 50 }                       // Extra Spending
       }
     });
@@ -764,7 +767,7 @@ export class DownloadComponentComponent {
       Time: exp.time,
       Location: exp.location,
       Note: exp.note,
-      &#x27;Payment Mode&#x27;: exp.payment_mode,
+      &#x27;Payment Source&#x27;: exp.payment_source_name || exp.payment_mode || &#x27;-&#x27;,
       &#x27;Extra Spending&#x27;: exp.isExtraSpending ? &#x27;Yes&#x27; : &#x27;No&#x27;
     }));
 

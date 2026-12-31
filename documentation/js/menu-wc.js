@@ -112,7 +112,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/AiComponent.html" data-type="entity-link" >AiComponent</a>
                             </li>
                             <li class="link">
+                                <a href="components/AmountEyeComponent.html" data-type="entity-link" >AmountEyeComponent</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/AppComponent.html" data-type="entity-link" >AppComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/BankAccountsComponent.html" data-type="entity-link" >BankAccountsComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/CalendarComponent.html" data-type="entity-link" >CalendarComponent</a>
@@ -207,6 +213,15 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             <li class="link">
                                 <a href="components/WishlistComponent.html" data-type="entity-link" >WishlistComponent</a>
                             </li>
+                            <li class="link">
+                                <a href="components/WishlistDetailComponent.html" data-type="entity-link" >WishlistDetailComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/WishlistFormComponent.html" data-type="entity-link" >WishlistFormComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/WishlistSavingFormComponent.html" data-type="entity-link" >WishlistSavingFormComponent</a>
+                            </li>
                         </ul>
                     </li>
                         <li class="chapter">
@@ -217,6 +232,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <span class="icon ion-ios-arrow-down"></span>
                             </div>
                             <ul class="links collapse " ${ isNormalMode ? 'id="injectables-links"' : 'id="xs-injectables-links"' }>
+                                <li class="link">
+                                    <a href="injectables/BackNavigationService.html" data-type="entity-link" >BackNavigationService</a>
+                                </li>
                                 <li class="link">
                                     <a href="injectables/BackupKeyService.html" data-type="entity-link" >BackupKeyService</a>
                                 </li>
@@ -240,6 +258,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 </li>
                                 <li class="link">
                                     <a href="injectables/HbsRenderService.html" data-type="entity-link" >HbsRenderService</a>
+                                </li>
+                                <li class="link">
+                                    <a href="injectables/IncomeBalanceService.html" data-type="entity-link" >IncomeBalanceService</a>
                                 </li>
                                 <li class="link">
                                     <a href="injectables/NativeAppServiceService.html" data-type="entity-link" >NativeAppServiceService</a>
@@ -303,6 +324,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? ' id="interfaces-links"' : 'id="xs-interfaces-links"' }>
                             <li class="link">
+                                <a href="interfaces/BankAccount.html" data-type="entity-link" >BankAccount</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/Category.html" data-type="entity-link" >Category</a>
                             </li>
                             <li class="link">
@@ -322,6 +346,12 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             </li>
                             <li class="link">
                                 <a href="interfaces/HeatmapSummary.html" data-type="entity-link" >HeatmapSummary</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/MonthGroup.html" data-type="entity-link" >MonthGroup</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/PriorityMeta.html" data-type="entity-link" >PriorityMeta</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/Salary.html" data-type="entity-link" >Salary</a>
@@ -348,6 +378,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/SongImage.html" data-type="entity-link" >SongImage</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/StatusChip.html" data-type="entity-link" >StatusChip</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/Template.html" data-type="entity-link" >Template</a>
                             </li>
                             <li class="link">
@@ -359,6 +392,12 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             <li class="link">
                                 <a href="interfaces/Wishlist.html" data-type="entity-link" >Wishlist</a>
                             </li>
+                            <li class="link">
+                                <a href="interfaces/WishlistHistoryState.html" data-type="entity-link" >WishlistHistoryState</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/WishlistSaving.html" data-type="entity-link" >WishlistSaving</a>
+                            </li>
                         </ul>
                     </li>
                     <li class="chapter">
@@ -369,6 +408,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             <span class="icon ion-ios-arrow-down"></span>
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? 'id="miscellaneous-links"' : 'id="xs-miscellaneous-links"' }>
+                            <li class="link">
+                                <a href="miscellaneous/functions.html" data-type="entity-link">Functions</a>
+                            </li>
                             <li class="link">
                                 <a href="miscellaneous/typealiases.html" data-type="entity-link">Type aliases</a>
                             </li>

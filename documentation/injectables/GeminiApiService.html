@@ -327,7 +327,7 @@ and retrieves AI-generated insights for the user.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>generateExpenseAnalysisPrompt(userQuery: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, last15DaysExpenses: <a href="../interfaces/Expense.html" target="_self">Pick&lt;Expense, &quot;amount&quot; | &quot;note&quot; | &quot;location&quot; | &quot;date&quot; | &quot;category_name&quot; | &quot;payment_mode&quot; | &quot;isExtraSpending&quot;&gt;[]</a>)</code>
+<code>generateExpenseAnalysisPrompt(userQuery: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, last15DaysExpenses: <a href="../interfaces/Expense.html" target="_self">Pick&lt;Expense, &quot;amount&quot; | &quot;note&quot; | &quot;location&quot; | &quot;date&quot; | &quot;category_name&quot; | &quot;payment_source_name&quot; | &quot;isExtraSpending&quot;&gt;[]</a>)</code>
                 </td>
             </tr>
 
@@ -378,7 +378,7 @@ Includes instructions for the model and the last 30 days of expenses.</p>
                                         <tr>
                                                 <td>last15DaysExpenses</td>
                                             <td>
-                                                            <code><a href="../interfaces/Expense.html" target="_self" >Pick&lt;Expense, &quot;amount&quot; | &quot;note&quot; | &quot;location&quot; | &quot;date&quot; | &quot;category_name&quot; | &quot;payment_mode&quot; | &quot;isExtraSpending&quot;&gt;[]</a></code>
+                                                            <code><a href="../interfaces/Expense.html" target="_self" >Pick&lt;Expense, &quot;amount&quot; | &quot;note&quot; | &quot;location&quot; | &quot;date&quot; | &quot;category_name&quot; | &quot;payment_source_name&quot; | &quot;isExtraSpending&quot;&gt;[]</a></code>
                                             </td>
 
                                             <td>
@@ -435,7 +435,7 @@ Includes instructions for the model and the last 30 days of expenses.</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Fetches the user&#39;s expenses from the last 30 days.</p>
-<p>amount, note, location, date, category_name, payment_mode, isExtraSpending.</p>
+<p>amount, note, location, date, category_name, payment_source_name, isExtraSpending.</p>
 </div>
 
                         <div class="io-description">
@@ -444,7 +444,7 @@ Includes instructions for the model and the last 30 days of expenses.</p>
                         </div>
                             <div class="io-description">
                                 <p>An array of expense objects with selected fields:
-amount, note, location, date, category_name, payment_mode, isExtraSpending.</p>
+amount, note, location, date, category_name, payment_source_name, isExtraSpending.</p>
 
                             </div>
                 </td>
@@ -699,11 +699,11 @@ export class GeminiApiService {
    * Fetches the user&#x27;s expenses from the last 30 days.
    *
    * @returns An array of expense objects with selected fields:
-   * amount, note, location, date, category_name, payment_mode, isExtraSpending.
+   * amount, note, location, date, category_name, payment_source_name, isExtraSpending.
    */
   getLast30DaysExpenses(): Pick&lt;
     Expense,
-    &#x27;amount&#x27; | &#x27;note&#x27; | &#x27;location&#x27; | &#x27;date&#x27; | &#x27;category_name&#x27; | &#x27;payment_mode&#x27; | &#x27;isExtraSpending&#x27;
+    &#x27;amount&#x27; | &#x27;note&#x27; | &#x27;location&#x27; | &#x27;date&#x27; | &#x27;category_name&#x27; | &#x27;payment_source_name&#x27; | &#x27;isExtraSpending&#x27;
   &gt;[] {
     const toDate &#x3D; new Date(this.configService.getLocalTime());
     const fromDate &#x3D; new Date(this.configService.getLocalTime());
@@ -717,7 +717,7 @@ export class GeminiApiService {
       location: exp.location,
       date: exp.date + &quot;T&quot; + exp.time,
       category_name: exp.category_name,
-      payment_mode: exp.payment_mode,
+      payment_source_name: exp.payment_source_name,
       isExtraSpending: exp.isExtraSpending
     }));
   }
@@ -734,7 +734,7 @@ export class GeminiApiService {
     userQuery: string,
     last15DaysExpenses: Pick&lt;
       Expense,
-      &#x27;amount&#x27; | &#x27;note&#x27; | &#x27;location&#x27; | &#x27;date&#x27; | &#x27;category_name&#x27; | &#x27;payment_mode&#x27; | &#x27;isExtraSpending&#x27;
+      &#x27;amount&#x27; | &#x27;note&#x27; | &#x27;location&#x27; | &#x27;date&#x27; | &#x27;category_name&#x27; | &#x27;payment_source_name&#x27; | &#x27;isExtraSpending&#x27;
     &gt;[]
   ): string {
     const baseInstructions &#x3D; &#x60;

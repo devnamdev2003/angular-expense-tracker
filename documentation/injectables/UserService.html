@@ -162,7 +162,14 @@ Provides methods to read, update, and persist user settings.</p>
                     <td class="col-md-4">
                         <ul class="index-list">
                             <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#applyAmountVisibility" >applyAmountVisibility</a>
+                            </li>
+                            <li>
                                 <a href="#get" >get</a>
+                            </li>
+                            <li>
+                                <a href="#getPaymentSources" >getPaymentSources</a>
                             </li>
                             <li>
                                 <a href="#getUserData" >getUserData</a>
@@ -173,6 +180,9 @@ Provides methods to read, update, and persist user settings.</p>
                             <li>
                                     <span class="modifier">Private</span>
                                 <a href="#isBrowser" >isBrowser</a>
+                            </li>
+                            <li>
+                                <a href="#toggleAmounts" >toggleAmounts</a>
                             </li>
                             <li>
                                 <a href="#update" >update</a>
@@ -188,6 +198,20 @@ Provides methods to read, update, and persist user settings.</p>
 
 
 
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#hideAmounts" >hideAmounts</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
         </tbody>
     </table>
 </section>
@@ -203,7 +227,7 @@ Provides methods to read, update, and persist user settings.</p>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/service/localStorage/user.service.ts:68</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/service/localStorage/user.service.ts:87</a></div>
                             </td>
                         </tr>
 
@@ -257,6 +281,45 @@ Provides methods to read, update, and persist user settings.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="applyAmountVisibility"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>applyAmountVisibility</b></span>
+                        <a href="#applyAmountVisibility"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>applyAmountVisibility()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:107</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="get"></a>
                     <span class="name">
                         <span ><b>get</b></span>
@@ -273,8 +336,8 @@ Provides methods to read, update, and persist user settings.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="92"
-                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:92</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="126"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:126</a></div>
                         </td>
                     </tr>
 
@@ -300,6 +363,45 @@ Provides methods to read, update, and persist user settings.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="getPaymentSources"></a>
+                    <span class="name">
+                        <span ><b>getPaymentSources</b></span>
+                        <a href="#getPaymentSources"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getPaymentSources()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="157"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:157</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>All payment sources, archived ones included.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/BankAccount.html" target="_self" >BankAccount[]</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="getUserData"></a>
                     <span class="name">
                         <span ><b>getUserData</b></span>
@@ -316,8 +418,8 @@ Provides methods to read, update, and persist user settings.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="127"
-                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:127</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="166"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:166</a></div>
                         </td>
                     </tr>
 
@@ -359,8 +461,8 @@ Provides methods to read, update, and persist user settings.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="117"
-                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:117</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="151"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:151</a></div>
                         </td>
                     </tr>
 
@@ -444,8 +546,8 @@ Provides methods to read, update, and persist user settings.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="83"
-                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:83</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:117</a></div>
                         </td>
                     </tr>
 
@@ -472,6 +574,43 @@ with access to <code>localStorage</code>.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="toggleAmounts"></a>
+                    <span class="name">
+                        <span ><b>toggleAmounts</b></span>
+                        <a href="#toggleAmounts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleAmounts()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="update"></a>
                     <span class="name">
                         <span ><b>update</b></span>
@@ -488,8 +627,8 @@ with access to <code>localStorage</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="103"
-                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:103</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:137</a></div>
                         </td>
                     </tr>
 
@@ -578,8 +717,8 @@ with access to <code>localStorage</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="142"
-                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:142</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="181"
+                                    class="link-to-prism">src/app/service/localStorage/user.service.ts:181</a></div>
                         </td>
                     </tr>
 
@@ -634,12 +773,52 @@ with access to <code>localStorage</code>.</p>
     </table>
 </section>
 
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="hideAmounts"></a>
+                        <span class="name"><b>hideAmounts</b><a href="#hideAmounts"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>hideAmounts()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/service/localStorage/user.service.ts:98</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
     </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
 import { StorageService } from &#x27;./storage.service&#x27;;
+
+/** A bank account whose balance the user tracks manually. */
+export interface BankAccount {
+  id: string;
+  bank_name: string;
+  balance: number;
+  /** Bank, Card, UPI Lite or Cash. Older entries have none (Bank). */
+  type?: string;
+  is_default?: boolean;
+  archived?: boolean;
+  /** ISO time of the last change. */
+  updated_at?: string;
+}
 
 /**
  * Interface representing a user profile and application settings.
@@ -698,6 +877,12 @@ export interface User {
 
   /** */
   is_backup_enable: boolean;
+
+  /** Manually maintained bank balances. */
+  bank_accounts: BankAccount[];
+
+  /** Mask money amounts on screen. */
+  hide_amounts?: boolean;
 }
 
 /**
@@ -712,7 +897,22 @@ export class UserService {
    *
    * @param storageService Service for handling local storage operations.
    */
-  constructor(private storageService: StorageService) { }
+  constructor(private storageService: StorageService) {
+    this.applyAmountVisibility();
+  }
+
+  get hideAmounts(): boolean {
+    return !!this.get()[&#x27;hide_amounts&#x27;];
+  }
+
+  toggleAmounts(): void {
+    this.update(&#x27;hide_amounts&#x27;, !this.hideAmounts);
+    this.applyAmountVisibility();
+  }
+
+  private applyAmountVisibility(): void {
+    if (this.isBrowser()) document.documentElement.classList.toggle(&#x27;amounts-hidden&#x27;, this.hideAmounts);
+  }
 
   /**
    * Checks if the service is running in a browser environment
@@ -757,6 +957,11 @@ export class UserService {
   getValue&lt;T &#x3D; any&gt;(key: string): T | null {
     const currentSettings &#x3D; this.get();
     return key in currentSettings ? currentSettings[key] : null;
+  }
+
+  /** All payment sources, archived ones included. */
+  getPaymentSources(): BankAccount[] {
+    return this.getValue&lt;BankAccount[]&gt;(&#x27;bank_accounts&#x27;) || [];
   }
 
   /**

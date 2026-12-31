@@ -249,6 +249,8 @@ export class StorageService {
     location: &quot;&quot;,
     note: &quot;&quot;,
     payment_mode: &quot;&quot;,
+    payment_source_id: null,
+    source_deducted: false,
     time: &quot;&quot;,
     isExtraSpending: false
   };
@@ -273,6 +275,8 @@ export class StorageService {
     graph_view_type: &quot;month&quot;,
     salary_view_mode: &quot;salary&quot;,
     is_backup_enable: false,
+    bank_accounts: [],
+    hide_amounts: false,
   };
 
   /** Schema for salary */
@@ -330,6 +334,8 @@ export class StorageService {
     note: &quot;&quot;,
     date_added: &quot;&quot;,
     target_date: &quot;&quot;,
+    monthly_plan: 0,
+    savings: [],
     is_purchased: false,
     purchased_date: &quot;&quot;
   };
