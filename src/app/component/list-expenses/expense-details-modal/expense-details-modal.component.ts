@@ -1,6 +1,6 @@
 import { EventEmitter, Input, Output } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { BankAccount, UserService } from '../../../service/localStorage/user.service';
 import { CategoryDropdownComponent } from "../../category-dropdown/category-dropdown.component";
@@ -75,7 +75,24 @@ export class ExpenseDetailsModalComponent implements OnInit {
       payment_source_id: [this.selectedExpense?.payment_source_id ?? null],
       location: [this.selectedExpense?.location || ''],
       isExtraSpending: [this.selectedExpense?.isExtraSpending || false]
-    });
+    }, { validators: (form) => this.checkBalance(form) });
+  }
+
+  /** Form error when the amount is more than the selected payment source can cover */
+  private checkBalance(form: AbstractControl): ValidationErrors | null {
+    const { amount, payment_source_id } = form.value;
+    const source = this.sources.find(s => s.id === payment_source_id);
+    if (!source) return null;
+
+    const sameSource = this.selectedExpense?.payment_source_id === payment_source_id;
+    const deducted = !!this.selectedExpense?.source_deducted;
+    // Same rule as ExpenseService.update: an old, never deducted expense is not charged
+    if (sameSource && !deducted) return null;
+
+    // This expense's own amount goes back to the source before the new one is taken
+    const available = Math.round((Number(source.balance) + (sameSource ? Number(this.selectedExpense.amount) : 0)) * 100) / 100;
+    if (Math.round(Number(amount) * 100) / 100 <= available) return null;
+    return { insufficientBalance: { name: source.bank_name, available: this.userService.getValue<boolean>('hide_amounts') ? null : available } };
   }
 
   /**

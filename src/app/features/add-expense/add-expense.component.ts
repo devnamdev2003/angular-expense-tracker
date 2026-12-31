@@ -1,5 +1,5 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ExpenseService } from '../../service/localStorage/expense.service';
 import { CategoryDropdownComponent } from '../../component/category-dropdown/category-dropdown.component';
 import { CommonModule } from '@angular/common';
@@ -93,7 +93,15 @@ export class AddExpenseComponent implements OnInit {
       location: ['', Validators.maxLength(50)],
       note: ['', Validators.maxLength(100)],
       isExtraSpending: [false, Validators.required]
-    });
+    }, { validators: (form) => this.checkBalance(form) });
+  }
+
+  /** Form error when the amount is more than the selected payment source holds */
+  private checkBalance(form: AbstractControl): ValidationErrors | null {
+    const { amount, payment_source_id } = form.value;
+    const source = this.sources.find(s => s.id === payment_source_id);
+    if (!source || Math.round(Number(amount) * 100) / 100 <= Number(source.balance)) return null;
+    return { insufficientBalance: { name: source.bank_name, available: this.userService.getValue<boolean>('hide_amounts') ? null : Number(source.balance) } };
   }
 
   /**

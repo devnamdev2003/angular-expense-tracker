@@ -26,6 +26,10 @@
                     *ngIf="expenseForm.get('amount')?.touched && expenseForm.get('amount')?.errors?.['required']">
                     Amount is required
                 </div>
+                <div class="error-message text-[var(--color-error)]"
+                    *ngIf="expenseForm.errors?.['insufficientBalance'] as low">
+                    Insufficient balance in {{ low.name }}<span *ngIf="low.available !== null">. Available: {{ low.available | number:'1.0-2' }}</span>
+                </div>
             </div>
 
             <!-- Category -->
