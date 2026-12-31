@@ -152,3 +152,5 @@ body {
     overscroll-behavior-y: contain;
     overscroll-behavior-x: none;
 }
+/* Eye toggle: blur money amounts */
+.amounts-hidden .amt { filter: blur(9px); user-select: none; }

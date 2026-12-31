@@ -63,15 +63,14 @@
             </div>
         </div>
 
-        <!-- Payment Mode and Location -->
+        <!-- Payment Source and Location -->
         <div class="flex flex-col md:flex-row md:space-x-4">
             <div class="w-full md:w-1/2">
-                <label class="block mb-1 font-medium">Payment Mode</label>
-                <select formControlName="payment_mode" class="w-full p-2 rounded border"
+                <label class="block mb-1 font-medium">Payment Source</label>
+                <select formControlName="payment_source_id" class="w-full p-2 rounded border"
                     style="background-color: var(--input-bg); color: var(--input-text); border-color: var(--input-border);">
-                    <option value="UPI">UPI</option>
-                    <option value="Cash">Cash</option>
-                    <option value="Others">Others</option>
+                    <option [ngValue]="null">None</option>
+                    <option *ngFor="let s of sources" [ngValue]="s.id">{{ s.bank_name }}{{ s.archived ? ' (archived)' : '' }}</option>
                 </select>
             </div>
 

@@ -96,7 +96,7 @@
         <div class="flex items-center justify-between gap-3 p-3 mt-3 text-xs rounded-xl bg-pink-500/10 text-pink-500">
             <span>
                 <i class="mr-1 fa-solid fa-lightbulb"></i>
-                Save about <strong>{{ currency }}{{ suggestion | number:'1.0-0' }}</strong> per month
+                Save about <strong class="amt">{{ currency }}{{ suggestion | number:'1.0-0' }}</strong> per month
                 ({{ monthsAvailable }} {{ monthsAvailable === 1 ? 'month' : 'months' }} left).
             </span>
             <button type="button" (click)="useSuggestion()" class="font-semibold underline shrink-0">Use this</button>

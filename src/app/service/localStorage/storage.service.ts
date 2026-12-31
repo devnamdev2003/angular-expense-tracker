@@ -62,6 +62,8 @@ export class StorageService {
     location: "",
     note: "",
     payment_mode: "",
+    payment_source_id: null,
+    source_deducted: false,
     time: "",
     isExtraSpending: false
   };
@@ -87,6 +89,7 @@ export class StorageService {
     salary_view_mode: "salary",
     is_backup_enable: false,
     bank_accounts: [],
+    hide_amounts: false,
   };
 
   /** Schema for salary */

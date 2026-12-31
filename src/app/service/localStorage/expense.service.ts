@@ -24,8 +24,17 @@ export interface Expense {
   /** Optional note about the expense */
   note?: string;
 
-  /** Payment mode used for the expense */
-  payment_mode: string;
+  /** Only on expenses saved before payment sources existed */
+  payment_mode?: string;
+
+  /** Linked payment source, or null */
+  payment_source_id: string | null;
+
+  /** True once the amount was taken from the source, so it can be given back */
+  source_deducted?: boolean;
+
+  /** Source name (looked up on read) */
+  payment_source_name?: string;
 
   /** Optional location of the expense */
   location?: string;
@@ -77,7 +86,12 @@ export class ExpenseService {
    */
   getAll(): Expense[] {
     if (!this.isBrowser()) return [];
-    const expenses: Expense[] = this.storageService.getAllExpenses();
+    const raw: any[] = this.storageService.getAllExpenses();
+    // One-time migration: add an empty payment source, keep the old payment_mode as it is
+    const old = raw.some(e => e.payment_source_id === undefined);
+    const expenses: Expense[] = raw.map(e => ({ ...e, payment_source_id: e.payment_source_id || null }));
+    if (old) localStorage.setItem(this.storageService.getExpenseKey(), JSON.stringify(expenses));
+    const sources: any[] = this.storageService.getUser()?.['bank_accounts'] || [];
     const categories: Category[] = this.storageService.getAllCategories();
     const formattedExpense = expenses.map(item => ({
       ...item,
@@ -88,6 +102,7 @@ export class ExpenseService {
         const cat = categories.find(c => c.category_id === e.category_id);
         return {
           ...e,
+          payment_source_name: sources.find(s => s.id === e.payment_source_id)?.bank_name || (e as any).payment_mode || '',
           category_name: cat?.name || '',
           category_icon: cat?.icon || '',
           category_color: cat?.color || ''
@@ -100,6 +115,17 @@ export class ExpenseService {
       });
   }
 
+  /** Adds `delta` to a source's balance. Returns false if there is no such source. */
+  private adjustSource(id: string | null, delta: number): boolean {
+    const user: any = this.storageService.getUser();
+    const source = user?.bank_accounts?.find((s: any) => s.id === id);
+    if (!source) return false;
+    source.balance = Math.round((Number(source.balance) + delta) * 100) / 100;
+    source.updated_at = new Date().toISOString();
+    localStorage.setItem(this.storageService.getUserKey(), JSON.stringify(user));
+    return true;
+  }
+
   /**
    * Adds a new expense to localStorage.
    *
@@ -109,7 +135,9 @@ export class ExpenseService {
     if (!this.isBrowser()) return;
     const all: Expense[] = this.getAll();
     const expense_id = crypto.randomUUID();
-    all.push({ ...data, expense_id, amount: Math.round(data.amount * 100) / 100 });
+    const amount = Math.round(data.amount * 100) / 100;
+    const source_deducted = this.adjustSource(data.payment_source_id, -amount);
+    all.push({ ...data, expense_id, amount, source_deducted });
     localStorage.setItem(this.storageService.getExpenseKey(), JSON.stringify(all));
   }
 
@@ -122,7 +150,15 @@ export class ExpenseService {
   update(expense_id: string, newData: Partial<Expense>): void {
     if (!this.isBrowser()) return;
     let all: Expense[] = this.getAll();
-    all = all.map(item => item.expense_id === expense_id ? { ...item, ...newData } : item);
+    all = all.map(item => {
+      if (item.expense_id !== expense_id) return item;
+      const next = { ...item, ...newData };
+      // Older expenses that were never deducted stay that way unless their source changes
+      const apply = item.source_deducted || item.payment_source_id !== next.payment_source_id;
+      if (item.source_deducted) this.adjustSource(item.payment_source_id, item.amount);
+      next.source_deducted = !!apply && this.adjustSource(next.payment_source_id, -Number(next.amount));
+      return next;
+    });
     all = all.map(item => ({ ...item, amount: Math.round(item.amount * 100) / 100 }));
     localStorage.setItem(this.storageService.getExpenseKey(), JSON.stringify(all));
   }
@@ -146,6 +182,8 @@ export class ExpenseService {
   delete(expense_id: string): void {
     if (!this.isBrowser()) return;
     let all: Expense[] = this.getAll();
+    const removed = all.find(item => item.expense_id === expense_id);
+    if (removed?.source_deducted) this.adjustSource(removed.payment_source_id, removed.amount);
     all = all.filter(item => item.expense_id !== expense_id);
     localStorage.setItem(this.storageService.getExpenseKey(), JSON.stringify(all));
   }

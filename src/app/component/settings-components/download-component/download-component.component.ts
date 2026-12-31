@@ -156,6 +156,9 @@ export class DownloadComponentComponent {
       location: expense.location,
       note: expense.note,
       payment_mode: expense.payment_mode,
+      payment_source_id: expense.payment_source_id,
+      payment_source_name: expense.payment_source_name,
+      source_deducted: expense.source_deducted,
       category_name: expense.category_name,
       category_id: expense.category_id,
       expense_id: expense.expense_id,
@@ -260,7 +263,7 @@ export class DownloadComponentComponent {
     doc.text(sub, pageWidth / 2, 58, { align: 'center' });
 
     // Table headers (order matches rows below)
-    const headers = ['Index', 'Category', 'Amount', 'Date', 'Time', 'Location', 'Note', 'Payment Mode', 'Extra Spending'];
+    const headers = ['Index', 'Category', 'Amount', 'Date', 'Time', 'Location', 'Note', 'Payment Source', 'Extra Spending'];
 
     // Rows
     const rows = data.map((exp, i) => [
@@ -271,7 +274,7 @@ export class DownloadComponentComponent {
       exp.time,
       exp.location,
       exp.note,
-      exp.payment_mode,
+      exp.payment_source_name || '-',
       exp.isExtraSpending ? 'Yes' : 'No'
     ]);
 
@@ -299,7 +302,7 @@ export class DownloadComponentComponent {
         4: { cellWidth: 50 },                      // Time
         5: { cellWidth: 85, halign: 'left' },      // Location
         6: { cellWidth: 110, halign: 'left' },     // Note (wraps)
-        7: { cellWidth: 48 },                      // Payment Mode
+        7: { cellWidth: 48 },                      // Payment Source
         8: { cellWidth: 50 }                       // Extra Spending
       }
     });
@@ -323,7 +326,7 @@ export class DownloadComponentComponent {
       Time: exp.time,
       Location: exp.location,
       Note: exp.note,
-      'Payment Mode': exp.payment_mode,
+      'Payment Source': exp.payment_source_name || exp.payment_mode || '-',
       'Extra Spending': exp.isExtraSpending ? 'Yes' : 'No'
     }));
 

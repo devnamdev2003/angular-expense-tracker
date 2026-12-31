@@ -1,6 +1,8 @@
 <main class="space-y-6">
     <section
         class="relative overflow-hidden text-white transition-all duration-500 shadow-2xl rounded-3xl group shadow-indigo-500/20">
+<app-amount-eye class="absolute z-20 top-4 right-4"></app-amount-eye>
+
 
         <div
             class="absolute inset-0 opacity-100 bg-gradient-to-br from-cyan-600 via-sky-600 to-blue-800 transition-opacity duration-500 ease-in-out">
@@ -18,7 +20,7 @@
                 </p>
 
                 <h2 class="mb-6 text-3xl font-bold tracking-tight md:text-5xl flex items-baseline gap-1">
-                    <span class="text-2xl font-medium md:text-3xl">₹</span>
+                    <span class="amt text-2xl font-medium md:text-3xl">₹</span>
                     {{ totalSavedAmount | number:'1.2-2' }}
                 </h2>
 
@@ -30,7 +32,7 @@
                             </div>
                             Goal Target
                         </div>
-                        <p class="text-xl font-semibold md:text-2xl text-white">
+                        <p class="amt text-xl font-semibold md:text-2xl text-white">
                             ₹{{ goalTarget | number:'1.2-2' }}
                         </p>
                     </div>
@@ -41,7 +43,7 @@
                             </div>
                             Goal Remaining
                         </div>
-                        <p class="text-xl font-semibold md:text-2xl">
+                        <p class="amt text-xl font-semibold md:text-2xl">
                             ₹{{ goalRemaining | number:'1.2-2' }}
                         </p>
                     </div>
@@ -56,7 +58,7 @@
             <i class="mb-2 text-lg text-indigo-500 fa-solid fa-scale-balanced"></i>
             <div>
                 <p class="text-[10px] opacity-60 uppercase tracking-wide">Allowed/Day</p>
-                <p class="text-sm font-bold md:text-base truncate" [title]="currentGoal?.goal_name || 'No Goal'">
+                <p class="amt text-sm font-bold md:text-base truncate" [title]="currentGoal?.goal_name || 'No Goal'">
                     ₹{{ allowedPerDay | number:'1.0-1' }}
                 </p>
             </div>
@@ -67,7 +69,7 @@
             <i class="mb-2 text-lg text-emerald-500 fa-solid fa-fire-flame-curved"></i>
             <div>
                 <p class="text-[10px] opacity-60 uppercase tracking-wide">Saved/Day</p>
-                <p class="text-sm font-bold md:text-base">
+                <p class="amt text-sm font-bold md:text-base">
                     ₹{{ averageSavedPerDay | number:'1.0-0' }}
                 </p>
             </div>
@@ -78,7 +80,7 @@
             <i class="mb-2 text-lg text-purple-500 fa-solid fa-bullseye"></i>
             <div>
                 <p class="text-[10px] opacity-60 uppercase tracking-wide">Suggested/Day</p>
-                <p class="text-sm font-bold md:text-base">
+                <p class="amt text-sm font-bold md:text-base">
                     ₹{{ suggestedPerDay | number:'1.0-1' }}
                 </p>
             </div>
@@ -169,7 +171,7 @@
             </div>
 
             <div class="z-10 flex flex-col items-end pr-2">
-                <p class="font-bold text-green-500 text-sm md:text-base">
+                <p class="amt font-bold text-green-500 text-sm md:text-base">
                     ₹{{ s.amount | number:'1.2-2' }}
                 </p>
                 <span
@@ -316,7 +318,7 @@
             <div class="flex justify-between items-start mb-4">
                 <div>
                     <p class="text-xs font-medium opacity-60 uppercase tracking-wider mb-1">Target Amount</p>
-                    <p class="text-2xl font-medium text-indigo-500">₹{{ currentGoal.target_amount |
+                    <p class="amt text-2xl font-medium text-indigo-500">₹{{ currentGoal.target_amount |
                         number:'1.2-2' }}</p>
                 </div>
                 <div class="w-12 h-12 rounded-full flex items-center justify-center bg-indigo-500/10 text-indigo-500">

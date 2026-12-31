@@ -22,7 +22,7 @@
                 <div><strong>Date:</strong> {{ selectedExpense.date }}</div>
                 <div><strong>Time:</strong> {{ selectedExpense.time }}</div>
                 <div *ngIf="selectedExpense.note"><strong>Note:</strong> {{ selectedExpense.note }}</div>
-                <div><strong>Payment Mode:</strong> {{ selectedExpense.payment_mode }}</div>
+                <div *ngIf="selectedExpense.payment_source_name"><strong>Payment Source:</strong> {{ selectedExpense.payment_source_name }}</div>
                 <div *ngIf="selectedExpense.location"><strong>Location:</strong> {{ selectedExpense.location }}</div>
                 <div *ngIf="selectedExpense.isExtraSpending"><strong>Extra Spending:</strong> Yes</div>
             </ng-container>
@@ -85,13 +85,12 @@
                 <!-- Payment Mode and Location -->
                 <div class="flex flex-col md:flex-row md:space-x-4">
                     <div class="w-full md:w-1/2">
-                        <label class="block mb-1 font-medium">Payment Mode</label>
-                        <select formControlName="payment_mode" class="w-full p-2 rounded border"
-                            style="background-color: var(--input-bg); color: var(--input-text); border-color: var(--input-border);">
-                            <option value="UPI">UPI</option>
-                            <option value="Cash">Cash</option>
-                            <option value="Others">Others</option>
-                        </select>
+                        <label class="block mb-1 font-medium">Payment Source</label>
+                <select formControlName="payment_source_id" class="w-full p-2 rounded border"
+                    style="background-color: var(--input-bg); color: var(--input-text); border-color: var(--input-border);">
+                    <option [ngValue]="null">None</option>
+                    <option *ngFor="let s of sources" [ngValue]="s.id">{{ s.bank_name }}{{ s.archived ? ' (archived)' : '' }}</option>
+                </select>
                     </div>
 
                     <div class="w-full md:w-1/2 mt-4 md:mt-0">

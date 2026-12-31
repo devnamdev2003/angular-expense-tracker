@@ -4,6 +4,7 @@ import { ExpenseService } from '../../service/localStorage/expense.service';
 import { CategoryDropdownComponent } from '../../component/category-dropdown/category-dropdown.component';
 import { CommonModule } from '@angular/common';
 import { ToastService } from '../../service/toast/toast.service';
+import { BankAccount, UserService } from '../../service/localStorage/user.service';
 import { ConfigService } from '../../service/config/config.service';
 
 /**
@@ -23,6 +24,9 @@ import { ConfigService } from '../../service/config/config.service';
 export class AddExpenseComponent implements OnInit {
   /** The reactive form used to input expense data */
   expenseForm: FormGroup;
+
+  /** Active payment sources for the dropdown */
+  sources: BankAccount[] = [];
 
   /** Currently selected category name for display */
   selectedCategoryName: string = 'Select Category';
@@ -59,7 +63,8 @@ export class AddExpenseComponent implements OnInit {
     private fb: FormBuilder,
     private expenseService: ExpenseService,
     private toastService: ToastService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private userService: UserService
   ) {
     this.expenseForm = this.createForm();
   }
@@ -84,7 +89,7 @@ export class AddExpenseComponent implements OnInit {
       category_id: ['', Validators.required],
       date: ['', Validators.required],
       time: ['', Validators.required],
-      payment_mode: ['UPI', Validators.required],
+      payment_source_id: [null],
       location: ['', Validators.maxLength(50)],
       note: ['', Validators.maxLength(100)],
       isExtraSpending: [false, Validators.required]
@@ -107,12 +112,14 @@ export class AddExpenseComponent implements OnInit {
     const dateStr = `${now.getFullYear()}-${(now.getMonth() + 1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
     const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
 
+    this.sources = this.userService.getPaymentSources().filter(s => !s.archived);
+
     this.expenseForm.reset({
       amount: '',
       category_id: '',
       date: dateStr,
       time: timeStr,
-      payment_mode: 'UPI',
+      payment_source_id: this.sources.find(s => s.is_default)?.id ?? null,
       location: '',
       note: '',
       isExtraSpending: false

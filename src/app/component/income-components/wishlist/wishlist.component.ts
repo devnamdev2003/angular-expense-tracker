@@ -1,3 +1,4 @@
+import { AmountEyeComponent } from '../../amount-eye/amount-eye.component';
 import { Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,7 +39,7 @@ interface WishlistHistoryState {
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [CommonModule, DecimalPipe, FormsModule, WishlistDetailComponent, WishlistFormComponent, WishlistSavingFormComponent],
+  imports: [AmountEyeComponent, CommonModule, DecimalPipe, FormsModule, WishlistDetailComponent, WishlistFormComponent, WishlistSavingFormComponent],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css'
 })

@@ -41,21 +41,21 @@
         <div class="relative z-10 p-6">
             <p class="mb-1 text-xs font-medium tracking-wider uppercase opacity-80">Saved so far</p>
             <h3 class="flex items-baseline gap-1 text-4xl font-bold tracking-tight">
-                <span class="text-2xl font-medium">{{ currency }}</span>{{ saved | number:'1.2-2' }}
+                <span class="amt text-2xl font-medium">{{ currency }}</span>{{ saved | number:'1.2-2' }}
             </h3>
-            <p class="mt-1 text-sm opacity-80">of {{ currency }}{{ item.price | number:'1.2-2' }} goal</p>
+            <p class="amt mt-1 text-sm opacity-80">of {{ currency }}{{ item.price | number:'1.2-2' }} goal</p>
 
             <div class="flex items-center gap-3 mt-5">
                 <div class="flex-1 h-2.5 overflow-hidden rounded-full bg-white/25">
                     <div class="h-full transition-all duration-700 bg-white rounded-full" [style.width.%]="percent"></div>
                 </div>
-                <span class="text-sm font-semibold">{{ percent | number:'1.0-0' }}%</span>
+                <span class="amt text-sm font-semibold">{{ percent | number:'1.0-0' }}%</span>
             </div>
 
             <div class="grid grid-cols-3 gap-3 pt-5 mt-6 border-t border-white/20">
                 <div>
                     <p class="text-[11px] opacity-70">Remaining</p>
-                    <p class="text-sm font-semibold">{{ currency }}{{ remaining | number:'1.0-0' }}</p>
+                    <p class="amt text-sm font-semibold">{{ currency }}{{ remaining | number:'1.0-0' }}</p>
                 </div>
                 <div>
                     <p class="text-[11px] opacity-70">Target date</p>
@@ -78,8 +78,8 @@
             <span class="text-xs opacity-60">{{ currentMonthLabel }}</span>
         </div>
         <div class="flex items-baseline justify-between mb-2">
-            <span class="text-lg font-bold">{{ currency }}{{ thisMonth | number:'1.0-0' }}</span>
-            <span class="text-xs opacity-60">of {{ currency }}{{ item.monthly_plan | number:'1.0-0' }} plan</span>
+            <span class="amt text-lg font-bold">{{ currency }}{{ thisMonth | number:'1.0-0' }}</span>
+            <span class="amt text-xs opacity-60">of {{ currency }}{{ item.monthly_plan | number:'1.0-0' }} plan</span>
         </div>
         <div class="w-full h-2 overflow-hidden rounded-full" style="background-color: var(--color-bg-600);">
             <div class="h-full transition-all duration-700 rounded-full bg-gradient-to-r from-pink-400 to-rose-500"
@@ -123,10 +123,10 @@
             <div class="flex items-center justify-between py-2 text-xs font-semibold border-b"
                 style="border-color: var(--color-bg-600);">
                 <span>{{ g.label }}</span>
-                <span [ngClass]="monthClass(g)">
+                <span class="amt" [ngClass]="monthClass(g)">
                     @if (item.monthly_plan > 0 && g.net >= item.monthly_plan) { <i class="mr-1 fa-solid fa-check"></i> }
                     {{ currency }}{{ g.net | number:'1.0-0' }}
-                    @if (item.monthly_plan > 0) { <span class="opacity-60">/ {{ currency }}{{ item.monthly_plan | number:'1.0-0' }}</span> }
+                    @if (item.monthly_plan > 0) { <span class="amt opacity-60">/ {{ currency }}{{ item.monthly_plan | number:'1.0-0' }}</span> }
                 </span>
             </div>
 
@@ -140,7 +140,7 @@
                     <p class="text-sm font-medium truncate">{{ e.note || (e.type === 'deposit' ? 'Added to savings' : 'Withdrawn') }}</p>
                     <p class="text-[11px] opacity-60">{{ e.date | date:'mediumDate' }}</p>
                 </div>
-                <p class="text-sm font-semibold" [ngClass]="e.type === 'deposit' ? 'text-emerald-500' : 'text-red-500'">
+                <p class="amt text-sm font-semibold" [ngClass]="e.type === 'deposit' ? 'text-emerald-500' : 'text-red-500'">
                     {{ e.type === 'deposit' ? '+' : '−' }}{{ currency }}{{ e.amount | number:'1.2-2' }}
                 </p>
                 @if (!item.is_purchased) {
@@ -170,7 +170,7 @@
                 <dt class="opacity-60">Priority</dt>
                 <dd class="font-medium">{{ priority(item).label }}</dd>
             </div>
-            <div class="flex items-center justify-between">
+            <div class="amt flex items-center justify-between">
                 <dt class="opacity-60">Price</dt>
                 <dd class="font-medium">{{ currency }}{{ item.price | number:'1.2-2' }}</dd>
             </div>
@@ -204,7 +204,7 @@
             {{ item.is_purchased ? 'Mark as not bought' : 'Mark as bought' }}
         </button>
         @if (saved > 0) {
-        <p class="mt-2 text-[11px] text-center opacity-60">
+        <p class="amt mt-2 text-[11px] text-center opacity-60">
             The {{ currency }}{{ saved | number:'1.0-0' }} you saved stays deducted from your income, as money spent on this wish.
         </p>
         }

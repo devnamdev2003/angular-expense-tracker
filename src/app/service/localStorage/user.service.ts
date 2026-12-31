@@ -6,6 +6,12 @@ export interface BankAccount {
   id: string;
   bank_name: string;
   balance: number;
+  /** Bank, Card, UPI Lite or Cash. Older entries have none (Bank). */
+  type?: string;
+  is_default?: boolean;
+  archived?: boolean;
+  /** ISO time of the last change. */
+  updated_at?: string;
 }
 
 /**
@@ -68,6 +74,9 @@ export interface User {
 
   /** Manually maintained bank balances. */
   bank_accounts: BankAccount[];
+
+  /** Mask money amounts on screen. */
+  hide_amounts?: boolean;
 }
 
 /**
@@ -82,7 +91,22 @@ export class UserService {
    *
    * @param storageService Service for handling local storage operations.
    */
-  constructor(private storageService: StorageService) { }
+  constructor(private storageService: StorageService) {
+    this.applyAmountVisibility();
+  }
+
+  get hideAmounts(): boolean {
+    return !!this.get()['hide_amounts'];
+  }
+
+  toggleAmounts(): void {
+    this.update('hide_amounts', !this.hideAmounts);
+    this.applyAmountVisibility();
+  }
+
+  private applyAmountVisibility(): void {
+    if (this.isBrowser()) document.documentElement.classList.toggle('amounts-hidden', this.hideAmounts);
+  }
 
   /**
    * Checks if the service is running in a browser environment
@@ -127,6 +151,11 @@ export class UserService {
   getValue<T = any>(key: string): T | null {
     const currentSettings = this.get();
     return key in currentSettings ? currentSettings[key] : null;
+  }
+
+  /** All payment sources, archived ones included. */
+  getPaymentSources(): BankAccount[] {
+    return this.getValue<BankAccount[]>('bank_accounts') || [];
   }
 
   /**

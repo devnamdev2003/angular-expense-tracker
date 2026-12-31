@@ -1,3 +1,4 @@
+import { AmountEyeComponent } from '../../component/amount-eye/amount-eye.component';
 import { Component, OnInit, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { WishlistService } from '../../service/localStorage/wishlist.service';
 @Component({
   selector: 'app-salary',
   standalone: true,
-  imports: [CommonModule, FormsModule, SavingComponent, WishlistComponent, BankAccountsComponent],
+  imports: [AmountEyeComponent, CommonModule, FormsModule, SavingComponent, WishlistComponent, BankAccountsComponent],
   templateUrl: './salary.component.html',
   styleUrls: ['./salary.component.css']
 })
@@ -140,6 +141,11 @@ export class SalaryComponent implements OnInit {
 
   /** Rows actually shown in the list (filteredTransactions + source chip filter) */
   displayTransactions: Salary[] = [];
+
+  /** Sum of the rows under the selected chip */
+  get displayTotal(): number {
+    return this.displayTransactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+  }
 
   /** Income split per source for the breakdown card */
   sourceBreakdown: { key: IncomeSource; label: string; icon: string; badge: string; amount: number; percent: number }[] = [];

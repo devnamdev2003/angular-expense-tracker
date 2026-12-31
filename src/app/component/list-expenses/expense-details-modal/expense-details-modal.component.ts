@@ -2,6 +2,7 @@ import { EventEmitter, Input, Output } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { BankAccount, UserService } from '../../../service/localStorage/user.service';
 import { CategoryDropdownComponent } from "../../category-dropdown/category-dropdown.component";
 
 /**
@@ -41,6 +42,8 @@ export class ExpenseDetailsModalComponent implements OnInit {
   /** Name of the currently selected category for editing */
   selectedCategoryName: string = 'Select Category';
 
+  sources: BankAccount[] = [];
+
   /** Form group for editing the expense */
   editForm!: FormGroup;
 
@@ -49,7 +52,7 @@ export class ExpenseDetailsModalComponent implements OnInit {
    *
    * @param fb FormBuilder service for building reactive forms.
    */
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private userService: UserService) {
     this.initForm();
   }
 
@@ -60,13 +63,16 @@ export class ExpenseDetailsModalComponent implements OnInit {
    * Initializes the reactive edit form with default or selected expense values.
    */
   initForm(): void {
+    // Keep an archived source selectable on the expense that already uses it
+    this.sources = this.userService.getPaymentSources()
+      .filter(s => !s.archived || s.id === this.selectedExpense?.payment_source_id);
     this.editForm = this.fb.group({
       amount: [this.selectedExpense?.amount || '', [Validators.required]],
       category_id: [this.selectedExpense?.category_id || '', Validators.required],
       date: [this.selectedExpense?.date || '', Validators.required],
       time: [this.selectedExpense?.time || '', Validators.required],
       note: [this.selectedExpense?.note || ''],
-      payment_mode: [this.selectedExpense?.payment_mode || '', Validators.required],
+      payment_source_id: [this.selectedExpense?.payment_source_id ?? null],
       location: [this.selectedExpense?.location || ''],
       isExtraSpending: [this.selectedExpense?.isExtraSpending || false]
     });
@@ -108,6 +114,7 @@ export class ExpenseDetailsModalComponent implements OnInit {
       const updatedExpense = {
         ...this.selectedExpense,
         ...data,
+        payment_source_name: this.sources.find(s => s.id === data.payment_source_id)?.bank_name || '',
       };
       this.edit.emit(updatedExpense);
       this.toggleEdit();

@@ -1,3 +1,4 @@
+import { AmountEyeComponent } from '../../amount-eye/amount-eye.component';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DecimalPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { UtilService } from '../../../service/utils/util.service';
 @Component({
   selector: 'app-saving',
   standalone: true,
-  imports: [CommonModule, DecimalPipe, DatePipe, FormsModule],
+  imports: [AmountEyeComponent, CommonModule, DecimalPipe, DatePipe, FormsModule],
   templateUrl: './saving.component.html',
   styleUrl: './saving.component.css'
 })

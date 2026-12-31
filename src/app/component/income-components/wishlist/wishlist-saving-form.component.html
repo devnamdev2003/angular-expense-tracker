@@ -14,7 +14,7 @@
                 </div>
                 <div class="min-w-0">
                     <h3 class="text-lg font-bold leading-tight">{{ title }}</h3>
-                    <p class="text-xs truncate opacity-60">
+                    <p class="amt text-xs truncate opacity-60">
                         {{ item.name }} · saved {{ currency }}{{ savedTotal | number:'1.0-0' }} of {{ currency }}{{ item.price | number:'1.0-0' }}
                     </p>
                 </div>
@@ -53,7 +53,7 @@
                 </div>
 
                 @if (quickAmounts().length) {
-                <div class="flex flex-wrap gap-2 mt-2">
+                <div class="amt flex flex-wrap gap-2 mt-2">
                     @for (q of quickAmounts(); track q.label) {
                     <button (click)="entry.amount = q.value"
                         class="px-3 py-1 text-[11px] font-semibold border rounded-full border-pink-500/40 text-pink-500 hover:bg-pink-500/10">
@@ -68,7 +68,7 @@
                 } @else if (overshootHint) {
                 <p class="text-xs text-amber-500 mt-1.5"><i class="mr-1 fa-solid fa-circle-info"></i>{{ overshootHint }}</p>
                 } @else {
-                <p class="text-[11px] opacity-60 mt-1.5">
+                <p class="amt text-[11px] opacity-60 mt-1.5">
                     @if (mode === 'deposit') { Available income balance: {{ currency }}{{ available | number:'1.2-2' }} }
                     @else { You can withdraw up to {{ currency }}{{ baseNet | number:'1.2-2' }} }
                 </p>

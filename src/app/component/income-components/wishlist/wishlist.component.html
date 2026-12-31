@@ -18,6 +18,8 @@
     <!-- Hero -->
     <section
         class="relative overflow-hidden text-white transition-all duration-500 shadow-2xl rounded-3xl shadow-pink-500/20">
+<app-amount-eye class="absolute z-20 top-4 right-4"></app-amount-eye>
+
         <div class="absolute inset-0 bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-700"></div>
         <div class="absolute top-0 right-0 p-4 opacity-20 rotate-12">
             <i class="fa-solid fa-gift text-9xl"></i>
@@ -26,7 +28,7 @@
         <div class="relative z-10 p-6 md:p-10">
             <p class="mb-1 text-xs font-medium tracking-wider uppercase opacity-80">Wishlist Total</p>
             <h2 class="flex items-baseline gap-1 mb-6 text-3xl font-bold tracking-tight md:text-5xl">
-                <span class="text-2xl font-medium md:text-3xl">{{ currency }}</span>
+                <span class="amt text-2xl font-medium md:text-3xl">{{ currency }}</span>
                 {{ totalPending | number:'1.2-2' }}
             </h2>
 
@@ -38,7 +40,7 @@
                         </div>
                         Saved
                     </div>
-                    <p class="text-xl font-semibold md:text-2xl">{{ currency }}{{ totalSaved | number:'1.2-2' }}</p>
+                    <p class="amt text-xl font-semibold md:text-2xl">{{ currency }}{{ totalSaved | number:'1.2-2' }}</p>
                 </div>
                 <div>
                     <div class="flex items-center gap-2 mb-1 text-xs opacity-80 md:text-sm">
@@ -47,7 +49,7 @@
                         </div>
                         Still Needed
                     </div>
-                    <p class="text-xl font-semibold md:text-2xl">{{ currency }}{{ stillNeeded | number:'1.2-2' }}</p>
+                    <p class="amt text-xl font-semibold md:text-2xl">{{ currency }}{{ stillNeeded | number:'1.2-2' }}</p>
                 </div>
             </div>
         </div>
@@ -68,7 +70,7 @@
             <div class="h-full transition-all duration-1000 ease-out bg-gradient-to-r from-pink-400 to-rose-500"
                 [style.width.%]="fundedPercentage"></div>
         </div>
-        <p class="text-[11px] font-medium opacity-60">
+        <p class="amt text-[11px] font-medium opacity-60">
             @if (pendingCount === 0) {
             Nothing pending — add something you'd love to get.
             } @else if (stillNeeded === 0) {
@@ -156,7 +158,7 @@
             </div>
 
             <div class="z-10 flex flex-col items-end pr-2 shrink-0">
-                <p class="text-sm font-bold md:text-base" [class.line-through]="item.is_purchased">
+                <p class="amt text-sm font-bold md:text-base" [class.line-through]="item.is_purchased">
                     {{ currency }}{{ item.price | number:'1.2-2' }}
                 </p>
             </div>

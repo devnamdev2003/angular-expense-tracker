@@ -80,11 +80,11 @@ export class GeminiApiService {
    * Fetches the user's expenses from the last 30 days.
    *
    * @returns An array of expense objects with selected fields:
-   * amount, note, location, date, category_name, payment_mode, isExtraSpending.
+   * amount, note, location, date, category_name, payment_source_name, isExtraSpending.
    */
   getLast30DaysExpenses(): Pick<
     Expense,
-    'amount' | 'note' | 'location' | 'date' | 'category_name' | 'payment_mode' | 'isExtraSpending'
+    'amount' | 'note' | 'location' | 'date' | 'category_name' | 'payment_source_name' | 'isExtraSpending'
   >[] {
     const toDate = new Date(this.configService.getLocalTime());
     const fromDate = new Date(this.configService.getLocalTime());
@@ -98,7 +98,7 @@ export class GeminiApiService {
       location: exp.location,
       date: exp.date + "T" + exp.time,
       category_name: exp.category_name,
-      payment_mode: exp.payment_mode,
+      payment_source_name: exp.payment_source_name,
       isExtraSpending: exp.isExtraSpending
     }));
   }
@@ -115,7 +115,7 @@ export class GeminiApiService {
     userQuery: string,
     last15DaysExpenses: Pick<
       Expense,
-      'amount' | 'note' | 'location' | 'date' | 'category_name' | 'payment_mode' | 'isExtraSpending'
+      'amount' | 'note' | 'location' | 'date' | 'category_name' | 'payment_source_name' | 'isExtraSpending'
     >[]
   ): string {
     const baseInstructions = `

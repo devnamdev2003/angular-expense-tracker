@@ -61,7 +61,7 @@ export class ListExpensesComponent implements OnInit {
     fromDate: '',
     toDate: '',
     selectedCategoryIds: [] as string[],
-    paymentMode: [] as string[],
+    paymentSource: [] as string[],
     extraSpending: [] as string[]
   };
 
@@ -70,7 +70,7 @@ export class ListExpensesComponent implements OnInit {
     fromDate: '',
     toDate: '',
     selectedCategoryIds: [] as string[],
-    paymentMode: [] as string[],
+    paymentSource: [] as string[],
     extraSpending: [] as string[]
   };
 
@@ -102,6 +102,10 @@ export class ListExpensesComponent implements OnInit {
    * @param toastService Service to display toast messages
    * @param userService Service to manage user preferences (e.g., currency)
    */
+  get paymentSources() {
+    return this.userService.getPaymentSources();
+  }
+
   constructor(
     private expenseService: ExpenseService,
     private categoryService: CategoryService,
@@ -207,8 +211,8 @@ export class ListExpensesComponent implements OnInit {
       filtered = filtered.filter(e => this.appliedFilter.selectedCategoryIds.includes(e.category_id));
     }
 
-    if (this.appliedFilter.paymentMode.length) {
-      filtered = filtered.filter(e => this.appliedFilter.paymentMode.includes(e.payment_mode));
+    if (this.appliedFilter.paymentSource.length) {
+      filtered = filtered.filter(e => this.appliedFilter.paymentSource.includes(e.payment_source_id ?? ''));
     }
 
     if (this.appliedFilter.extraSpending.length === 1) {
@@ -223,7 +227,7 @@ export class ListExpensesComponent implements OnInit {
     if (this.appliedFilter.fromDate
       || this.appliedFilter.toDate
       || this.appliedFilter.selectedCategoryIds.length
-      || this.appliedFilter.paymentMode.length
+      || this.appliedFilter.paymentSource.length
       || this.appliedFilter.extraSpending.length) {
 
       this.isFilterdData = true;
@@ -248,9 +252,9 @@ export class ListExpensesComponent implements OnInit {
   onPaymentModeCheckboxChange(event: Event, paymentModeId: string): void {
     const checkbox = event.target as HTMLInputElement;
     if (checkbox.checked) {
-      this.filter.paymentMode.push(paymentModeId);
+      this.filter.paymentSource.push(paymentModeId);
     } else {
-      this.filter.paymentMode = this.filter.paymentMode.filter(id => id !== paymentModeId);
+      this.filter.paymentSource = this.filter.paymentSource.filter(id => id !== paymentModeId);
     }
   }
 
@@ -304,7 +308,7 @@ export class ListExpensesComponent implements OnInit {
       fromDate: '',
       toDate: '',
       selectedCategoryIds: [],
-      paymentMode: [],
+      paymentSource: [],
       extraSpending: []
     };
   }
@@ -315,7 +319,7 @@ export class ListExpensesComponent implements OnInit {
       fromDate: '',
       toDate: '',
       selectedCategoryIds: [],
-      paymentMode: [],
+      paymentSource: [],
       extraSpending: []
     };
   }
